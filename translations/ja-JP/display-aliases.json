@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "aliases": [
+    { "scope": "solver.family", "source": "N-Body", "translation": "N体", "storage_value": "N-Body" },
+    { "scope": "solver.integrator", "source": "Leapfrog", "translation": "リープフロッグ", "storage_value": "Leapfrog" },
+    { "scope": "solver.initial_point", "source": "Quantile average", "translation": "分位点平均", "storage_value": "Quantile average" },
+    { "scope": "history.interpolation", "source": "Cubic", "translation": "3次補間", "storage_value": "Cubic" },
+    { "scope": "history.content", "source": "Minimal", "translation": "最小", "storage_value": "Minimal" },
+    { "scope": "history.saving_policy", "source": "Never", "translation": "保存しない", "storage_value": "Never" },
+    { "scope": "history.removal_policy", "source": "Remove intermediate", "translation": "中間データを削除", "storage_value": "Remove intermediate" }
+  ]
+}

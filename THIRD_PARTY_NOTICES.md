@@ -2,6 +2,9 @@
 
 - Noto Sans SC font subset: Copyright Google LLC, SIL Open Font License 1.1.
   The complete license is included with the language-pack source.
+- Noto Sans Latin/Greek/Cyrillic font subset: Copyright The Noto Project
+  Authors, SIL Open Font License 1.1. The complete license is included with the
+  French language-pack source.
 - Dear ImGui `binary_to_compressed_c` / stb compression algorithm:
   Copyright Omar Cornut and contributors, MIT License.
 - .NET runtime components included by self-contained publication:

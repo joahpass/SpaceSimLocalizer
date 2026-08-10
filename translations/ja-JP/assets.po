@@ -1,0 +1,6649 @@
+msgid ""
+msgstr ""
+"Language: ja-JP\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "asset:changelog.txt#/"
+msgid "## Stellar evolution\r\nAdded a new solver that calculates the structure and evolution of main sequence stars.\r\nStellar structure can be tracked during the simulation using the new Graph panel.\r\n## Supernova and Kilonova\r\nMassive rigid (non-deformable) stars now explode as supernovae at the end of their life and turn into neutron stars or black holes.\r\nWhen two neutron stars collide, they trigger a kilonova explosion.\r\n## Extended tutorials\r\nAdded tutorials explaining how to set up orbits of planets, change the appearance of particles, and use the simulation history.\r\nImproved tutorial navigation with UI highlighting.\r\n## Thruster and Springs\r\nNew Thruster object can be attached to a rigid object and push it with constant force.\r\nTwo objects can be linked together using a Spring object.\r\n## Rendering improvements\r\nRaymarcher now supports Panini projection for wide fields of view.\r\nAdded locked-on camera that keeps the same relative position to the tracked object.\r\n## User interface additions\r\nNew Text panel can be used to modify and run Lua scripts.\r\nAdded lock groups to simplify setting linked properties (e.g. mass, radius and density).\r\nHotkeys are customizable.\r\n"
+msgstr "## 恒星進化\r\n主系列星の構造と進化を計算する新しいソルバーを追加しました。\r\nシミュレーション中に新しいグラフパネルを使用して恒星の構造を追跡できます。\r\n## 超新星とキロノバ\r\n大質量の剛体（非変形）星は、寿命の終わりに超新星として爆発し、中性子星またはブラックホールになります。\r\n2つの中性子星が衝突すると、キロノバ爆発が発生します。\r\n## チュートリアルの拡張\r\n惑星の軌道の設定方法、粒子の外観の変更方法、シミュレーション履歴の使用方法を説明するチュートリアルを追加しました。\r\nUIのハイライトによるチュートリアルナビゲーションを改善しました。\r\n## スラスターとスプリング\r\n新しいスラスターオブジェクトを剛体オブジェクトに取り付けて、一定の力で押すことができます。\r\n2つのオブジェクトをスプリングオブジェクトでリンクできます。\r\n## レンダリングの改善\r\nレイマーチャーが広い視野角のパニーニ投影をサポートするようになりました。\r\n追跡オブジェクトに対して同じ相対位置を維持するロックオンカメラを追加しました。\r\n## ユーザーインターフェースの追加\r\n新しいテキストパネルを使用して、Luaスクリプトを変更および実行できます。\r\nリンクされたプロパティ（質量、半径、密度など）の設定を簡素化するロックグループを追加しました。\r\nホットキーはカスタマイズ可能です。\r\n"
+
+msgctxt "asset:sims/DART.sim#/bodies/0/state/name"
+msgid "Didymos"
+msgstr "ディディモス"
+
+msgctxt "asset:sims/DART.sim#/bodies/1/state/name"
+msgid "Dimorphos"
+msgstr "ディモルフォス"
+
+msgctxt "asset:sims/DART.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/DART.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/DART.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/DART.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/DART.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/DART.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/DART.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/DART.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/DART.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/DART.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/DART.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/DART.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/DART.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/DART.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/DART.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/DART.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/DART.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/DART.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/DART.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/DART.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/DART.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/DART.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/DART.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/DART.txt#/"
+msgid "Double Asteroid Redirection Test (DART) was a NASA mission that studied the effects of a kinetic impactor on the orbit of a binary asteroid. On 26 September 2022, the DART spacecraft collided with Dimorphos, a secondary of asteroid Didymos, and changed its orbital period by about 33 minutes.\r\nThis simulation recreates the event. For numerical reasons, the impactor is much bigger and slower than in reality, but its momentum matches the actual momentum of the spacecraft, so the change of the orbital period is comparable to the measured value.\r\n"
+msgstr "二重小惑星リダイレクトテスト（DART）は、運動インパクターが連星小惑星の軌道に与える影響を研究するNASAのミッションでした。2022年9月26日、DART宇宙船は小惑星ディディモスの衛星ディモルフォスに衝突し、その公転周期を約33分変化させました。\r\nこのシミュレーションはそのイベントを再現しています。数値的な理由により、インパクターは実際よりもはるかに大きく遅いですが、その運動量は実際の宇宙船の運動量と一致するため、公転周期の変化は測定値に匹敵します。\r\n"
+
+msgctxt "asset:sims/J1407b.sim#/bodies/1/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/J1407b.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/J1407b.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/J1407b.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/J1407b.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/J1407b.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/J1407b.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/J1407b.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/J1407b.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/J1407b.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/J1407b.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/J1407b.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/J1407b.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/J1407b.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/J1407b.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/J1407b.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/J1407b.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/J1407b.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/J1407b.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/J1407b.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/J1407b.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/J1407b.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/J1407b.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/J1407b.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/J1407b.txt#/"
+msgid "The simulation shows J1407b, a proposed Super-Saturn exoplanet with a massive disk about 90 million in radius. Recent observations failed to confirm the existence of the planet, so it's unclear what J1407b is - possibly a free floating object?"
+msgstr "このシミュレーションは、半径約9000万キロメートルの巨大な円盤を持つ提案されたスーパーサターン系外惑星J1407bを示しています。最近の観測では惑星の存在を確認できなかったため、J1407bが何であるかは不明です - おそらく自由浮遊天体でしょうか？"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/bodies/6/state/name"
+msgid "Barycenter A"
+msgstr "重心A"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/bodies/7/state/name"
+msgid "Barycenter B"
+msgstr "重心B"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/bodies/8/state/name"
+msgid "Barycenter C"
+msgstr "重心C"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/bodies/9/state/name"
+msgid "Barycenter A+C"
+msgstr "重心A+C"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/TYC 7037-89-1.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/TYC 7037-89-1.txt#/"
+msgid "The simulation shows a hierarchical system of six stars, consisting of three binaries that orbit their common center of mass."
+msgstr "このシミュレーションは、共通の重心を周回する3つの連星からなる6つの星の階層システムを示しています。"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/bodies/0/state/name"
+msgid "Red Giant"
+msgstr "赤色巨星"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/bodies/1/state/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/Thorne-Żytkow_object.txt#/"
+msgid "A collision of a neutron star with a red giant, leading to the formation of a hypothetical hybrid star with the neutron star at its core, also known as a Thorne-Żytkow object."
+msgstr "中性子星と赤色巨星の衝突により、中性子星を核とする仮説上のハイブリッド星（ソーン-ジトコフ天体としても知られる）が形成されます。"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/WASP-103b.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/WASP-103b.txt#/"
+msgid "The exoplanet WASP-103b is a hot Jupiter, orbiting close to its host star. Due to the proximity, it is significantly deformed by tidal forces into a \"rugby ball\" shape and heated up to high temperatures."
+msgstr "系外惑星WASP-103bはホットジュピターで、主星の近くを公転しています。近接性のため、潮汐力によって「ラグビーボール」形状に大きく変形し、高温に加熱されています。"
+
+msgctxt "asset:sims/accretion_disk.sim#/bodies/0/state/name"
+msgid "Black hole"
+msgstr "ブラックホール"
+
+msgctxt "asset:sims/accretion_disk.sim#/bodies/1/state/name"
+msgid "Red giant"
+msgstr "赤色巨星"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/accretion_disk.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/accretion_disk.txt#/"
+msgid "A red giant is in a close orbit around a black hole. The tidal forces cause the star to stretch and eventually disintegrate, creating a gas ring that orbits the central attractor. The gravity of the black hole makes the disk orbit at high speed and significatly increases its temperature, due to the viscosity of the gas, which is why the accretion disks are one of the most energetic systems in the universe.\r\n"
+msgstr "赤色巨星がブラックホールの近くを公転しています。潮汐力により星は引き伸ばされ、最終的に崩壊して、中心の引力を周回するガスリングが形成されます。ブラックホールの重力により円盤は高速で軌道運動し、ガスの粘性により温度が大幅に上昇します。これが降着円盤が宇宙で最も高エネルギーのシステムの1つである理由です。\r\n"
+
+msgctxt "asset:sims/antimatter_earth.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/antimatter_earth.sim#/bodies/1/state/name"
+msgid "Anti-Earth"
+msgstr "反地球"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/antimatter_earth.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/antimatter_earth.txt#/"
+msgid "What would happen if Earth collided with an anti-Earth, a planet made of anti-matter?"
+msgstr "地球が反物質でできた惑星である反地球と衝突したらどうなるでしょうか？"
+
+msgctxt "asset:sims/armor_penetration.sim#/bodies/0/state/name"
+msgid "Armor"
+msgstr "装甲"
+
+msgctxt "asset:sims/armor_penetration.sim#/bodies/1/state/name"
+msgid "Projectile"
+msgstr "発射体"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/10/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/11/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/12/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/19/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/2/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/3/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/4/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/5/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/6/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/7/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/8/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/armor_penetration.sim#/materials/9/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/armor_penetration.txt#/"
+msgid "A high-speed projectile hits an iron target, punching a hole in the armor."
+msgstr "高速の発射体が鉄の標的に衝突し、装甲に穴を開けます。"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/1/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/2/state/name"
+msgid "Mercury"
+msgstr "水星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/3/state/name"
+msgid "Venus"
+msgstr "金星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/4/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/5/state/name"
+msgid "Mars"
+msgstr "火星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/6/state/name"
+msgid "Jupiter"
+msgstr "木星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/7/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/8/state/name"
+msgid "Uranus"
+msgstr "天王星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/bodies/9/state/name"
+msgid "Neptune"
+msgstr "海王星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/13/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/14/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/15/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/16/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/17/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/18/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/19/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/20/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/asteroids_in_solar_system.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/asteroids_in_solar_system.txt#/"
+msgid "Simulation shows orbits of asteroids, using data from Minor Planet Center. Each asteroid is represented by one massless particle, colors show the type of orbit."
+msgstr "シミュレーションは小惑星センターのデータを使用して小惑星の軌道を示しています。各小惑星は1つの質量のない粒子で表され、色は軌道のタイプを示します。"
+
+msgctxt "asset:sims/blood_moon.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/blood_moon.sim#/bodies/1/state/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/blood_moon.sim#/camera_path/0/handler/data/name"
+msgid "Targeted camera"
+msgstr "追跡カメラ"
+
+msgctxt "asset:sims/blood_moon.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/blood_moon.sim#/camera_path/1/handler/data/name"
+msgid "Targeted camera (1)"
+msgstr "追跡カメラ (1)"
+
+msgctxt "asset:sims/blood_moon.sim#/camera_path/1/handler/data/tracked/data/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/0/mat/name"
+msgid "Earth Atmosphere"
+msgstr "地球大気"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/1/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/2/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/3/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/4/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/5/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/blood_moon.sim#/materials/6/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/blood_moon.txt#/"
+msgid "A lunar eclipse is an astronomical phenomenon that occurs when the Sun, Earth, and Moon are in syzygy (alignment). During an eclipse, the Moon takes on a reddish hue due to the scattering of light by the Earth's atmosphere, which is why this event is also called a Blood Moon.\nIn this simulation, the Earth's atmospheric height is greatly exaggerated. The brightness of the Moon during an eclipse is also lower than in reality, because the Sun is not a point light source and the shadow on the Moon is only partial (penumbra) instead of total (umbra)."
+msgstr "月食は、太陽、地球、月が一直線に並ぶ（シジジー）ときに起こる天文現象です。月食中、月は地球の大気による光の散乱のため赤みを帯びて見えます。そのため、この現象はブラッドムーンとも呼ばれます。\nこのシミュレーションでは、地球の大気の高さは実際より大幅に誇張されています。また、月食中の月の明るさは実際より低くなっています。これは、太陽が点光源ではなく、月に落ちる影が本影ではなく半影（部分的な影）だけだからです。"
+
+msgctxt "asset:sims/boat_and_sea.sim#/bodies/0/state/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/boat_and_sea.sim#/bodies/1/state/name"
+msgid "Boat"
+msgstr "ボート"
+
+msgctxt "asset:sims/boat_and_sea.sim#/bodies/2/state/name"
+msgid "Lighthouse"
+msgstr "灯台"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/boat_and_sea.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/boat_and_sea.txt#/"
+msgid "A simple surface simulation, showing a boat placed on a block of water and interacting with a solid boundary."
+msgstr "簡単な表面シミュレーション。水のブロックの上に置かれたボートが固体の境界と相互作用する様子を示します。"
+
+msgctxt "asset:sims/boiling_water.sim#/bodies/0/state/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/boiling_water.sim#/bodies/1/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/boiling_water.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/capture_of_triton.sim#/bodies/0/state/name"
+msgid "Neptune"
+msgstr "海王星"
+
+msgctxt "asset:sims/capture_of_triton.sim#/bodies/1/state/name"
+msgid "Triton"
+msgstr "トリトン"
+
+msgctxt "asset:sims/capture_of_triton.sim#/bodies/2/state/name"
+msgid "Companion"
+msgstr "伴星"
+
+msgctxt "asset:sims/capture_of_triton.sim#/bodies/3/state/name"
+msgid "Barycenter"
+msgstr "重心"
+
+msgctxt "asset:sims/capture_of_triton.sim#/camera_path/0/handler/data/name"
+msgid "Targeted camera"
+msgstr "追跡カメラ"
+
+msgctxt "asset:sims/capture_of_triton.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Barycenter"
+msgstr "重心"
+
+msgctxt "asset:sims/capture_of_triton.sim#/camera_path/1/handler/data/name"
+msgid "Free camera"
+msgstr "自由カメラ"
+
+msgctxt "asset:sims/capture_of_triton.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/capture_of_triton.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/capture_of_triton.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/capture_of_triton.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/capture_of_triton.sim#/materials/4/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/capture_of_triton.sim#/materials/5/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/capture_of_triton.txt#/"
+msgid "The simulation shows one of the theories about how Neptune got its largest moon, Triton. The moon was initially in a binary system with another companion object. When the binary approached Neptune, Triton was captured and ended up orbiting Neptune, while its companion was ejected away."
+msgstr "このシミュレーションは、海王星が最大の衛星トリトンを獲得した経緯に関する説の一つを示しています。この衛星は当初、別の伴星と連星系を形成していました。連星が海王星に接近したとき、トリトンは捕獲されて海王星の周りを回るようになり、伴星は弾き飛ばされました。"
+
+msgctxt "asset:sims/capturing_trojans.sim#/bodies/0/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/capturing_trojans.sim#/bodies/1/state/name"
+msgid "Jupiter"
+msgstr "木星"
+
+msgctxt "asset:sims/capturing_trojans.sim#/bodies/2/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/capturing_trojans.sim#/camera_path/0/handler/data/name"
+msgid "Camera"
+msgstr "カメラ"
+
+msgctxt "asset:sims/capturing_trojans.sim#/camera_path/0/handler/data/primary/data/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/capturing_trojans.sim#/camera_path/0/handler/data/secondary/data/name"
+msgid "Jupiter"
+msgstr "木星"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/capturing_trojans.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/capturing_trojans.txt#/"
+msgid "A planet orbits its parent star together with an asteroid disk. After a while, we see stable orbits of asteroids - so-called Trojans - around the Lagrange points L4 and L5. The simulation is viewed in a co-rotating reference frame, with contour lines showing curves of constant effective potential."
+msgstr "惑星が小惑星円盤とともに主星の周りを公転しています。しばらくすると、ラグランジュ点L4とL5の周りに小惑星の安定軌道（トロヤ群）が見られます。このシミュレーションは共回転座標系で表示され、等高線は有効ポテンシャルが一定の曲線を示しています。"
+
+msgctxt "asset:sims/celestial_barrier.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/celestial_barrier.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/celestial_barrier.txt#/"
+msgid "What would happen if someone built an inpenetrable barrier in front of Earth?"
+msgstr "もし誰かが地球の前に侵入不可能な障壁を建設したらどうなるでしょうか？"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/bodies/0/state/name"
+msgid "Star"
+msgstr "恒星"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/bodies/1/state/name"
+msgid "Infalling matter"
+msgstr "降着物質"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/chandrasekhar_limit.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/chandrasekhar_limit.txt#/"
+msgid "A star gets more massive due to infalling material, exceeding the critical mass, exploding as a supernova and creating a planetary nebula."
+msgstr "恒星は降着物質によって質量が増え、臨界質量を超えると超新星爆発を起こし、惑星状星雲を形成します。"
+
+msgctxt "asset:sims/chthonian_planet.sim#/bodies/0/state/name"
+msgid "Chthonian planet"
+msgstr "クトニア惑星"
+
+msgctxt "asset:sims/chthonian_planet.sim#/bodies/1/state/name"
+msgid "Star"
+msgstr "恒星"
+
+msgctxt "asset:sims/chthonian_planet.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Chthonian planet"
+msgstr "クトニア惑星"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/chthonian_planet.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/chthonian_planet.txt#/"
+msgid "Chthonian planets are hypothetical objects, created by removing the mantle from gas giants due to strong radiation pressure from a nearby star."
+msgstr "クトニア惑星は仮説上の天体で、近くの恒星からの強い放射圧によってガス惑星からマントルが取り除かれたものです。"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/0/state/name"
+msgid "Planet 1"
+msgstr "惑星 1"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/1/state/name"
+msgid "Planet 2"
+msgstr "惑星 2"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/10/state/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/2/state/name"
+msgid "Planet 3"
+msgstr "惑星 3"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/3/state/name"
+msgid "Planet 4"
+msgstr "惑星 4"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/4/state/name"
+msgid "Planet 5"
+msgstr "惑星 5"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/5/state/name"
+msgid "Planet 6"
+msgstr "惑星 6"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/6/state/name"
+msgid "Planet 7"
+msgstr "惑星 7"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/7/state/name"
+msgid "Star 2"
+msgstr "恒星 2"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/8/state/name"
+msgid "Star 1"
+msgstr "恒星 1"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/bodies/9/state/name"
+msgid "Barycenter"
+msgstr "重心"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/materials/0/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/circumbinary_disk.sim#/materials/1/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/circumbinary_disk.txt#/"
+msgid "Planetary system submerged in a gas disk orbiting a binary star."
+msgstr "連星の周りを回るガス円盤に浸された惑星系。"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/collapse_to_black_holes.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/collapse_to_black_holes.txt#/"
+msgid "Large stars are formed from a massive cloud of interstellar matter. These stars get so massive that the pressure can no longer hold against the gravity and they collapse into black holes."
+msgstr "大質量星は、星間物質の巨大な雲から形成されます。これらの星は非常に重くなり、圧力が重力に耐えられなくなってブラックホールに崩壊します。"
+
+msgctxt "asset:sims/collision_of_moons.sim#/bodies/0/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/collision_of_moons.sim#/bodies/1/state/name"
+msgid "Moon 2"
+msgstr "月 2"
+
+msgctxt "asset:sims/collision_of_moons.sim#/bodies/2/state/name"
+msgid "Moon 1"
+msgstr "月 1"
+
+msgctxt "asset:sims/collision_of_moons.sim#/camera_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Moon 1"
+msgstr "月 1"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/collision_of_moons.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/collision_of_moons.sim#/setup_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Moon 1"
+msgstr "月 1"
+
+msgctxt "asset:sims/collision_of_moons.sim#/simulation_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Moon 1"
+msgstr "月 1"
+
+msgctxt "asset:sims/collision_of_moons.txt#/"
+msgid "Two moons orbiting Saturn collide, creating a debris field that eventually settles into a planetary ring."
+msgstr "土星の2つの衛星が衝突し、破片の帯が形成され、最終的に惑星環に落ち着きます。"
+
+msgctxt "asset:sims/comet_collision.sim#/bodies/0/state/name"
+msgid "Churyumov-Gerasimenko"
+msgstr "チュリュモフ・ゲラシメンコ"
+
+msgctxt "asset:sims/comet_collision.sim#/bodies/1/state/name"
+msgid "(162173) Ryugu"
+msgstr "(162173) リュウグウ"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/comet_collision.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/comet_collision.txt#/"
+msgid "An asteroid collides with the comet 67P/Churyumov-Gerasimenko, breaking it apart and ejecting fragments outward. Due to the low speed of the collision, the comet is not disintegrated completely; large chunks held together by cohesion survive the collision and accumulate other nearby fragments."
+msgstr "小惑星が彗星67P/チュリュモフ・ゲラシメンコに衝突し、彗星を粉砕して破片を外側に放出します。衝突速度が低いため、彗星は完全には崩壊せず、凝集力でまとまった大きな塊が衝突を生き延び、近くの他の破片を蓄積します。"
+
+msgctxt "asset:sims/comet_jets.sim#/bodies/0/state/name"
+msgid "Churyumov-Gerasimenko"
+msgstr "チュリュモフ・ゲラシメンコ"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/comet_jets.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/comet_jets.txt#/"
+msgid "The simulation shows gas escaping from a comet from a number of active jets."
+msgstr "このシミュレーションは、彗星から複数の活動的なジェットからガスが逃げ出す様子を示しています。"
+
+msgctxt "asset:sims/comet_tail.sim#/bodies/0/state/name"
+msgid "Churyumov-Gerasimenko"
+msgstr "チュリュモフ・ゲラシメンコ"
+
+msgctxt "asset:sims/comet_tail.sim#/bodies/1/state/name"
+msgid "Altair"
+msgstr "アルタイル"
+
+msgctxt "asset:sims/comet_tail.sim#/camera_path/0/handler/data/name"
+msgid "Camera"
+msgstr "カメラ"
+
+msgctxt "asset:sims/comet_tail.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Churyumov-Gerasimenko"
+msgstr "チュリュモフ・ゲラシメンコ"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/comet_tail.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/comet_tail.txt#/"
+msgid "A comet is orbiting close to a luminous star. Due to the increasing surface temperature, the comet becomes active and starts releasing gas particles, which get accelerated away from the star by stellar wind, forming a comet tail."
+msgstr "彗星が明るい恒星の近くを公転しています。表面温度の上昇により、彗星は活動的になり、ガス粒子を放出し始めます。これらの粒子は恒星風によって恒星から加速され、彗星の尾を形成します。"
+
+msgctxt "asset:sims/contact_binary.sim#/bodies/0/state/name"
+msgid "Asteroid 1"
+msgstr "小惑星 1"
+
+msgctxt "asset:sims/contact_binary.sim#/bodies/1/state/name"
+msgid "Asteroid 2"
+msgstr "小惑星 2"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/contact_binary.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/contact_binary.txt#/"
+msgid "Two asteroids collide at an impact speed that's low enough for the asteroids to hold their shape instead of fragmenting. Asteroids start rotating around the common center of mass, forming a contact binary."
+msgstr "2つの小惑星が、破片化せずに形状を保てる程度の低い衝突速度で衝突します。小惑星は共通の重心の周りを回転し始め、接触連星を形成します。"
+
+msgctxt "asset:sims/coorbital_moons.sim#/bodies/0/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/coorbital_moons.sim#/bodies/1/state/name"
+msgid "Janus"
+msgstr "ヤヌス"
+
+msgctxt "asset:sims/coorbital_moons.sim#/bodies/2/state/name"
+msgid "Epimetheus"
+msgstr "エピメテウス"
+
+msgctxt "asset:sims/coorbital_moons.sim#/camera_path/0/handler/data/name"
+msgid "Camera"
+msgstr "カメラ"
+
+msgctxt "asset:sims/coorbital_moons.sim#/camera_path/0/handler/data/primary/data/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/coorbital_moons.sim#/camera_path/0/handler/data/secondary/data/name"
+msgid "Epimetheus"
+msgstr "エピメテウス"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/coorbital_moons.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/coorbital_moons.txt#/"
+msgid "Two moons of Saturn - Janus and Epimetheus - have an unusual orbital configuration. They share the same orbit. One of the moons orbits slightly closer to Saturn, which makes it faster than the other moon. As the two moons approach each other, they exchange their orbits and start to move apart. In this simulation, the masses of both moons are exaggerated to show the effect clearly."
+msgstr "土星の2つの衛星、ヤヌスとエピメテウスは、珍しい軌道配置を持っています。それらは同じ軌道を共有しています。一方の衛星は土星にわずかに近い軌道を回るため、もう一方より速くなります。2つの衛星が接近すると、軌道を交換して離れていきます。このシミュレーションでは、効果を明確に示すために両衛星の質量が誇張されています。"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/bodies/0/state/name"
+msgid "Core"
+msgstr "コア"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/bodies/1/state/name"
+msgid "Outer layers"
+msgstr "外層"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/core-collapse_supernova.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/core-collapse_supernova.txt#/"
+msgid "Simple model of a Type II supernova. A core of a massive star collapses under its own gravity, causing a supernova and ejecting outer layers of the star outwards."
+msgstr "II型超新星の簡単なモデル。大質量星のコアが自身の重力で崩壊し、超新星爆発を起こして恒星の外層を外側に放出します。"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/bodies/0/state/name"
+msgid "Asteroid field"
+msgstr "小惑星帯"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/dense_asteroid_field.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/dense_asteroid_field.txt#/"
+msgid "A number of large asteroids with random velocities move through a periodic domain, occasionally colliding and either merging together or fragmenting into debris, depending on their relative velocities."
+msgstr "ランダムな速度を持つ多数の大きな小惑星が周期的な領域を移動し、時折衝突して、相対速度に応じて合体したり破片に分裂したりします。"
+
+msgctxt "asset:sims/donut_earth.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/donut_earth.sim#/bodies/1/state/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/donut_earth.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/donut_earth.txt#/"
+msgid "The Moon making figure-eight orbits around a donut-shaped planet."
+msgstr "月がドーナツ型の惑星の周りを8の字軌道を描いて回っています。"
+
+msgctxt "asset:sims/dyson_sphere.sim#/bodies/0/state/name"
+msgid "Proxima Centauri"
+msgstr "プロキシマ・ケンタウリ"
+
+msgctxt "asset:sims/dyson_sphere.sim#/bodies/1/state/name"
+msgid "Dyson Sphere"
+msgstr "ダイソン球"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/0/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/1/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/11/mat/name"
+msgid "better Iron"
+msgstr "より良い鉄"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/2/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/3/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/4/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/5/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/6/mat/name"
+msgid "Hydrogen 2"
+msgstr "水素 2"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/7/mat/name"
+msgid "Hydrogen 3"
+msgstr "水素 3"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/8/mat/name"
+msgid "Hydrogen 4"
+msgstr "水素4"
+
+msgctxt "asset:sims/dyson_sphere.sim#/materials/9/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/dyson_sphere.txt#/"
+msgid "The simulation shows a Dyson sphere, a hypothetical megastructure constructed around a star to harvest its energy. Unfortunately, the alien builders skimped on materials - the ring breaks due to the enormous gravitational forces and collapses into the star."
+msgstr "このシミュレーションは、恒星のエネルギーを収穫するために恒星の周りに建設された仮想的な巨大構造物であるダイソン球を示しています。残念ながら、異星人の建設者は材料を節約しました。巨大な重力のためにリングは壊れ、恒星に崩壊します。"
+
+msgctxt "asset:sims/eccentric_moon.sim#/bodies/0/state/name"
+msgid "Jupiter"
+msgstr "木星"
+
+msgctxt "asset:sims/eccentric_moon.sim#/bodies/1/state/name"
+msgid "Venus"
+msgstr "金星"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/eccentric_moon.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/eccentric_moon.txt#/"
+msgid "A large moon is orbiting on a highly eccentric orbit. Every time it gets close to the planet, it gets deformed, heated up and eventually disintegrates into fragments."
+msgstr "大きな月が非常に離心率の高い軌道を周回しています。惑星に近づくたびに変形し、加熱され、最終的には破片に分解されます。"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/0/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/1/state/name"
+msgid "Mercury"
+msgstr "水星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/2/state/name"
+msgid "Venus"
+msgstr "金星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/3/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/4/state/name"
+msgid "Mars"
+msgstr "火星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/5/state/name"
+msgid "Jupiter"
+msgstr "木星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/6/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/7/state/name"
+msgid "Uranus"
+msgstr "天王星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/8/state/name"
+msgid "Neptune"
+msgstr "海王星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/evolution_of_the_solar_system.txt#/"
+msgid "Simplified model of the evolution of our Solar System. The planets orbit around the Sun in elliptic trajectories, perturbed by gravitational effect of other planets. Over time, the Sun evolves and reaches the end of the main sequence, growing into a Red Giant."
+msgstr "私たちの太陽系の進化の簡略化されたモデル。惑星は太陽の周りを楕円軌道で公転し、他の惑星の重力の影響を受けます。時間の経過とともに太陽は進化し、主系列の終わりに達して赤色巨星に成長します。"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/bodies/1/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/camera_path/0/handler/data/name"
+msgid "Camera"
+msgstr "カメラ"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/extreme_stellar_wind.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/extreme_stellar_wind.txt#/"
+msgid "In this simulation, Earth approaches an extremely luminous star. Due to the stellar wind and radiation pressure, chunks of Earth are torn from the surface and the planet eventually disintegrates completely."
+msgstr "このシミュレーションでは、地球が非常に明るい恒星に接近します。恒星風と放射圧により、地球の表面から塊が引き裂かれ、惑星は最終的に完全に崩壊します。"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/formation_of_black_holes.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/galaxy_formation.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/galaxy_formation.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/galaxy_formation.txt#/"
+msgid "Simulation starts shortly after the Big Bang, when the space is uniformly filled with matter. As the universe expands, we see emergence of structures and formation of galaxies. The preset shows a small cube-shaped region of the universe, simulated using periodic boundary conditions."
+msgstr "シミュレーションはビッグバンの直後、宇宙が物質で一様に満たされているときに始まります。宇宙が膨張するにつれて、構造の出現と銀河の形成が見られます。このプリセットは、周期境界条件を使用してシミュレートされた宇宙の小さな立方体状の領域を示しています。"
+
+msgctxt "asset:sims/galaxy_group.sim#/bodies/0/state/name"
+msgid "Galaxy"
+msgstr "銀河"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/galaxy_group.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/galaxy_group.txt#/"
+msgid "The simulation starts with a gas disk. Due to low values of the Toomre Q parameter, the disk spontaneously collapses in a process known as Jeans instability and several elliptical galaxies are born. The galaxies then gravitationally interact and merge into larger galaxies."
+msgstr "シミュレーションはガス円盤から始まります。トゥームレQパラメータの値が低いため、円盤はジーンズ不安定性として知られる過程で自発的に崩壊し、いくつかの楕円銀河が誕生します。銀河はその後、重力相互作用し、より大きな銀河に合体します。"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/bodies/0/state/name"
+msgid "Jupiter"
+msgstr "木星"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/bodies/1/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/gas_giant_collision.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/gas_giant_collision.txt#/"
+msgid "A hypothetical collision of Jupiter and Saturn. The planets collide and merge into a single gas giant while generating enormous amount of heat."
+msgstr "木星と土星の仮想的な衝突。惑星は衝突して融合し、単一のガス巨星になりながら、莫大な熱を発生させます。"
+
+msgctxt "asset:sims/gravitational_instability.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/gravitational_instability.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/gravitational_instability.txt#/"
+msgid "The simulation shows a hypothetical situation where the core of a planet is less dense than its mantle. The planet can still keep its spherical shape, but only for a short time. Due to gravitational instability, the planet will spontaneously turn inside out; the dense mantle will sink into the interior and the light core will rise to the surface."
+msgstr "このシミュレーションは、惑星の核がマントルよりも密度が低いという仮想的な状況を示しています。惑星は球形を保つことができますが、それは短時間だけです。重力不安定性のため、惑星は自発的に裏返しになります。密度の高いマントルは内部に沈み、軽い核は表面に上昇します。"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/bodies/1/state/name"
+msgid "Mars"
+msgstr "火星"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/grazing_planetary_collision.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/grazing_planetary_collision.txt#/"
+msgid "Mars comes into close encounter with Earth. As Mars falls below the Roche limit, the tidal force of Earth stretches Mars and breaks it into pieces. The fragments of Mars graze the surface of Earth and heat up the planet along the equator."
+msgstr "火星が地球に接近します。火星がロッシュ限界を下回ると、地球の潮汐力が火星を引き伸ばし、粉々にします。火星の破片は地球の表面をかすめ、赤道に沿って惑星を加熱します。"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/bodies/1/state/name"
+msgid "Mercury"
+msgstr "水星"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/head-on_planetary_collision.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/head-on_planetary_collision.txt#/"
+msgid "Mercury collides head-on with Earth, transforming both planets into a ball of magma. The impact ejects large amount of mass, but the speed of ejecta is below the escape speed and most fragments are reaccumulated to the newly formed Eartury (or is it Mercarth?)."
+msgstr "水星が地球に正面衝突し、両方の惑星をマグマの球に変えます。衝突は大量の質量を放出しますが、放出物の速度は脱出速度を下回り、ほとんどの破片は新しく形成された「アースマーキュリー」（または「マーキュリーアース」？）に再集積されます。"
+
+msgctxt "asset:sims/heat_conduction.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/heat_conduction.sim#/bodies/1/state/name"
+msgid "Planet"
+msgstr "惑星"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/heat_conduction.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/heat_conduction.txt#/"
+msgid "Heat conduction is usually negligible on planetary scales and over short time periods. This simulation shows what would happen if the heat conductivity was increased by several orders of magnitude and a small superheated planet collided with Earth."
+msgstr "熱伝導は通常、惑星規模および短い期間では無視できます。このシミュレーションは、熱伝導率が数桁増加し、小さな過熱した惑星が地球に衝突した場合に何が起こるかを示しています。"
+
+msgctxt "asset:sims/igniting_stars.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/igniting_stars.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/igniting_stars.txt#/"
+msgid "Molecular cloud is undergoing gravitational collapse, fragmenting and creating several stars. When the nuclear fusion ignites in their cores, the stellar wind blows the remaining gas into interstellar space."
+msgstr "分子雲が重力崩壊を起こし、分裂して複数の恒星を生成します。核で核融合が点火すると、恒星風が残りのガスを星間空間に吹き飛ばします。"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/bodies/0/state/name"
+msgid "Galaxy"
+msgstr "銀河"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/bodies/1/state/name"
+msgid "Galaxy (1)"
+msgstr "銀河 (1)"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/interacting_galaxies.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/interacting_galaxies.txt#/"
+msgid "Two galaxies approach each other while rotating and developing spiral arms. The tidal forces cause the disruption of stars in both galaxies, which grows as the galaxies get closer to each other. The galaxies eventually merge into a single elliptical galaxy."
+msgstr "2つの銀河が互いに接近しながら回転し、渦状腕を発達させます。潮汐力は両方の銀河の恒星の破壊を引き起こし、銀河が近づくにつれて大きくなります。銀河は最終的に単一の楕円銀河に合体します。"
+
+msgctxt "asset:sims/kilonova.sim#/bodies/0/state/name"
+msgid "Neutron star 1"
+msgstr "中性子星1"
+
+msgctxt "asset:sims/kilonova.sim#/bodies/1/state/name"
+msgid "Neutron star 2"
+msgstr "中性子星2"
+
+msgctxt "asset:sims/kilonova.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/kilonova.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/kilonova.sim#/materials/11/mat/name"
+msgid "better Iron"
+msgstr "より良い鉄"
+
+msgctxt "asset:sims/kilonova.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/kilonova.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/kilonova.sim#/materials/4/mat/name"
+msgid "Dense gas 2"
+msgstr "高密度ガス2"
+
+msgctxt "asset:sims/kilonova.sim#/materials/5/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/kilonova.sim#/materials/6/mat/name"
+msgid "Hydrogen 2"
+msgstr "水素 2"
+
+msgctxt "asset:sims/kilonova.sim#/materials/7/mat/name"
+msgid "Hydrogen 3"
+msgstr "水素 3"
+
+msgctxt "asset:sims/kilonova.sim#/materials/8/mat/name"
+msgid "Hydrogen 4"
+msgstr "水素4"
+
+msgctxt "asset:sims/kilonova.sim#/materials/9/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/kilonova.txt#/"
+msgid "Kilonovae are extremely bright explosions triggered by a collision of two neutron stars, visible for several weeks after the merger. The simulation shows a binary neutron star whose orbit slowly decays due to the emission of gravitational waves, eventually causing a blinding explosion when the neutron stars collide and merge."
+msgstr "キロノバは、2つの中性子星の衝突によって引き起こされる非常に明るい爆発で、合体後数週間見えます。シミュレーションは、重力波の放出により軌道がゆっくりと減衰し、最終的に中性子星が衝突して合体するときに目もくらむような爆発を引き起こす連星中性子星を示しています。"
+
+msgctxt "asset:sims/kozai_resonance.sim#/bodies/0/state/name"
+msgid "Planet"
+msgstr "惑星"
+
+msgctxt "asset:sims/kozai_resonance.sim#/bodies/1/state/name"
+msgid "Small moon"
+msgstr "小さな月"
+
+msgctxt "asset:sims/kozai_resonance.sim#/bodies/2/state/name"
+msgid "Large moon"
+msgstr "大きな月"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/kozai_resonance.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/kozai_resonance.txt#/"
+msgid "When a satellite on a highly inclined orbit is disturbed by another orbiting body, it undergoes a so-called Kozai cycle. Its orbit slowly rotates and its eccentricity and inclination change periodically."
+msgstr "高傾斜軌道にある衛星が別の周回天体によって摂動を受けると、いわゆるコザイサイクルを起こします。その軌道はゆっくりと回転し、離心率と傾斜角が周期的に変化します。"
+
+msgctxt "asset:sims/lunar_tides.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/lunar_tides.sim#/bodies/1/state/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/lunar_tides.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/lunar_tides.txt#/"
+msgid "The simulation shows what would happen if the Moon was much more massive and orbited much closer to Earth. The lunar tides would significantly deform the surface of Earth and the gravitational interaction of tidal bulges would cause the Moon to get even closer to Earth, eventually colliding with Earth. The Moon is simulated as a non-deformable object and therefore isn't affected by Earth's tidal force."
+msgstr "このシミュレーションは、月がはるかに重く、地球にはるかに近い軌道を回っていた場合に何が起こるかを示しています。月の潮汐は地球の表面を大きく変形させ、潮汐バルジの重力相互作用により月はさらに地球に近づき、最終的に地球に衝突します。月は変形しない物体としてシミュレートされているため、地球の潮汐力の影響を受けません。"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/bodies/0/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/bodies/1/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/massive_saturn_ring.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/massive_saturn_ring.txt#/"
+msgid "A what-if scenario where the ring of Saturn has a total mass of one Earth. This makes the self-gravity of ring particles much stronger and the ring starts to spontaneously coalesce into a number of moons. The moons further collide with each other, growing into larger planet-sized bodies."
+msgstr "土星の環の総質量が地球1個分であるという仮定のシナリオ。これにより、環粒子の自己重力がはるかに強くなり、環は自発的に多数の衛星に合体し始めます。衛星はさらに互いに衝突し、より大きな惑星サイズの天体に成長します。"
+
+msgctxt "asset:sims/merging_black_holes.sim#/bodies/0/state/name"
+msgid "Black Hole 1"
+msgstr "ブラックホール1"
+
+msgctxt "asset:sims/merging_black_holes.sim#/bodies/1/state/name"
+msgid "Black Hole 2"
+msgstr "ブラックホール2"
+
+msgctxt "asset:sims/merging_black_holes.sim#/bodies/2/state/name"
+msgid "Ring 2"
+msgstr "リング2"
+
+msgctxt "asset:sims/merging_black_holes.sim#/bodies/3/state/name"
+msgid "Ring 1"
+msgstr "リング1"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/merging_black_holes.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/merging_black_holes.txt#/"
+msgid "Two black holes orbit a common center of mass. Due to the emission of gravitational waves, they gradually lose their angular momentum and get closer to each other, until they collide and merge into a single black hole."
+msgstr "2つのブラックホールが共通の重心を周回します。重力波の放出により、それらは徐々に角運動量を失い、互いに近づき、最終的に衝突して単一のブラックホールに合体します。"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/1/state/name"
+msgid "Mirror 1"
+msgstr "ミラー1"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/2/state/name"
+msgid "Mirror 2"
+msgstr "ミラー2"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/3/state/name"
+msgid "Mirror 3"
+msgstr "ミラー3"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/4/state/name"
+msgid "Mirror 4"
+msgstr "ミラー4"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/5/state/name"
+msgid "Mirror 5"
+msgstr "ミラー5"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/bodies/6/state/name"
+msgid "Mirror 6"
+msgstr "ミラー6"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/camera_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/materials/4/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/materials/5/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/setup_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/mirrors_in_orbit.sim#/simulation_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/mirrors_in_orbit.txt#/"
+msgid "What would it look like if there were giant mirrors orbiting Earth?"
+msgstr "地球を周回する巨大な鏡があったらどう見えるでしょうか？"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/bodies/0/state/name"
+msgid "Planet 1"
+msgstr "惑星 1"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/bodies/1/state/name"
+msgid "Planet 2"
+msgstr "惑星 2"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/mixing_of_atmospheres.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/mixing_of_atmospheres.txt#/"
+msgid "Two gas giants with large semi-transparent atmospheres collide and merge together."
+msgstr "2つの大きな半透明の大気を持つガス巨星が衝突して融合します。"
+
+msgctxt "asset:sims/moonmoon.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/moonmoon.sim#/bodies/1/state/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/moonmoon.sim#/bodies/2/state/name"
+msgid "Moonmoon 1"
+msgstr "ムーンムーン1"
+
+msgctxt "asset:sims/moonmoon.sim#/bodies/3/state/name"
+msgid "Moonmoon 2"
+msgstr "ムーンムーン2"
+
+msgctxt "asset:sims/moonmoon.sim#/bodies/4/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/moonmoon.sim#/camera_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/11/mat/name"
+msgid "better Iron"
+msgstr "より良い鉄"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/4/mat/name"
+msgid "Dense gas 2"
+msgstr "高密度ガス2"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/5/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/6/mat/name"
+msgid "Hydrogen 2"
+msgstr "水素 2"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/7/mat/name"
+msgid "Hydrogen 3"
+msgstr "水素 3"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/8/mat/name"
+msgid "Hydrogen 4"
+msgstr "水素4"
+
+msgctxt "asset:sims/moonmoon.sim#/materials/9/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/moonmoon.sim#/setup_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/moonmoon.sim#/simulation_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/moonmoon.txt#/"
+msgid "Could a moon have a sattelite of its own? Celestial bodies orbiting moons are called submoons (or \"moonmoons\"). Although there is no known submoon in our solar system, they are theoretically possible and under certain conditions can have stable orbits."
+msgstr "月はそれ自身の衛星を持つことができるでしょうか？月を周回する天体はサブムーン（または「ムーンムーン」）と呼ばれます。太陽系には既知のサブムーンはありませんが、理論的には可能であり、特定の条件下で安定した軌道を持つことができます。"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/bodies/1/state/name"
+msgid "Theia"
+msgstr "テイア"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/12/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/13/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/origin_of_the_moon.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/origin_of_the_moon.txt#/"
+msgid "Our moon was likely created when a protoplanet named Theia collided with Earth and ejected a large amount of debris that later reaccumulated into a single satellite."
+msgstr "私たちの月は、原始惑星テイアが地球に衝突し、大量の破片を放出し、それが後に再集積して単一の衛星になったときに形成された可能性が高いです。"
+
+msgctxt "asset:sims/planetary_magnet.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/planetary_magnet.sim#/bodies/1/state/name"
+msgid "Magnet"
+msgstr "磁石"
+
+msgctxt "asset:sims/planetary_magnet.sim#/materials/0/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/planetary_magnet.sim#/materials/1/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/planetary_magnet.txt#/"
+msgid "A massive magnet flies close to the Earth, pulling its iron core out."
+msgstr "巨大な磁石が地球に接近し、その鉄の核を引き出します。"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/bodies/0/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/bodies/1/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/protoplanetary_disk.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/protoplanetary_disk.txt#/"
+msgid "A disk of planetesimals orbit the Sun and gradually grow into planets due to mutual collisions and gravitational attraction. Note that both the sizes and masses of the planetesimals were significantly increased in the simulation to speed up the accretion."
+msgstr "微惑星の円盤が太陽を周回し、相互衝突と重力引力により徐々に惑星に成長します。微惑星のサイズと質量は、降着を速めるためにシミュレーションで大幅に増加されていることに注意してください。"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/bodies/0/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/bodies/1/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/bodies/2/state/name"
+msgid "Crab Pulsar"
+msgstr "かにパルサー"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/pulsar_interacting_with_ring.txt#/"
+msgid "A massive pulsar and Saturn orbit around a common center of mass. The tidal forces of the pulsar disrupt the otherwise perfectly circular ring of Saturn."
+msgstr "巨大なパルサーと土星が共通の重心を周回します。パルサーの潮汐力は、土星の完全な円形の環を破壊します。"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/14/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/15/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/16/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/17/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/18/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/19/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/20/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/rapidly_rotating_earth.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/rapidly_rotating_earth.txt#/"
+msgid "What if the day on Earth didn't last 24 hours but only one hour? It wouldn't be too pretty. Let's just say the flat-earthers would be temporarily correct."
+msgstr "地球の1日が24時間ではなく1時間だけだったらどうなるでしょうか？あまりきれいではないでしょう。フラットアース派が一時的に正しいと言うだけにしましょう。"
+
+msgctxt "asset:sims/ring_galaxy.sim#/bodies/0/state/name"
+msgid "Galaxy"
+msgstr "銀河"
+
+msgctxt "asset:sims/ring_galaxy.sim#/bodies/1/state/name"
+msgid "Dwarf galaxy"
+msgstr "矮小銀河"
+
+msgctxt "asset:sims/ring_galaxy.sim#/materials/0/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/ring_galaxy.sim#/materials/1/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/ring_galaxy.txt#/"
+msgid "A disk galaxy is perturbed by a smaller dwarf galaxy passing through the center. The tidal force causes the stars to form a circle, creating a so-called ring galaxy."
+msgstr "円盤銀河が中心を通過する小さな矮小銀河によって摂動を受けます。潮汐力により恒星が円を形成し、いわゆるリング銀河が作成されます。"
+
+msgctxt "asset:sims/roche_limit.sim#/bodies/0/state/name"
+msgid "Neptune"
+msgstr "海王星"
+
+msgctxt "asset:sims/roche_limit.sim#/bodies/1/state/name"
+msgid "Triton"
+msgstr "トリトン"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/roche_limit.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/roche_limit.txt#/"
+msgid "The simulation shows the eventual fate of Triton, the biggest moon of Neptune. Due to the tidal interaction with Neptune, the orbit of Triton slowly shrinks. In about 3 billion years, Triton will fall below so-called Roche limit, a distance at which the tidal force of Neptune becomes stronger than Triton's own gravity. The tidal forces will tear Triton apart, forming a large ring system around Neptune."
+msgstr "このシミュレーションは、海王星の最大の衛星であるトリトンの最終的な運命を示しています。海王星との潮汐相互作用により、トリトンの軌道はゆっくりと縮小します。約30億年後、トリトンはロッシュ限界（海王星の潮汐力がトリトン自身の重力よりも強くなる距離）を下回ります。潮汐力はトリトンを引き裂き、海王星の周りに大きな環系を形成します。"
+
+msgctxt "asset:sims/rocket_launch.sim#/bodies/0/state/name"
+msgid "Earth"
+msgstr "地球"
+
+msgctxt "asset:sims/rocket_launch.sim#/bodies/1/state/name"
+msgid "Rocket"
+msgstr "ロケット"
+
+msgctxt "asset:sims/rocket_launch.sim#/bodies/2/state/name"
+msgid "Thruster"
+msgstr "スラスター"
+
+msgctxt "asset:sims/rocket_launch.sim#/bodies/3/state/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/rocket_launch.sim#/camera_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Rocket"
+msgstr "ロケット"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/11/mat/name"
+msgid "better Iron"
+msgstr "より良い鉄"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/4/mat/name"
+msgid "Dense gas 2"
+msgstr "高密度ガス2"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/5/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/6/mat/name"
+msgid "Hydrogen 2"
+msgstr "水素 2"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/7/mat/name"
+msgid "Hydrogen 3"
+msgstr "水素 3"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/8/mat/name"
+msgid "Hydrogen 4"
+msgstr "水素4"
+
+msgctxt "asset:sims/rocket_launch.sim#/materials/9/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/rocket_launch.sim#/setup_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Rocket"
+msgstr "ロケット"
+
+msgctxt "asset:sims/rocket_launch.sim#/simulation_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Rocket"
+msgstr "ロケット"
+
+msgctxt "asset:sims/rocket_launch.txt#/"
+msgid "This preset demonstrates how to use the Thruster object. A makeshift rocket (a cylinder with an attached thruster) accelerates, reaches escape velocity, and flies towards the moon."
+msgstr "このプリセットは、スラスターオブジェクトの使用方法を示しています。即席ロケット（スラスターが取り付けられた円柱）は加速し、脱出速度に達し、月に向かって飛びます。"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/bodies/0/state/name"
+msgid "Mars"
+msgstr "火星"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/bodies/1/state/name"
+msgid "Mars (1)"
+msgstr "火星 (1)"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/rugby_ball_planet.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/rugby_ball_planet.txt#/"
+msgid "Two Mars-sized planets move in close orbit around the common center of mass. Due to the proximity, planets deform and merge into a single planet with a shape similar to the dwarf planet Haumea."
+msgstr "2つの火星サイズの惑星が共通の重心の周りを近い軌道で移動します。接近のため、惑星は変形し、準惑星ハウメアに似た形状の単一の惑星に融合します。"
+
+msgctxt "asset:sims/sagittarius_A.sim#/bodies/0/state/name"
+msgid "Sagittarius A*"
+msgstr "いて座A*"
+
+msgctxt "asset:sims/sagittarius_A.sim#/bodies/1/state/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/19/mat/name"
+msgid "Luminous stars"
+msgstr "明るい恒星"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/20/mat/name"
+msgid "Venus Atmosphere"
+msgstr "金星の大気"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/21/mat/name"
+msgid "Earth Atmosphere"
+msgstr "地球大気"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/22/mat/name"
+msgid "Mars Atmosphere"
+msgstr "火星の大気"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/23/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/24/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/sagittarius_A.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/sagittarius_A.txt#/"
+msgid "The simulation shows Sagittarius A*, the supermassive black hole in the center of the Milky Way, and an accretion disk that orbits it. It shows the light of the accretion disk distorted due to the massive gravitational influence of the black hole."
+msgstr "このシミュレーションは、天の川銀河の中心にある超大質量ブラックホールであるいて座A*と、それを周回する降着円盤を示しています。ブラックホールの巨大な重力の影響により、降着円盤の光が歪んでいる様子が見られます。"
+
+msgctxt "asset:sims/shearing_sheet.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/shearing_sheet.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/shearing_sheet.txt#/"
+msgid "The simulation shows a small part of a ring system, co-moving with the particles in the center. You can see the formation of structures in the ring due to the mutual collisions and gravity of particles."
+msgstr "このシミュレーションは、リングシステムの一部を、中心の粒子とともに移動しながら示しています。粒子同士の衝突と重力により、リング内に構造が形成される様子が見られます。"
+
+msgctxt "asset:sims/solar_evolution.sim#/bodies/0/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/11/mat/name"
+msgid "better Iron"
+msgstr "より良い鉄"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/4/mat/name"
+msgid "Dense gas 2"
+msgstr "高密度ガス2"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/5/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/6/mat/name"
+msgid "Hydrogen 2"
+msgstr "水素 2"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/7/mat/name"
+msgid "Hydrogen 3"
+msgstr "水素 3"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/8/mat/name"
+msgid "Hydrogen 4"
+msgstr "水素4"
+
+msgctxt "asset:sims/solar_evolution.sim#/materials/9/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/solar_evolution.txt#/"
+msgid "The stellar structure solver shows the history and the future of the Sun, from the zero-age main sequence (ZAMS) to the Red giant phase."
+msgstr "恒星構造ソルバーは、太陽の歴史と未来を、ゼロエイジ主系列星（ZAMS）から赤色巨星段階まで示します。"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/bodies/0/state/name"
+msgid "Spaceship"
+msgstr "宇宙船"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/bodies/1/state/name"
+msgid "Projectile"
+msgstr "発射体"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/spaceship_hit_by_missile.txt#/"
+msgid "A spaceship hit by a high speed projectile, breaking the hull of the ship into pieces."
+msgstr "高速の飛翔体に衝突された宇宙船が、船体を粉々に砕かれています。"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/bodies/1/state/name"
+msgid "Betelgeuse"
+msgstr "ベテルギウス"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/star_disrupting_globular_cluster.txt#/"
+msgid "A star with the mass of 50 thousand Suns flies through the center of a globular cluster. The extreme gravitational force of the massive star disrupts the cluster and ejects large fraction of cluster stars into space."
+msgstr "太陽の5万倍の質量を持つ恒星が、球状星団の中心を通過します。この大質量星の極端な重力により星団は乱され、星団の星の大部分が宇宙空間に放出されます。"
+
+msgctxt "asset:sims/star_formation.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/star_formation.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/star_formation.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/star_formation.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/star_formation.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/star_formation.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/star_formation.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/star_formation.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/star_formation.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/star_formation.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/star_formation.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/star_formation.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/star_formation.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/star_formation.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/star_formation.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/star_formation.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/star_formation.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/star_formation.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/star_formation.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/star_formation.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/star_formation.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/star_formation.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/star_formation.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/star_formation.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/star_formation.txt#/"
+msgid "A small part of a molecular cloud that spontaneously collapses due to Jeans instability. The cloud is fragmented into several clumps of gas that collide and form one or few protostars. The simulation is set up with periodic boundary conditions to model part of a much larger cloud."
+msgstr "ジーンズ不安定性により自発的に崩壊する分子雲の一部です。雲はいくつかのガスの塊に分裂し、それらが衝突して1つまたは少数の原始星を形成します。このシミュレーションは、より大きな雲の一部をモデル化するために周期境界条件で設定されています。"
+
+msgctxt "asset:sims/starship_breakup.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/starship_breakup.sim#/camera_path/0/handler/data/name"
+msgid "Camera"
+msgstr "カメラ"
+
+msgctxt "asset:sims/starship_breakup.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Object 172"
+msgstr "天体172"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/12/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/13/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/14/mat/name"
+msgid "Venus Atmosphere"
+msgstr "金星の大気"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/15/mat/name"
+msgid "Earth Atmosphere"
+msgstr "地球大気"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/16/mat/name"
+msgid "Mars Atmosphere"
+msgstr "火星の大気"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/17/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/18/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/starship_breakup.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/starship_breakup.txt#/"
+msgid "The simulation shows the Starship spacecraft being broken apart into a cloud of fragments that create a glowing trail when moving through the atmosphere."
+msgstr "このシミュレーションは、スターシップ宇宙船が破片の雲に分解され、大気圏を移動する際に輝く軌跡を残す様子を示しています。"
+
+msgctxt "asset:sims/stellar_collision.sim#/bodies/0/state/name"
+msgid "Star 1"
+msgstr "恒星 1"
+
+msgctxt "asset:sims/stellar_collision.sim#/bodies/1/state/name"
+msgid "Star 2"
+msgstr "恒星 2"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/stellar_collision.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/stellar_collision.txt#/"
+msgid "Normally, the stars are too far from each other to directly collide with each other. This simulation shows what would happen if such an event happened. Surprisingly, this wouldn't cause a supernova, instead both stars merge into larger star while ejecting material to its orbit."
+msgstr "通常、恒星同士は直接衝突するには遠すぎます。このシミュレーションは、そのような事象が起こった場合に何が起こるかを示しています。驚くべきことに、これは超新星爆発を引き起こさず、代わりに両方の恒星が合体してより大きな恒星になり、物質を軌道に放出します。"
+
+msgctxt "asset:sims/stellar_prominences.sim#/bodies/0/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/stellar_prominences.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/stellar_prominences.txt#/"
+msgid "The simulation shows a star creating prominences, filaments of plasma ejected outwards and slowly falling back to the stellar surface. For the purposes of this simulation, the prominence rate is increased significantly."
+msgstr "このシミュレーションは、恒星がプロミネンス（外側に放出され、ゆっくりと恒星表面に落下するプラズマのフィラメント）を生成する様子を示しています。このシミュレーションの目的のため、プロミネンスの発生率は大幅に増加しています。"
+
+msgctxt "asset:sims/strange_planet.sim#/bodies/0/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/strange_planet.sim#/bodies/1/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/strange_planet.sim#/bodies/2/state/name"
+msgid "Strange planet"
+msgstr "奇妙な惑星"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/strange_planet.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/strange_planet.txt#/"
+msgid "Strange matter (or strangelet) is a hypothetical type of exotic matter than can convert baryonic matter into more strange matter. The simulation shows a collision of a small body made of strange matter with a ring system, causing a chain reaction that eventually makes the entire planet strange."
+msgstr "ストレンジクォーク物質（またはストレンジレット）は、バリオン物質をより多くのストレンジクォーク物質に変換できる仮説上のエキゾチック物質の一種です。このシミュレーションは、ストレンジクォーク物質でできた小さな天体がリングシステムに衝突し、連鎖反応を引き起こして最終的に惑星全体をストレンジクォーク物質に変える様子を示しています。"
+
+msgctxt "asset:sims/surface_cratering.sim#/bodies/0/state/name"
+msgid "Object"
+msgstr "天体"
+
+msgctxt "asset:sims/surface_cratering.sim#/bodies/1/state/name"
+msgid "Meteoroid"
+msgstr "流星体"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/15/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/16/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/17/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/18/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/surface_cratering.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/surface_cratering.txt#/"
+msgid "A high-speed meteoroid hits the ground, creating a transient crater and ejecting a lot of debris away from the impact point."
+msgstr "高速の流星体が地面に衝突し、一時的なクレーターを作り、多くの破片を衝突点から放出します。"
+
+msgctxt "asset:sims/three-body_problem.sim#/bodies/0/state/name"
+msgid "Star 1"
+msgstr "恒星 1"
+
+msgctxt "asset:sims/three-body_problem.sim#/bodies/1/state/name"
+msgid "Star 2"
+msgstr "恒星 2"
+
+msgctxt "asset:sims/three-body_problem.sim#/bodies/2/state/name"
+msgid "Star 3"
+msgstr "恒星3"
+
+msgctxt "asset:sims/three-body_problem.sim#/bodies/3/state/name"
+msgid "Planet"
+msgstr "惑星"
+
+msgctxt "asset:sims/three-body_problem.sim#/materials/0/mat/name"
+msgid "Basalt 2"
+msgstr "玄武岩 2"
+
+msgctxt "asset:sims/three-body_problem.sim#/materials/1/mat/name"
+msgid "Basalt 23"
+msgstr "玄武岩 23"
+
+msgctxt "asset:sims/three-body_problem.sim#/materials/2/mat/name"
+msgid "Custom atmosphere"
+msgstr "カスタム大気"
+
+msgctxt "asset:sims/three-body_problem.sim#/materials/3/mat/name"
+msgid "Custom atmosphere 2"
+msgstr "カスタム大気 2"
+
+msgctxt "asset:sims/three-body_problem.sim#/materials/4/mat/name"
+msgid "Disk 2"
+msgstr "円盤 2"
+
+msgctxt "asset:sims/three-body_problem.sim#/materials/5/mat/name"
+msgid "Orange atmosphere"
+msgstr "オレンジ大気"
+
+msgctxt "asset:sims/three-body_problem.txt#/"
+msgid "The three-body problem is a name for the motion of three celestial bodies that gravitationally attract each other. Unlike the two-body problem, the three-body problem has no general solution and it depends sensitively on the initial conditions, exibiting so-called 'deterministic chaos'."
+msgstr "三体問題とは、互いに重力で引き合う3つの天体の運動を指す名前です。二体問題とは異なり、三体問題には一般的な解がなく、初期条件に敏感に依存し、いわゆる「決定論的カオス」を示します。"
+
+msgctxt "asset:sims/tidal_bulges.sim#/bodies/0/state/name"
+msgid "Star"
+msgstr "恒星"
+
+msgctxt "asset:sims/tidal_bulges.sim#/bodies/1/state/name"
+msgid "Satellite"
+msgstr "衛星"
+
+msgctxt "asset:sims/tidal_bulges.sim#/bodies/2/state/name"
+msgid "Ocean"
+msgstr "海洋"
+
+msgctxt "asset:sims/tidal_bulges.sim#/camera_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Satellite"
+msgstr "衛星"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/13/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/14/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/15/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/16/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/17/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/tidal_bulges.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/tidal_bulges.sim#/setup_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Satellite"
+msgstr "衛星"
+
+msgctxt "asset:sims/tidal_bulges.sim#/simulation_page/tiles/tiles/0/data/tracker/tracker/data/name"
+msgid "Satellite"
+msgstr "衛星"
+
+msgctxt "asset:sims/tidal_bulges.txt#/"
+msgid "A toy model showing how the tidal force from the central star creates two tidal bulges on an orbiting planet, one on the side facing the star and one on the opposite side."
+msgstr "中心の恒星からの潮汐力が、周回する惑星に2つの潮汐バルジ（恒星に面する側と反対側）を作り出す様子を示すおもちゃモデルです。"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/bodies/0/state/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/bodies/1/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/camera_path/0/handler/data/tracked/data/name"
+msgid "Moon"
+msgstr "月"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/tidal_fragmentation_of_moon.txt#/"
+msgid "Moon is approaching Sun on a hyperbolic orbit. As it gets close and passes the Roche limit, the Moon's own gravity is no match for the gravity of Sun and the poor Moon gets spaghettified, stretched into a cigar-shaped objects, which is later fragmented and reaccumulated into a number of smaller bodies."
+msgstr "月が双曲線軌道で太陽に接近しています。近づいてロッシュ限界を通過すると、月自身の重力は太陽の重力には敵わず、哀れな月はスパゲッティ化され、葉巻型の物体に引き伸ばされ、その後、分裂して多数の小さな天体に再集積されます。"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/bodies/0/state/name"
+msgid "Saturn"
+msgstr "土星"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/bodies/1/state/name"
+msgid "Uranus"
+msgstr "天王星"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/bodies/2/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/bodies/3/state/name"
+msgid "Ring (1)"
+msgstr "リング (1)"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/0/mat/name"
+msgid "Basalt"
+msgstr "玄武岩"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/1/mat/name"
+msgid "Olivine"
+msgstr "かんらん石"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/10/mat/name"
+msgid "White Dwarf"
+msgstr "白色矮星"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/11/mat/name"
+msgid "Neutron Star"
+msgstr "中性子星"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/12/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/13/mat/name"
+msgid "Nebula"
+msgstr "星雲"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/14/mat/name"
+msgid "Atmosphere"
+msgstr "大気"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/15/mat/name"
+msgid "Clouds"
+msgstr "雲"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/16/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/17/mat/name"
+msgid "Antimatter"
+msgstr "反物質"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/18/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/19/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/2/mat/name"
+msgid "Iron"
+msgstr "鉄"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/20/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/21/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/22/mat/name"
+msgid "Elliptical"
+msgstr "楕円"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/3/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/4/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/5/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/6/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/7/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/8/mat/name"
+msgid "Dense gas"
+msgstr "高密度ガス"
+
+msgctxt "asset:sims/two_ringed_planets.sim#/materials/9/mat/name"
+msgid "Dust"
+msgstr "塵"
+
+msgctxt "asset:sims/two_ringed_planets.txt#/"
+msgid "Two planets with ring systems orbit around common center of mass. Due to gravitational influence of the companion planet, the ring particles are disturbed, move between the planets and some are ejected away."
+msgstr "リングシステムを持つ2つの惑星が共通の重心の周りを公転しています。伴惑星の重力の影響により、リング粒子は乱され、惑星間を移動し、一部は放出されます。"
+
+msgctxt "asset:sims/wormhole.sim#/bodies/0/state/name"
+msgid "White Hole"
+msgstr "ホワイトホール"
+
+msgctxt "asset:sims/wormhole.sim#/bodies/1/state/name"
+msgid "Worm hole"
+msgstr "ワームホール"
+
+msgctxt "asset:sims/wormhole.sim#/bodies/2/state/name"
+msgid "Sun"
+msgstr "太陽"
+
+msgctxt "asset:sims/wormhole.sim#/bodies/3/state/name"
+msgid "Ring"
+msgstr "リング"
+
+msgctxt "asset:sims/wormhole.sim#/materials/0/mat/name"
+msgid "Water"
+msgstr "水"
+
+msgctxt "asset:sims/wormhole.sim#/materials/1/mat/name"
+msgid "Hydrogen"
+msgstr "水素"
+
+msgctxt "asset:sims/wormhole.sim#/materials/10/mat/name"
+msgid "Halo"
+msgstr "ハロー"
+
+msgctxt "asset:sims/wormhole.sim#/materials/2/mat/name"
+msgid "Helium"
+msgstr "ヘリウム"
+
+msgctxt "asset:sims/wormhole.sim#/materials/3/mat/name"
+msgid "Nitrogen"
+msgstr "窒素"
+
+msgctxt "asset:sims/wormhole.sim#/materials/4/mat/name"
+msgid "Oxygen"
+msgstr "酸素"
+
+msgctxt "asset:sims/wormhole.sim#/materials/5/mat/name"
+msgid "Strange matter"
+msgstr "ストレンジ物質"
+
+msgctxt "asset:sims/wormhole.sim#/materials/6/mat/name"
+msgid "Interstellar gas"
+msgstr "星間ガス"
+
+msgctxt "asset:sims/wormhole.sim#/materials/7/mat/name"
+msgid "Dark Matter"
+msgstr "暗黒物質"
+
+msgctxt "asset:sims/wormhole.sim#/materials/8/mat/name"
+msgid "Disk"
+msgstr "円盤"
+
+msgctxt "asset:sims/wormhole.sim#/materials/9/mat/name"
+msgid "Bulge"
+msgstr "バルジ"
+
+msgctxt "asset:sims/wormhole.txt#/"
+msgid "Wormhole is a theoretical connection between two point in space. In this simulation, a wormhole is created by connecting a black hole to a white hole - anything that enters the black hole is ejected from the white hole. Keep in mind that this is a purely theoretical simulation, neither white holes not wormholes have been observed in our universe."
+msgstr "ワームホールは、空間内の2点を結ぶ理論上の接続です。このシミュレーションでは、ブラックホールをホワイトホールに接続することでワームホールが作成されます。ブラックホールに入るものはすべてホワイトホールから放出されます。これは純粋に理論上のシミュレーションであり、ホワイトホールもワームホールも私たちの宇宙では観測されていないことに注意してください。"
+

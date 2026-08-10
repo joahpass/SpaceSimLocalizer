@@ -1,0 +1,10 @@
+{
+  "Simulation": "シミュレーション",
+  "Object": "天体",
+  "Black hole": "ブラックホール",
+  "Accretion disk": "降着円盤",
+  "Settings": "設定",
+  "Solver": "ソルバー",
+  "Particle": "粒子",
+  "Time step": "時間刻み"
+}

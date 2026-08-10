@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "locale": "ja-JP",
+  "display_name": "日本語",
+  "pack_version": "0.1.0",
+  "minimum_tool_version": "1.1.1",
+  "release_channel": "preview",
+  "capabilities": [
+    "asset-visible-text",
+    "exe-reference-scoped",
+    "runtime-display-alias-catalog",
+    "font-cjk"
+  ],
+  "steam_app_id": "4055380",
+  "source_catalog_version": "24640309-deepseek-ja-preview",
+  "supported_builds": [
+    {
+      "build_id": "24640309",
+      "exe_sha256": "7CC5CDF0F5F4BD2DF5F8EBB834C713503620A36408576268A5BE24CA69232CA6",
+      "assets_sha256": "2A37E15EF4FC4FE895E948B8E0CCECA4299BED318003B68523931A3FF82C7A44"
+    }
+  ],
+  "font": {
+    "file": "NotoSansSC-SpaceSim-JP.ttf",
+    "name": "Noto Sans SC SpaceSim Japanese Subset",
+    "license": "SIL Open Font License 1.1",
+    "asset_targets": [
+      "fonts/B612.ttf",
+      "fonts/B612-Bold.ttf",
+      "fonts/DejaVuSans.ttf",
+      "fonts/DroidSans.ttf",
+      "fonts/DroidSans-Bold.ttf",
+      "fonts/Inconsolata-Regular.ttf"
+    ]
+  },
+  "completion": 1.0
+}

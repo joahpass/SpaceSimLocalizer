@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+- Added Japanese (`ja-JP`) and French (`fr-FR`) preview language packs generated
+  from the same reviewed UI-only reference set as the Chinese stable pack.
+- Added target-specific Noto font subsets with complete glyph validation.
+- Added reusable locale-preparation and glyph-export CLI commands.
+- Release builds now publish the GUI EXE, CLI EXE, and every language pack as
+  individual GitHub assets in addition to the all-in-one ZIP.
+
 ## 1.1.1
 
 - Replaced the generic boxed Chinese-character logo with a restrained text mark.

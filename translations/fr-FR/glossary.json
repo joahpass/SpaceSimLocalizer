@@ -1,0 +1,10 @@
+{
+  "Simulation": "simulation",
+  "Object": "astre",
+  "Black hole": "trou noir",
+  "Accretion disk": "disque d’accrétion",
+  "Settings": "paramètres",
+  "Solver": "solveur",
+  "Particle": "particule",
+  "Time step": "pas de temps"
+}

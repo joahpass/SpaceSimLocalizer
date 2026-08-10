@@ -219,7 +219,7 @@
                                      IsIndeterminate="True" Visibility="Collapsed"
                                      Foreground="{StaticResource AccentBrush}"
                                      Background="#E7E3DE"/>
-                        <TextBlock Text="v1.1.1" FontSize="10" Foreground="#99938D"
+                        <TextBlock Text="v1.2.0" FontSize="10" Foreground="#99938D"
                                    Margin="0,9,0,0"/>
                     </StackPanel>
                 </Border>

@@ -58,6 +58,57 @@ static async Task<int> RunAsync(string[] args)
                 Console.WriteLine($"Built {output}");
                 return 0;
             }
+            case "prepare-locale":
+            {
+                var input = Require(args, 1, "approved source PO");
+                var output = Require(args, 2, "output PO");
+                var locale = Require(args, 3, "target locale");
+                var source = PoCatalog.Read(input);
+                var target = new PoCatalog { Language = locale };
+                target.Entries.AddRange(source.Entries
+                    .Where(entry =>
+                        !entry.Fuzzy
+                        && !string.IsNullOrWhiteSpace(entry.Translation)
+                        && !string.Equals(entry.Source, entry.Translation,
+                            StringComparison.Ordinal))
+                    .Select(entry => entry with { Translation = "", Fuzzy = true }));
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
+                target.Write(output);
+                Console.WriteLine(
+                    $"Prepared {target.Entries.Count} approved entries for {locale}.");
+                return 0;
+            }
+            case "export-glyphs":
+            {
+                var source = Require(args, 1, "language pack source directory");
+                var output = Require(args, 2, "glyph text output");
+                var characters = new SortedSet<char>(
+                    Enumerable.Range(0x20, 0x7F - 0x20).Select(value => (char)value));
+                foreach (var poName in new[] { "exe.po", "assets.po" })
+                {
+                    var catalog = PoCatalog.Read(Path.Combine(source, poName));
+                    foreach (var entry in catalog.Entries.Where(entry =>
+                                 !entry.Fuzzy && !string.IsNullOrWhiteSpace(entry.Translation)))
+                        foreach (var character in entry.Translation)
+                            characters.Add(character);
+                }
+                var aliasPath = Path.Combine(source, "display-aliases.json");
+                if (File.Exists(aliasPath))
+                {
+                    var aliases = JsonSerializer.Deserialize<DisplayAliasDocument>(
+                        File.ReadAllText(aliasPath),
+                        new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                    if (aliases is not null)
+                        foreach (var alias in aliases.Aliases)
+                            foreach (var character in alias.Translation)
+                                characters.Add(character);
+                }
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output))!);
+                File.WriteAllText(output, new string(characters.ToArray()),
+                    new System.Text.UTF8Encoding(false));
+                Console.WriteLine($"Exported {characters.Count} glyph characters.");
+                return 0;
+            }
             case "build-exe-refs":
             {
                 var game = Require(args, 1, "game directory");
@@ -166,14 +217,16 @@ static async Task<int> RunAsync(string[] args)
             {
                 var game = Require(args, 1, "game directory");
                 var pack = Require(args, 2, "language pack");
-                var result = new SafeInstaller().Apply(game, pack);
+                var result = new SafeInstaller(ReadStringOption(args, "--state-root"))
+                    .Apply(game, pack);
                 Console.WriteLine(JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }));
                 return 0;
             }
             case "verify":
             {
                 var game = Require(args, 1, "game directory");
-                var failures = new SafeInstaller().Verify(game);
+                var failures = new SafeInstaller(ReadStringOption(args, "--state-root"))
+                    .Verify(game);
                 if (args.Contains("--json", StringComparer.OrdinalIgnoreCase))
                 {
                     Console.WriteLine(JsonSerializer.Serialize(new
@@ -195,7 +248,7 @@ static async Task<int> RunAsync(string[] args)
             case "restore":
             {
                 var game = Require(args, 1, "game directory");
-                new SafeInstaller().Restore(game);
+                new SafeInstaller(ReadStringOption(args, "--state-root")).Restore(game);
                 Console.WriteLine("Original game files restored.");
                 return 0;
             }
@@ -446,6 +499,15 @@ static string? Optional(string directory, string name)
     return File.Exists(path) ? path : null;
 }
 
+static string? ReadStringOption(string[] args, string option)
+{
+    var index = Array.FindIndex(args,
+        value => string.Equals(value, option, StringComparison.OrdinalIgnoreCase));
+    return index >= 0
+        ? Require(args, index + 1, option + " value")
+        : null;
+}
+
 static string ReadSecret()
 {
     var result = new System.Text.StringBuilder();
@@ -606,15 +668,17 @@ SpaceSimLocalizer CLI
 
   scan <game-dir>
   export-po <game-dir> <output-dir> [locale]
+  prepare-locale <approved-source.po> <output.po> <target-locale>
+  export-glyphs <pack-source-dir> <output.txt>
   build-pack <pack-source-dir> <output.sslpack>
   build-exe-refs <game-dir> <exe.po> <output.json> [ui-classification.json]
   promote-mixed-ui <full-exe.po> <safe-exe.po> <ui-classification.json>
   locate-text <game-dir> <text> [text...]
   unpack <assets.data> <output-dir>
   build-method-map <pack-source-dir> <output.json>
-  apply <game-dir> <pack.sslpack>
-  verify <game-dir> [--json]
-  restore <game-dir>
+  apply <game-dir> <pack.sslpack> [--state-root <directory>]
+  verify <game-dir> [--json] [--state-root <directory>]
+  restore <game-dir> [--state-root <directory>]
   credential-set <name>
   translate-ai <po-path> <base-url> <model> <credential-name>
   translate-ai-all <po-path> <base-url> <model> <credential-name> [--batch 30] [--approve]

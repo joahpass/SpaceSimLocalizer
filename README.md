@@ -9,10 +9,21 @@ SpaceSim Build `24640309`。
 
 ## 玩家使用
 
-1. 从 [Releases](https://github.com/joahpass/SpaceSimLocalizer/releases/latest) 下载
-   `SpaceSimLocalizer-win-x64.zip` 并完整解压。
-2. 运行 `SpaceSimLocalizer.exe`。工具会自动检测 Steam 游戏目录。
-3. 点击“一键汉化”，完成后启动游戏。恢复时再次打开工具并点击“恢复原版”。
+小白推荐从 [Releases](https://github.com/joahpass/SpaceSimLocalizer/releases/latest)
+下载 `SpaceSimLocalizer-win-x64.zip` 并完整解压，其中已经包含程序和全部语言包。
+
+也可以直接下载单独文件：
+
+- [`SpaceSimLocalizer.exe`](https://github.com/joahpass/SpaceSimLocalizer/releases/latest/download/SpaceSimLocalizer.exe)
+- [`SpaceSim-zh-CN.sslpack`](https://github.com/joahpass/SpaceSimLocalizer/releases/latest/download/SpaceSim-zh-CN.sslpack)
+- [`SpaceSim-ja-JP.sslpack`](https://github.com/joahpass/SpaceSimLocalizer/releases/latest/download/SpaceSim-ja-JP.sslpack)
+- [`SpaceSim-fr-FR.sslpack`](https://github.com/joahpass/SpaceSimLocalizer/releases/latest/download/SpaceSim-fr-FR.sslpack)
+
+把程序和需要的 `.sslpack` 放进同一文件夹，运行 `SpaceSimLocalizer.exe`。
+工具会自动检测 Steam 游戏目录；选择语言后应用即可，恢复时点击“恢复原版”。
+
+简体中文包为稳定版。日语和法语包完整覆盖同一套安全文本，但目前属于 DeepSeek
+生成的预览版，欢迎母语玩家在 Issue 中提交术语和语气修正。
 
 v1.1 起，启动器采用紧凑的桌面工具界面，并将“总览”“语言包”
 “诊断与恢复”分区展示。默认页面只保留玩家最常用的一键操作，外部语言包、

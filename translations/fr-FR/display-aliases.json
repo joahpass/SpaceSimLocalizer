@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "aliases": [
+    { "scope": "solver.family", "source": "N-Body", "translation": "N-corps", "storage_value": "N-Body" },
+    { "scope": "solver.integrator", "source": "Leapfrog", "translation": "Leapfrog", "storage_value": "Leapfrog" },
+    { "scope": "solver.initial_point", "source": "Quantile average", "translation": "Moyenne des quantiles", "storage_value": "Quantile average" },
+    { "scope": "history.interpolation", "source": "Cubic", "translation": "Cubique", "storage_value": "Cubic" },
+    { "scope": "history.content", "source": "Minimal", "translation": "Minimal", "storage_value": "Minimal" },
+    { "scope": "history.saving_policy", "source": "Never", "translation": "Jamais", "storage_value": "Never" },
+    { "scope": "history.removal_policy", "source": "Remove intermediate", "translation": "Supprimer les intermédiaires", "storage_value": "Remove intermediate" }
+  ]
+}
