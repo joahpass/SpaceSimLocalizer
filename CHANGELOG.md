@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- Replaced the generic boxed Chinese-character logo with a restrained text mark.
+- Added a persistent Chinese/English launcher-language switch.
+- Moved static and runtime UI copy into matching localization dictionaries so
+  additional launcher languages can be added without redesigning the window.
+
 ## 1.1.0
 
 - Redesigned the WPF launcher as a compact desktop utility inspired by

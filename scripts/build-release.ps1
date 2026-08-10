@@ -3,7 +3,10 @@ $ErrorActionPreference = "Stop"
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $artifactRoot = Join-Path $projectRoot "artifacts"
 $publishRoot = Join-Path $artifactRoot "publish"
-$distRoot = Join-Path $artifactRoot "dist"
+$guiProjectPath = Join-Path $projectRoot "src\SpaceSimLocalizer.Gui\SpaceSimLocalizer.Gui.csproj"
+[xml]$guiProject = Get-Content -Raw -LiteralPath $guiProjectPath
+$releaseVersion = [string]$guiProject.Project.PropertyGroup.Version
+$distRoot = Join-Path $artifactRoot "dist-$releaseVersion"
 $packPath = Join-Path $artifactRoot "SpaceSim-zh-CN.sslpack"
 
 dotnet build (Join-Path $projectRoot "SpaceSimLocalizer.sln") -c Release

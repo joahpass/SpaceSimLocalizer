@@ -15,17 +15,37 @@ namespace SpaceSimLocalizer.Gui;
 public partial class MainWindow : Window
 {
     private const string RepositoryUrl = "https://github.com/joahpass/SpaceSimLocalizer";
+    private static readonly string UiLanguagePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "SpaceSimLocalizer", "ui-language.txt");
     private readonly SafeInstaller _installer = new();
     private InstallationStatus? _status;
     private IReadOnlyList<LanguagePackDescriptor> _packs = [];
     private bool _synchronizingLanguage;
+    private bool _isEnglish;
+    private string _currentPageKey = "PageOverview";
     private LanguagePackDescriptor? SelectedPack => LanguageBox.SelectedItem as LanguagePackDescriptor;
+
+    private string T(string key) => TryFindResource(key)?.ToString() ?? key;
+    private string F(string key, params object?[] args) =>
+        string.Format(T(key), args);
 
     public MainWindow()
     {
         InitializeComponent();
         Loaded += async (_, _) =>
         {
+            try
+            {
+                if (File.Exists(UiLanguagePath)
+                    && string.Equals(File.ReadAllText(UiLanguagePath).Trim(), "en-US",
+                        StringComparison.OrdinalIgnoreCase))
+                    SetUiLanguage(english: true, persist: false);
+            }
+            catch
+            {
+                // UI language persistence is optional and must never block startup.
+            }
             BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1,
                 TimeSpan.FromMilliseconds(220))
             {
@@ -53,7 +73,7 @@ public partial class MainWindow : Window
         };
         return candidates.FirstOrDefault(File.Exists)
                ?? throw new FileNotFoundException(
-                   "未找到语言包。请重新解压完整发布包，或在高级设置中选择 .sslpack。");
+                   T("PackNotFound"));
     }
 
     private void LoadLanguagePacks(LanguagePackDescriptor? select = null)
@@ -78,7 +98,7 @@ public partial class MainWindow : Window
     private async Task RefreshStatusAsync()
     {
         var directory = GameDirectoryBox.Text;
-        await ExecuteAsync("正在检测游戏…", () =>
+        await ExecuteAsync(T("StatusDetecting"), () =>
         {
             _status = _installer.GetStatus(directory);
             Dispatcher.Invoke(UpdateStatusCard);
@@ -91,44 +111,44 @@ public partial class MainWindow : Window
         if (_status is null) return;
         GamePathText.Text = _status.GameDirectory;
         LanguageMetricValue.Text = SelectedPack?.DisplayName
-                                   ?? (_status.Locale ?? "未选择");
-        BackupMetricValue.Text = _status.HasBackup ? "备份可用" : "尚未备份";
+                                   ?? (_status.Locale ?? T("NotSelected"));
+        BackupMetricValue.Text = _status.HasBackup ? T("BackupAvailable") : T("BackupMissing");
         BuildText.Text = string.IsNullOrEmpty(_status.ExeSha256)
             ? ""
             : $"Build {SupportedGame.BuildId} · EXE {_status.ExeSha256[..12]}…";
         switch (_status.Kind)
         {
             case InstallationKind.Original:
-                GameMetricValue.Text = "原版已就绪";
+                GameMetricValue.Text = T("OriginalReady");
                 PrimaryButton.Content = SelectedPack is null
-                    ? "缺少语言包"
-                    : $"应用{SelectedPack.DisplayName}";
+                    ? T("MissingPack")
+                    : F("ApplyFormat", SelectedPack.DisplayName);
                 PrimaryButton.IsEnabled = SelectedPack is not null;
                 break;
             case InstallationKind.Localized:
                 GameMetricValue.Text = string.IsNullOrWhiteSpace(_status.Locale)
-                    ? "语言包已应用"
-                    : "汉化已启用";
+                    ? T("PackApplied")
+                    : T("LocalizationEnabled");
                 LanguageMetricValue.Text = SelectedPack is not null
                                            && string.Equals(SelectedPack.Locale, _status.Locale,
                                                StringComparison.OrdinalIgnoreCase)
                     ? SelectedPack.DisplayName
-                    : _status.Locale ?? "已应用";
+                    : _status.Locale ?? T("Applied");
                 PrimaryButton.Content = SelectedPack is not null
                                         && !string.Equals(SelectedPack.Locale, _status.Locale,
                                             StringComparison.OrdinalIgnoreCase)
-                    ? $"切换为{SelectedPack.DisplayName}"
-                    : "恢复原版";
+                    ? F("SwitchFormat", SelectedPack.DisplayName)
+                    : T("RestoreOriginal");
                 PrimaryButton.IsEnabled = _status.HasBackup;
                 break;
             case InstallationKind.Unknown:
-                GameMetricValue.Text = "版本不兼容";
-                PrimaryButton.Content = "无法汉化";
+                GameMetricValue.Text = T("VersionUnsupported");
+                PrimaryButton.Content = T("CannotLocalize");
                 PrimaryButton.IsEnabled = false;
                 break;
             default:
-                GameMetricValue.Text = "未找到游戏";
-                PrimaryButton.Content = "选择目录";
+                GameMetricValue.Text = T("GameNotFound");
+                PrimaryButton.Content = T("ChooseDirectory");
                 PrimaryButton.IsEnabled = true;
                 break;
         }
@@ -153,17 +173,18 @@ public partial class MainWindow : Window
         if (_status?.Kind is not (InstallationKind.Original or InstallationKind.Localized)
             || SelectedPack is null) return;
         if (MessageBox.Show(this,
-                $"将备份原版文件并应用“{SelectedPack.DisplayName}”。失败时会自动恢复，是否继续？",
-                "应用语言包", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                F("ApplyConfirmFormat", SelectedPack.DisplayName),
+                T("ApplyPackTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
-        await ExecuteAsync("正在应用简体中文…", () =>
+        await ExecuteAsync(F("ApplyingFormat", SelectedPack.DisplayName), () =>
         {
             var result = _installer.Apply(GameDirectoryBox.Text, ResolvePackPath());
             var verification = _installer.Verify(GameDirectoryBox.Text);
             if (verification.Count > 0)
                 throw new InvalidDataException(string.Join(Environment.NewLine, verification));
-            return $"{SelectedPack.DisplayName}应用完成：EXE {result.ExeTranslations} 条，资源 {result.AssetTranslations} 条。\n"
-                   + "原版备份已保存。现在可以启动游戏。";
+            return F("ApplyResultFormat", SelectedPack.DisplayName,
+                       result.ExeTranslations, result.AssetTranslations)
+                   + Environment.NewLine + T("BackupSaved");
         });
         await RefreshStatusAsync();
     }
@@ -172,7 +193,7 @@ public partial class MainWindow : Window
     {
         var dialog = new OpenFolderDialog
         {
-            Title = "选择包含 SpaceSim.exe 的游戏目录",
+            Title = T("FolderDialogTitle"),
             InitialDirectory = Directory.Exists(GameDirectoryBox.Text) ? GameDirectoryBox.Text : null
         };
         if (dialog.ShowDialog(this) == true)
@@ -183,8 +204,8 @@ public partial class MainWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = "选择 SpaceSim 语言包",
-            Filter = "SpaceSim 语言包 (*.sslpack)|*.sslpack|所有文件 (*.*)|*.*"
+            Title = T("PackDialogTitle"),
+            Filter = T("PackFilter")
         };
         if (dialog.ShowDialog(this) == true)
         {
@@ -201,16 +222,16 @@ public partial class MainWindow : Window
     }
 
     private async void Scan_Click(object sender, RoutedEventArgs e) =>
-        await ExecuteAsync("正在扫描游戏…", () =>
+        await ExecuteAsync(T("Scanning"), () =>
             JsonSerializer.Serialize(GameScanner.Scan(GameDirectoryBox.Text),
                 new JsonSerializerOptions { WriteIndented = true }));
 
     private async void Verify_Click(object sender, RoutedEventArgs e) =>
-        await ExecuteAsync("正在验证文件…", () =>
+        await ExecuteAsync(T("Verifying"), () =>
         {
             var failures = _installer.Verify(GameDirectoryBox.Text);
             return failures.Count == 0
-                ? "验证通过：EXE、资源包和备份状态正常。"
+                ? T("VerifySuccess")
                 : string.Join(Environment.NewLine, failures);
         });
 
@@ -218,13 +239,13 @@ public partial class MainWindow : Window
 
     private async Task RestoreAsync()
     {
-        if (MessageBox.Show(this, "恢复已保存的原版 EXE 和资源包？",
-                "恢复原版", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+        if (MessageBox.Show(this, T("RestoreConfirm"),
+                T("RestoreOriginal"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
-        await ExecuteAsync("正在恢复原版…", () =>
+        await ExecuteAsync(T("Restoring"), () =>
         {
             _installer.Restore(GameDirectoryBox.Text);
-            return "原版文件已恢复。";
+            return T("RestoreDone");
         });
         await RefreshStatusAsync();
     }
@@ -239,11 +260,11 @@ public partial class MainWindow : Window
                 WorkingDirectory = GameDirectoryBox.Text,
                 UseShellExecute = true
             });
-            StatusText.Text = "游戏已启动";
+            StatusText.Text = T("GameLaunched");
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, "启动失败", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, ex.Message, T("LaunchFailed"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -280,20 +301,21 @@ public partial class MainWindow : Window
         Primary_Click(sender, e);
 
     private void OverviewNav_Click(object sender, RoutedEventArgs e) =>
-        ShowView(OverviewView, "运行总览", OverviewNavButton);
+        ShowView(OverviewView, "PageOverview", OverviewNavButton);
 
     private void LanguageNav_Click(object sender, RoutedEventArgs e) =>
-        ShowView(LanguageView, "语言与翻译", LanguageNavButton);
+        ShowView(LanguageView, "PageLanguage", LanguageNavButton);
 
     private void DiagnosticsNav_Click(object sender, RoutedEventArgs e) =>
-        ShowView(DiagnosticsView, "诊断与备份", DiagnosticsNavButton);
+        ShowView(DiagnosticsView, "PageDiagnostics", DiagnosticsNavButton);
 
-    private void ShowView(FrameworkElement view, string title, Button activeButton)
+    private void ShowView(FrameworkElement view, string pageKey, Button activeButton)
     {
         OverviewView.Visibility = view == OverviewView ? Visibility.Visible : Visibility.Collapsed;
         LanguageView.Visibility = view == LanguageView ? Visibility.Visible : Visibility.Collapsed;
         DiagnosticsView.Visibility = view == DiagnosticsView ? Visibility.Visible : Visibility.Collapsed;
-        PageTitleText.Text = title;
+        _currentPageKey = pageKey;
+        PageTitleText.Text = T(pageKey);
 
         foreach (var button in new[]
                  {
@@ -323,6 +345,43 @@ public partial class MainWindow : Window
             new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
     }
 
+    private void ToggleUiLanguage_Click(object sender, RoutedEventArgs e)
+        => SetUiLanguage(!_isEnglish, persist: true);
+
+    private void SetUiLanguage(bool english, bool persist)
+    {
+        _isEnglish = english;
+        var dictionaries = Application.Current.Resources.MergedDictionaries;
+        dictionaries.Clear();
+        dictionaries.Add(new ResourceDictionary
+        {
+            Source = new Uri(
+                _isEnglish
+                    ? "Resources/Strings.en-US.xaml"
+                    : "Resources/Strings.zh-CN.xaml",
+                UriKind.Relative)
+        });
+
+        UiLanguageButton.Content = _isEnglish ? "中文" : "English";
+        PageTitleText.Text = T(_currentPageKey);
+        UpdateButton.Content = T("CheckUpdate");
+        if (Progress.Visibility != Visibility.Visible)
+            StatusText.Text = T("Ready");
+        if (_status is not null)
+            UpdateStatusCard();
+
+        if (!persist) return;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(UiLanguagePath)!);
+            File.WriteAllText(UiLanguagePath, _isEnglish ? "en-US" : "zh-CN");
+        }
+        catch
+        {
+            // A read-only profile should not prevent the language from changing now.
+        }
+    }
+
     private async void Update_Click(object sender, RoutedEventArgs e) =>
         await CheckForUpdatesAsync(silent: false);
 
@@ -339,20 +398,20 @@ public partial class MainWindow : Window
             var current = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0);
             if (Version.TryParse(tag, out var latest) && latest > current)
             {
-                UpdateButton.Content = $"发现 v{latest}";
-                if (MessageBox.Show(this, $"发现新版本 v{latest}，打开 GitHub 下载页？",
-                        "可用更新", MessageBoxButton.YesNo, MessageBoxImage.Information)
+                UpdateButton.Content = F("UpdateFoundFormat", latest);
+                if (MessageBox.Show(this, F("UpdatePromptFormat", latest),
+                        T("UpdateAvailable"), MessageBoxButton.YesNo, MessageBoxImage.Information)
                     == MessageBoxResult.Yes)
                     Process.Start(new ProcessStartInfo(RepositoryUrl + "/releases/latest")
                         { UseShellExecute = true });
             }
             else if (!silent)
-                MessageBox.Show(this, "当前已经是最新版本。", "检查更新");
+                MessageBox.Show(this, T("UpToDate"), T("CheckUpdate"));
         }
         catch (Exception ex)
         {
             if (!silent)
-                MessageBox.Show(this, $"暂时无法检查更新：{ex.Message}", "检查更新");
+                MessageBox.Show(this, F("UpdateFailedFormat", ex.Message), T("CheckUpdate"));
         }
     }
 
@@ -366,16 +425,16 @@ public partial class MainWindow : Window
         {
             var output = await Task.Run(action);
             OutputText.Text = output;
-            StatusText.Text = "完成";
+            StatusText.Text = T("Completed");
             StatusDot.Fill = new SolidColorBrush(Color.FromRgb(0x2E, 0x8B, 0x68));
         }
         catch (Exception ex)
         {
             OutputText.Text = ex.ToString();
-            StatusText.Text = "失败";
+            StatusText.Text = T("Failed");
             StatusDot.Fill = new SolidColorBrush(Color.FromRgb(0xB9, 0x4B, 0x5A));
             if (showDialog)
-                MessageBox.Show(this, ex.Message, "操作失败", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(this, ex.Message, T("OperationFailed"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
         finally
         {
