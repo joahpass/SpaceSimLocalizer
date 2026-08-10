@@ -28,7 +28,14 @@ $releaseZip = Join-Path $artifactRoot "SpaceSimLocalizer-win-x64.zip"
 if (Test-Path -LiteralPath $releaseZip) { Remove-Item -LiteralPath $releaseZip -Force }
 Compress-Archive -Path (Join-Path $distRoot "*") -DestinationPath $releaseZip -CompressionLevel Optimal
 
-$hashTargets = @($releaseZip, $packPath)
+$workshopZip = Join-Path $artifactRoot "SpaceSimLocalizer-Workshop-Materials.zip"
+if (Test-Path -LiteralPath $workshopZip) { Remove-Item -LiteralPath $workshopZip -Force }
+Compress-Archive -Path `
+    (Join-Path $projectRoot "workshop\*"), `
+    (Join-Path $projectRoot "assets\branding\spacesim-localizer-cover.png") `
+    -DestinationPath $workshopZip -CompressionLevel Optimal
+
+$hashTargets = @($releaseZip, $packPath, $workshopZip)
 $hashLines = foreach ($target in $hashTargets) {
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $target).Hash.ToLowerInvariant()
     "$hash  $([IO.Path]::GetFileName($target))"
