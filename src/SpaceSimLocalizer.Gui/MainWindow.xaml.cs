@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Microsoft.Win32;
 using SpaceSimLocalizer.Core;
 
@@ -25,6 +26,11 @@ public partial class MainWindow : Window
         InitializeComponent();
         Loaded += async (_, _) =>
         {
+            BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1,
+                TimeSpan.FromMilliseconds(220))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            });
             var discovered = GameDiscovery.FindSpaceSim();
             GameDirectoryBox.Text = discovered ?? Environment.CurrentDirectory;
             LoadLanguagePacks();
@@ -294,12 +300,27 @@ public partial class MainWindow : Window
                      OverviewNavButton, LanguageNavButton, DiagnosticsNavButton
                  })
         {
-            button.Background = Brushes.Transparent;
-            button.Foreground = new SolidColorBrush(Color.FromRgb(0x69, 0x63, 0x5D));
+            button.ClearValue(BackgroundProperty);
+            button.ClearValue(ForegroundProperty);
+            button.ClearValue(FontWeightProperty);
         }
 
-        activeButton.Background = new SolidColorBrush(Color.FromRgb(0xE9, 0xE3, 0xFB));
-        activeButton.Foreground = new SolidColorBrush(Color.FromRgb(0x5E, 0x45, 0xC2));
+        activeButton.Background = new SolidColorBrush(Color.FromRgb(0xEC, 0xE8, 0xF8));
+        activeButton.Foreground = new SolidColorBrush(Color.FromRgb(0x58, 0x43, 0xB1));
+        activeButton.FontWeight = FontWeights.SemiBold;
+
+        view.Opacity = 0;
+        if (view.RenderTransform is TranslateTransform translate)
+        {
+            translate.X = 12;
+            translate.BeginAnimation(TranslateTransform.XProperty,
+                new DoubleAnimation(12, 0, TimeSpan.FromMilliseconds(180))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                });
+        }
+        view.BeginAnimation(OpacityProperty,
+            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(150)));
     }
 
     private async void Update_Click(object sender, RoutedEventArgs e) =>
