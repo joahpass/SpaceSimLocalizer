@@ -1,7 +1,20 @@
 name: 汉化问题 / Bug report
 description: 报告遗漏英文、显示异常或工具故障
 title: "[Bug] "
+labels:
+  - bug
 body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: 使用的语言包
+      options:
+        - 简体中文（zh-CN）
+        - 日语（ja-JP）
+        - 法语（fr-FR）
+        - 仅启动器界面
+    validations:
+      required: true
   - type: input
     id: tool
     attributes:
@@ -25,3 +38,10 @@ body:
     attributes:
       label: 扫描或验证输出
       description: 请删除用户名、私有路径和任何密钥；不要上传游戏文件。
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 隐私与安全确认
+      options:
+        - label: 我已删除 API 密钥、Steam 凭据、私人路径和游戏文件。
+          required: true

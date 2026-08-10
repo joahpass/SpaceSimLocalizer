@@ -1,6 +1,6 @@
 # SpaceSim Localizer
 
-[English](#english) · [下载最新版](https://github.com/joahpass/SpaceSimLocalizer/releases/latest)
+[简体中文](README.md) · [English](README.en.md) · [下载最新版](https://github.com/joahpass/SpaceSimLocalizer/releases/latest)
 
 ![SpaceSim Localizer](assets/branding/spacesim-localizer-cover.png)
 
@@ -84,18 +84,6 @@ CLI 命令见 `SpaceSimLocalizer.Cli.exe --help`。
 
 问题反馈请附上工具版本、SpaceSim Build ID、扫描输出和复现页面，不要上传游戏 EXE、
 `assets.data`、Steam 凭据或 API 密钥。
-
-## English
-
-SpaceSim Localizer is an open-source, reversible Simplified Chinese localization
-tool for Steam App `4055380`, currently verified against Build `24640309`.
-Download the self-contained Windows x64 package from
-[GitHub Releases](https://github.com/joahpass/SpaceSimLocalizer/releases/latest),
-extract the whole ZIP, run `SpaceSimLocalizer.exe`, and choose the one-click action.
-
-The tool backs up pristine files, validates hashes and exact PE reference
-fingerprints, and can restore the original installation at any time. It is
-unofficial and is not affiliated with the SpaceSim developer or Valve.
 
 ## License
 
