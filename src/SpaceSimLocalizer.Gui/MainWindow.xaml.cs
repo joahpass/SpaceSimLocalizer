@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using Microsoft.Win32;
 using SpaceSimLocalizer.Core;
 
@@ -16,6 +17,7 @@ public partial class MainWindow : Window
     private readonly SafeInstaller _installer = new();
     private InstallationStatus? _status;
     private IReadOnlyList<LanguagePackDescriptor> _packs = [];
+    private bool _synchronizingLanguage;
     private LanguagePackDescriptor? SelectedPack => LanguageBox.SelectedItem as LanguagePackDescriptor;
 
     public MainWindow()
@@ -63,6 +65,8 @@ public partial class MainWindow : Window
             : _packs.FirstOrDefault(pack =>
                   string.Equals(pack.Path, select.Path, StringComparison.OrdinalIgnoreCase))
               ?? select;
+        LanguagePageBox.ItemsSource = _packs;
+        LanguagePageBox.SelectedItem = LanguageBox.SelectedItem;
     }
 
     private async Task RefreshStatusAsync()
@@ -80,22 +84,30 @@ public partial class MainWindow : Window
     {
         if (_status is null) return;
         GamePathText.Text = _status.GameDirectory;
+        LanguageMetricValue.Text = SelectedPack?.DisplayName
+                                   ?? (_status.Locale ?? "未选择");
+        BackupMetricValue.Text = _status.HasBackup ? "备份可用" : "尚未备份";
         BuildText.Text = string.IsNullOrEmpty(_status.ExeSha256)
             ? ""
             : $"Build {SupportedGame.BuildId} · EXE {_status.ExeSha256[..12]}…";
         switch (_status.Kind)
         {
             case InstallationKind.Original:
-                GameStateText.Text = "已找到原版 SpaceSim";
+                GameMetricValue.Text = "原版已就绪";
                 PrimaryButton.Content = SelectedPack is null
                     ? "缺少语言包"
                     : $"应用{SelectedPack.DisplayName}";
                 PrimaryButton.IsEnabled = SelectedPack is not null;
                 break;
             case InstallationKind.Localized:
-                GameStateText.Text = string.IsNullOrWhiteSpace(_status.Locale)
+                GameMetricValue.Text = string.IsNullOrWhiteSpace(_status.Locale)
                     ? "语言包已应用"
-                    : $"{_status.Locale} 已启用";
+                    : "汉化已启用";
+                LanguageMetricValue.Text = SelectedPack is not null
+                                           && string.Equals(SelectedPack.Locale, _status.Locale,
+                                               StringComparison.OrdinalIgnoreCase)
+                    ? SelectedPack.DisplayName
+                    : _status.Locale ?? "已应用";
                 PrimaryButton.Content = SelectedPack is not null
                                         && !string.Equals(SelectedPack.Locale, _status.Locale,
                                             StringComparison.OrdinalIgnoreCase)
@@ -104,12 +116,12 @@ public partial class MainWindow : Window
                 PrimaryButton.IsEnabled = _status.HasBackup;
                 break;
             case InstallationKind.Unknown:
-                GameStateText.Text = "版本不兼容或文件已修改";
+                GameMetricValue.Text = "版本不兼容";
                 PrimaryButton.Content = "无法汉化";
                 PrimaryButton.IsEnabled = false;
                 break;
             default:
-                GameStateText.Text = "未找到 SpaceSim";
+                GameMetricValue.Text = "未找到游戏";
                 PrimaryButton.Content = "选择目录";
                 PrimaryButton.IsEnabled = true;
                 break;
@@ -177,6 +189,8 @@ public partial class MainWindow : Window
                 .ToArray();
             LanguageBox.ItemsSource = _packs;
             LanguageBox.SelectedItem = descriptor;
+            LanguagePageBox.ItemsSource = _packs;
+            LanguagePageBox.SelectedItem = descriptor;
         }
     }
 
@@ -234,15 +248,58 @@ public partial class MainWindow : Window
         await RefreshStatusAsync();
     }
 
-    private void Advanced_Click(object sender, RoutedEventArgs e) =>
-        AdvancedPanel.Visibility = AdvancedPanel.Visibility == Visibility.Visible
-            ? Visibility.Collapsed
-            : Visibility.Visible;
-
     private void Language_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (!_synchronizingLanguage)
+        {
+            _synchronizingLanguage = true;
+            LanguagePageBox.SelectedItem = LanguageBox.SelectedItem;
+            _synchronizingLanguage = false;
+        }
         if (_status is not null)
             UpdateStatusCard();
+    }
+
+    private void LanguagePage_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_synchronizingLanguage) return;
+        _synchronizingLanguage = true;
+        LanguageBox.SelectedItem = LanguagePageBox.SelectedItem;
+        _synchronizingLanguage = false;
+        if (_status is not null)
+            UpdateStatusCard();
+    }
+
+    private void ApplySelectedLanguage_Click(object sender, RoutedEventArgs e) =>
+        Primary_Click(sender, e);
+
+    private void OverviewNav_Click(object sender, RoutedEventArgs e) =>
+        ShowView(OverviewView, "运行总览", OverviewNavButton);
+
+    private void LanguageNav_Click(object sender, RoutedEventArgs e) =>
+        ShowView(LanguageView, "语言与翻译", LanguageNavButton);
+
+    private void DiagnosticsNav_Click(object sender, RoutedEventArgs e) =>
+        ShowView(DiagnosticsView, "诊断与备份", DiagnosticsNavButton);
+
+    private void ShowView(FrameworkElement view, string title, Button activeButton)
+    {
+        OverviewView.Visibility = view == OverviewView ? Visibility.Visible : Visibility.Collapsed;
+        LanguageView.Visibility = view == LanguageView ? Visibility.Visible : Visibility.Collapsed;
+        DiagnosticsView.Visibility = view == DiagnosticsView ? Visibility.Visible : Visibility.Collapsed;
+        PageTitleText.Text = title;
+
+        foreach (var button in new[]
+                 {
+                     OverviewNavButton, LanguageNavButton, DiagnosticsNavButton
+                 })
+        {
+            button.Background = Brushes.Transparent;
+            button.Foreground = new SolidColorBrush(Color.FromRgb(0x69, 0x63, 0x5D));
+        }
+
+        activeButton.Background = new SolidColorBrush(Color.FromRgb(0xE9, 0xE3, 0xFB));
+        activeButton.Foreground = new SolidColorBrush(Color.FromRgb(0x5E, 0x45, 0xC2));
     }
 
     private async void Update_Click(object sender, RoutedEventArgs e) =>
@@ -281,6 +338,7 @@ public partial class MainWindow : Window
     private async Task ExecuteAsync(string status, Func<string> action, bool showDialog = true)
     {
         Progress.Visibility = Visibility.Visible;
+        StatusDot.Fill = new SolidColorBrush(Color.FromRgb(0xA5, 0x6A, 0x18));
         StatusText.Text = status;
         PrimaryButton.IsEnabled = false;
         try
@@ -288,11 +346,13 @@ public partial class MainWindow : Window
             var output = await Task.Run(action);
             OutputText.Text = output;
             StatusText.Text = "完成";
+            StatusDot.Fill = new SolidColorBrush(Color.FromRgb(0x2E, 0x8B, 0x68));
         }
         catch (Exception ex)
         {
             OutputText.Text = ex.ToString();
             StatusText.Text = "失败";
+            StatusDot.Fill = new SolidColorBrush(Color.FromRgb(0xB9, 0x4B, 0x5A));
             if (showDialog)
                 MessageBox.Show(this, ex.Message, "操作失败", MessageBoxButton.OK, MessageBoxImage.Error);
         }

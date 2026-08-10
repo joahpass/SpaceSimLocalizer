@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Redesigned the WPF launcher with a warm light theme inspired by
+  `astrbot_plugin_lifelike_companion`.
+- Added dedicated overview, language, and diagnostics workspaces.
+- Added at-a-glance game, language-pack, and pristine-backup status cards.
+- Kept language packs synchronized across the overview and language workspaces.
+- Moved external packs and recovery tooling into clearer maintenance surfaces.
+
 ## 1.0.0
 
 - Added one-click Chinese UI with automatic Steam library discovery.

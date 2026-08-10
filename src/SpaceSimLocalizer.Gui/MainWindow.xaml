@@ -1,125 +1,527 @@
 <Window x:Class="SpaceSimLocalizer.Gui.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SpaceSim 简体中文汉化工具" Height="700" Width="920"
-        MinHeight="620" MinWidth="780" WindowStartupLocation="CenterScreen"
-        Background="#07111F" Foreground="#F8FAFC">
+        Title="SpaceSim 多语言汉化工具" Height="760" Width="1120"
+        MinHeight="680" MinWidth="940" WindowStartupLocation="CenterScreen"
+        Background="#F3F0EA" Foreground="#24211E"
+        FontFamily="Segoe UI, Microsoft YaHei UI">
     <Window.Resources>
-        <Style TargetType="Button">
-            <Setter Property="Padding" Value="16,9"/>
-            <Setter Property="Margin" Value="0,0,10,0"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Background" Value="#24354B"/>
-            <Setter Property="Foreground" Value="#F8FAFC"/>
-            <Setter Property="Cursor" Value="Hand"/>
+        <SolidColorBrush x:Key="BrandBrush" Color="#7157D9"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#756F68"/>
+        <SolidColorBrush x:Key="LineBrush" Color="#DDD8D1"/>
+        <SolidColorBrush x:Key="PanelBrush" Color="#FFFDF9"/>
+
+        <DropShadowEffect x:Key="PanelShadow" Color="#463B2D" BlurRadius="22"
+                          ShadowDepth="5" Opacity="0.10"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="22"/>
+            <Setter Property="Effect" Value="{StaticResource PanelShadow}"/>
         </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="{StaticResource BrandBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                CornerRadius="11" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#B6B0AA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Padding" Value="15,9"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#FFFDF9"/>
+            <Setter Property="Foreground" Value="#3C3834"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#F1ECFF"/>
+                                <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#B9AAED"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.72"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Padding" Value="15,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#69635D"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavBorder" Background="{TemplateBinding Background}"
+                                CornerRadius="11" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavBorder" Property="Background" Value="#EEEAE4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style TargetType="TextBox">
-            <Setter Property="Padding" Value="10,8"/>
-            <Setter Property="Margin" Value="0,5,10,8"/>
-            <Setter Property="Background" Value="#132236"/>
-            <Setter Property="Foreground" Value="#E2E8F0"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="MinHeight" Value="41"/>
+            <Setter Property="Padding" Value="11,8"/>
+            <Setter Property="Background" Value="#FFFDF9"/>
+            <Setter Property="Foreground" Value="#3C3834"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="41"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Background" Value="#FFFDF9"/>
+            <Setter Property="Foreground" Value="#3C3834"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+        </Style>
+
+        <Style x:Key="EyebrowStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource BrandBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="CaptionStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
         </Style>
     </Window.Resources>
-    <Grid Margin="34">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,26">
-            <StackPanel>
-                <TextBlock Text="SpaceSim 简体中文" FontSize="32" FontWeight="SemiBold"/>
-                <TextBlock Text="自动检测 · 安全备份 · 随时恢复"
-                           Foreground="#94A3B8" FontSize="14" Margin="0,7,0,0"/>
-            </StackPanel>
-            <Button x:Name="UpdateButton" HorizontalAlignment="Right" VerticalAlignment="Top"
-                    Content="检查更新" Click="Update_Click"/>
-        </Grid>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="232"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="1" Background="#0F1D2E" BorderBrush="#263A52"
-                BorderThickness="1" CornerRadius="14" Padding="22">
+        <Border Grid.Column="0" Background="#F9F7F3" BorderBrush="#DED8D0"
+                BorderThickness="0,0,1,0" Padding="20,24">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel>
-                    <TextBlock Text="游戏状态" Foreground="#94A3B8" FontSize="13"/>
-                    <TextBlock x:Name="GameStateText" Text="正在检测 SpaceSim…"
-                               FontSize="21" FontWeight="SemiBold" Margin="0,6,0,0"/>
-                    <DockPanel Margin="0,12,20,0">
-                        <TextBlock Text="目标语言" Foreground="#94A3B8"
-                                   VerticalAlignment="Center" Margin="0,0,12,0"/>
-                        <ComboBox x:Name="LanguageBox" MinWidth="220"
-                                  DisplayMemberPath="DisplayName"
-                                  SelectionChanged="Language_SelectionChanged"/>
-                    </DockPanel>
-                    <TextBlock x:Name="GamePathText" TextWrapping="Wrap"
-                               Foreground="#94A3B8" Margin="0,8,20,0"/>
-                    <TextBlock x:Name="BuildText" Foreground="#64748B" Margin="0,4,20,0"/>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid Margin="2,0,0,28">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="40" Height="40" CornerRadius="12">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#7157D9" Offset="0"/>
+                                <GradientStop Color="#A96DCE" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="汉" Foreground="White" FontSize="20"
+                                   FontWeight="Bold" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="SPACESIM" Style="{StaticResource EyebrowStyle}"/>
+                        <TextBlock Text="汉化中心" FontWeight="SemiBold" FontSize="17"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="1">
+                    <Button x:Name="OverviewNavButton" Style="{StaticResource NavButtonStyle}"
+                            Click="OverviewNav_Click" Background="#E9E3FB"
+                            Foreground="#5E45C2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="01" FontSize="11" FontWeight="Bold"
+                                       Width="32" VerticalAlignment="Center"/>
+                            <TextBlock Text="运行总览" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="LanguageNavButton" Style="{StaticResource NavButtonStyle}"
+                            Click="LanguageNav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="02" FontSize="11" FontWeight="Bold"
+                                       Width="32" VerticalAlignment="Center"/>
+                            <TextBlock Text="语言与翻译" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="DiagnosticsNavButton" Style="{StaticResource NavButtonStyle}"
+                            Click="DiagnosticsNav_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="03" FontSize="11" FontWeight="Bold"
+                                       Width="32" VerticalAlignment="Center"/>
+                            <TextBlock Text="诊断与备份" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
-                <Button x:Name="PrimaryButton" Grid.Column="1" Content="一键汉化"
-                        FontSize="18" FontWeight="SemiBold" MinWidth="170"
-                        Background="#1677FF" Click="Primary_Click"/>
+
+                <Border Grid.Row="3" Background="#FFFDF9" BorderBrush="#E2DCD4"
+                        BorderThickness="1" CornerRadius="14" Padding="14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8"
+                                     Fill="#2E8B68" Margin="0,0,8,0"/>
+                            <TextBlock Text="工具状态" FontSize="11"
+                                       Foreground="{StaticResource MutedBrush}"/>
+                        </StackPanel>
+                        <TextBlock x:Name="StatusText" Text="就绪" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" Margin="0,7,0,0"/>
+                        <ProgressBar x:Name="Progress" Height="3" IsIndeterminate="True"
+                                     Visibility="Collapsed" Foreground="#7157D9"
+                                     Background="#E8E2DC" Margin="0,11,0,0"/>
+                    </StackPanel>
+                </Border>
             </Grid>
         </Border>
 
-        <WrapPanel Grid.Row="2" Margin="0,18,0,14">
-            <Button Content="启动游戏" Click="Launch_Click"/>
-            <Button Content="重新检测" Click="Refresh_Click"/>
-            <Button Content="高级设置" Click="Advanced_Click"/>
-        </WrapPanel>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <Grid Grid.Row="3">
-            <Border Background="#0B1726" CornerRadius="10" Padding="18">
+            <Grid Grid.Row="0" Margin="34,27,34,18">
                 <StackPanel>
-                    <TextBlock Text="操作记录" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                    <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <TextBlock x:Name="OutputText" TextWrapping="Wrap"
-                                   Foreground="#CBD5E1" Text="工具会自动寻找 Steam 中的 SpaceSim。"/>
-                    </ScrollViewer>
+                    <TextBlock Text="LOCALIZATION CENTER"
+                               Style="{StaticResource EyebrowStyle}"/>
+                    <TextBlock x:Name="PageTitleText" Text="运行总览" FontSize="30"
+                               FontWeight="SemiBold" Margin="0,4,0,0"/>
                 </StackPanel>
-            </Border>
-
-            <Border x:Name="AdvancedPanel" Visibility="Collapsed"
-                    Background="#101E30" BorderBrush="#334155" BorderThickness="1"
-                    CornerRadius="10" Padding="18">
-                <StackPanel>
-                    <DockPanel>
-                        <TextBlock Text="高级设置" FontSize="19" FontWeight="SemiBold"/>
-                        <Button Content="关闭" DockPanel.Dock="Right" HorizontalAlignment="Right"
-                                Click="Advanced_Click"/>
-                    </DockPanel>
-                    <TextBlock Text="游戏目录" Foreground="#94A3B8" Margin="0,16,0,0"/>
-                    <DockPanel>
-                        <Button Content="浏览" DockPanel.Dock="Right" Click="BrowseGame_Click"/>
-                        <TextBox x:Name="GameDirectoryBox"/>
-                    </DockPanel>
-                    <TextBlock Text="外部语言包（留空时使用随程序发布的简体中文包）"
-                               Foreground="#94A3B8" Margin="0,8,0,0"/>
-                    <DockPanel>
-                        <Button Content="选择" DockPanel.Dock="Right" Click="BrowsePack_Click"/>
-                        <TextBox x:Name="LanguagePackBox"/>
-                    </DockPanel>
-                    <WrapPanel Margin="0,12,0,0">
-                        <Button Content="扫描详情" Click="Scan_Click"/>
-                        <Button Content="验证文件" Click="Verify_Click"/>
-                        <Button Content="恢复原版" Click="Restore_Click"/>
-                    </WrapPanel>
-                    <CheckBox x:Name="CheckUpdatesBox" Content="启动时检查 GitHub 新版本"
-                              IsChecked="True" Margin="0,18,0,0"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button x:Name="UpdateButton" Content="检查更新"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="0,0,10,0" Click="Update_Click"/>
+                    <Button Content="启动 SpaceSim"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="18,10" MinHeight="40" Click="Launch_Click"/>
                 </StackPanel>
-            </Border>
-        </Grid>
+            </Grid>
 
-        <Grid Grid.Row="4" Margin="0,16,0,0">
-            <ProgressBar x:Name="Progress" Height="4" IsIndeterminate="True"
-                         Visibility="Collapsed" Foreground="#1677FF"/>
-            <TextBlock x:Name="StatusText" Text="就绪" Foreground="#94A3B8" Margin="0,11,0,0"/>
+            <Grid Grid.Row="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <Grid Margin="34,0,34,34">
+                        <Grid x:Name="OverviewView">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Background="#F7F0DF" BorderBrush="#E7D5A8"
+                                    BorderThickness="1" CornerRadius="13" Padding="15,12"
+                                    Margin="0,0,0,17">
+                                <Grid>
+                                    <TextBlock Text="●" Foreground="#A56A18" FontSize="10"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Margin="19,0,0,0" Foreground="#6B5125"
+                                               Text="所有补丁都从原版备份重新生成；未知版本或文件校验失败时不会修改游戏。"
+                                               TextWrapping="Wrap"/>
+                                </Grid>
+                            </Border>
+
+                            <Grid Grid.Row="1" Margin="0,0,0,17">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="游戏状态" Style="{StaticResource CaptionStyle}"/>
+                                        <TextBlock x:Name="GameMetricValue" Text="检测中"
+                                                   FontSize="19" FontWeight="SemiBold"
+                                                   Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="App 4055380" Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="当前语言" Style="{StaticResource CaptionStyle}"/>
+                                        <TextBlock x:Name="LanguageMetricValue" Text="简体中文"
+                                                   FontSize="19" FontWeight="SemiBold"
+                                                   Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="可随时切换语言包" Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="原版备份" Style="{StaticResource CaptionStyle}"/>
+                                        <TextBlock x:Name="BackupMetricValue" Text="正在检查"
+                                                   FontSize="19" FontWeight="SemiBold"
+                                                   Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="支持一键恢复" Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Grid Grid.Row="2" Margin="0,0,0,17">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.55*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="一键汉化" FontSize="20" FontWeight="SemiBold"/>
+                                        <TextBlock Grid.Row="1" Margin="0,7,0,0"
+                                                   Foreground="{StaticResource MutedBrush}"
+                                                   Text="自动识别版本、备份原文件并应用所选语言。"
+                                                   TextWrapping="Wrap"/>
+                                        <DockPanel Grid.Row="2" Margin="0,18,0,0">
+                                            <TextBlock Text="目标语言" Foreground="{StaticResource MutedBrush}"
+                                                       Width="74" VerticalAlignment="Center"/>
+                                            <ComboBox x:Name="LanguageBox" DisplayMemberPath="DisplayName"
+                                                      SelectionChanged="Language_SelectionChanged"/>
+                                        </DockPanel>
+                                        <Button x:Name="PrimaryButton" Grid.Row="3"
+                                                Content="一键汉化" FontSize="16"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                HorizontalAlignment="Stretch" Margin="0,18,0,0"
+                                                Click="Primary_Click"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="版本与文件" FontSize="20"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="游戏目录" Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,18,0,0"/>
+                                        <TextBlock x:Name="GamePathText" Text="正在查找…"
+                                                   TextWrapping="Wrap" Margin="0,5,0,0"
+                                                   Foreground="#3C3834"/>
+                                        <TextBlock Text="兼容信息" Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,16,0,0"/>
+                                        <TextBlock x:Name="BuildText" Text="Build 24640309"
+                                                   TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                        <Button Content="重新检测"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                HorizontalAlignment="Left" Margin="0,18,0,0"
+                                                Click="Refresh_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Border Grid.Row="3" Style="{StaticResource CardStyle}"
+                                    Effect="{x:Null}">
+                                <StackPanel>
+                                    <TextBlock Text="操作记录" FontSize="17"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="OutputText" TextWrapping="Wrap"
+                                               Foreground="#625C56" Margin="0,10,0,0"
+                                               Text="工具会自动寻找 Steam 中的 SpaceSim。"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Grid x:Name="LanguageView" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="220"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="已安装语言包" Style="{StaticResource EyebrowStyle}"/>
+                                        <TextBlock Text="选择你的界面语言" FontSize="24"
+                                                   FontWeight="SemiBold" Margin="0,7,0,0"/>
+                                        <TextBlock Margin="0,9,40,0" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource MutedBrush}"
+                                                   Text="不同语言包共享同一套安全补丁流程。界面字符串、资源文本和字体覆盖会分别校验，切换语言不会叠加旧补丁。"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="目标语言" Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,0,0,7"/>
+                                        <ComboBox x:Name="LanguagePageBox"
+                                                  DisplayMemberPath="DisplayName"
+                                                  SelectionChanged="LanguagePage_SelectionChanged"/>
+                                        <Button Content="应用所选语言"
+                                                Style="{StaticResource PrimaryButtonStyle}"
+                                                Margin="0,12,0,0" Click="ApplySelectedLanguage_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Grid Grid.Row="1" Margin="0,17,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="翻译层级" FontSize="18" FontWeight="SemiBold"/>
+                                        <TextBlock Text="界面文本" FontWeight="SemiBold" Margin="0,16,0,0"/>
+                                        <TextBlock Text="EXE 内经过引用点验证的菜单、选项与提示。"
+                                                   Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="资源文本" FontWeight="SemiBold" Margin="0,14,0,0"/>
+                                        <TextBlock Text="模拟说明、教程、更新日志与可见 JSON 字段。"
+                                                   Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="字体资源" FontWeight="SemiBold" Margin="0,14,0,0"/>
+                                        <TextBlock Text="按语言包字符集验证，不足时拒绝应用。"
+                                                   Style="{StaticResource CaptionStyle}" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="导入外部语言包" FontSize="18"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="用于社区语言、测试包或维护者预览。"
+                                                   Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,7,0,16"/>
+                                        <TextBox x:Name="LanguagePackBox"/>
+                                        <Button Content="选择 .sslpack"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                HorizontalAlignment="Left" Margin="0,12,0,0"
+                                                Click="BrowsePack_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+
+                        <Grid x:Name="DiagnosticsView" Visibility="Collapsed">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="游戏目录" Style="{StaticResource EyebrowStyle}"/>
+                                    <TextBlock Text="诊断目标" FontSize="24" FontWeight="SemiBold"
+                                               Margin="0,7,0,0"/>
+                                    <TextBlock Text="手动路径仅用于自动发现失败或维护者测试。"
+                                               Style="{StaticResource CaptionStyle}"
+                                               Margin="0,7,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="GameDirectoryBox"/>
+                                        <Button Grid.Column="1" Content="浏览"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="10,0,0,0" Click="BrowseGame_Click"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid Grid.Row="1" Margin="0,17,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.35*"/>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="文件与补丁检查" FontSize="18"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="读取游戏文件并输出扫描报告，不修改任何内容。"
+                                                   Style="{StaticResource CaptionStyle}"
+                                                   Margin="0,7,0,16"/>
+                                        <WrapPanel>
+                                            <Button Content="扫描详情"
+                                                    Style="{StaticResource SecondaryButtonStyle}"
+                                                    Margin="0,0,10,10" Click="Scan_Click"/>
+                                            <Button Content="验证文件"
+                                                    Style="{StaticResource SecondaryButtonStyle}"
+                                                    Margin="0,0,10,10" Click="Verify_Click"/>
+                                            <Button Content="恢复原版"
+                                                    Style="{StaticResource SecondaryButtonStyle}"
+                                                    Foreground="#B94B5A" Margin="0,0,10,10"
+                                                    Click="Restore_Click"/>
+                                        </WrapPanel>
+                                        <CheckBox x:Name="CheckUpdatesBox"
+                                                  Content="启动时检查 GitHub 新版本"
+                                                  IsChecked="True" Margin="0,12,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                    <StackPanel>
+                                        <TextBlock Text="安全策略" FontSize="18"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="✓  游戏运行中拒绝修改" Margin="0,16,0,0"/>
+                                        <TextBlock Text="✓  SHA-256 版本校验" Margin="0,10,0,0"/>
+                                        <TextBlock Text="✓  原子替换与失败回滚" Margin="0,10,0,0"/>
+                                        <TextBlock Text="✓  每次从原版备份生成" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
         </Grid>
     </Grid>
 </Window>
