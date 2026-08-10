@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+artifacts/publish/
+artifacts/
+tools/debug/
+translations/zh-CN/NotoSansSC-Regular.*
+translations/zh-CN/NotoSansSC-Variable.ttf
+.vs/
+*.user
+*.suo

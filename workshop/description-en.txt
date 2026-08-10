@@ -1,0 +1,14 @@
+[b]SpaceSim Simplified Chinese Localizer[/b]
+
+Verified for Steam App 4055380, Build 24640309.
+
+Download the open-source one-click tool from:
+https://github.com/joahpass/SpaceSimLocalizer/releases/latest
+
+Extract the full ZIP, run SpaceSimLocalizer.exe and choose the one-click action.
+The tool validates the game build, keeps a pristine backup and can restore the
+original files at any time.
+
+Subscribing to this Workshop item does not patch the game. This item is an
+information and update entry because SpaceSim consumes Workshop items as objects
+or simulations. Do not force the tool to apply to an unsupported game build.

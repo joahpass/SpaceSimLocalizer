@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Language: zh-CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgctxt "asset:sims/accretion_disk.txt#/"
+msgid "A red giant is in a close orbit around a black hole. The tidal forces cause the star to stretch and eventually disintegrate, creating a gas ring that orbits the central attractor. The gravity of the black hole makes the disk orbit at high speed and significatly increases its temperature, due to the viscosity of the gas, which is why the accretion disks are one of the most energetic systems in the universe.\r\n"
+msgstr "一颗红巨星正以很近的轨道环绕黑洞运行。潮汐力将恒星拉长并最终撕裂，形成环绕中心引力源的气体环。黑洞的引力使吸积盘高速旋转；气体黏性又显著提升其温度，因此吸积盘成为宇宙中能量最强的系统之一。\r\n"
+
+msgctxt "asset:sims/antimatter_earth.txt#/"
+msgid "What would happen if Earth collided with an anti-Earth, a planet made of anti-matter?"
+msgstr "如果地球与一颗由反物质构成的“反地球”相撞，会发生什么？"
+
+msgctxt "asset:sims/armor_penetration.txt#/"
+msgid "A high-speed projectile hits an iron target, punching a hole in the armor."
+msgstr "高速弹丸撞击铁制目标，并在装甲上击穿一个孔洞。"

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "aliases": [
+    {
+      "scope": "solver.family",
+      "source": "N-Body",
+      "translation": "N体",
+      "storage_value": "N-Body"
+    },
+    {
+      "scope": "solver.integrator",
+      "source": "Leapfrog",
+      "translation": "蛙跳积分",
+      "storage_value": "Leapfrog"
+    },
+    {
+      "scope": "solver.initial_point",
+      "source": "Quantile average",
+      "translation": "分位数平均",
+      "storage_value": "Quantile average"
+    },
+    {
+      "scope": "history.interpolation",
+      "source": "Cubic",
+      "translation": "三次插值",
+      "storage_value": "Cubic"
+    },
+    {
+      "scope": "history.content",
+      "source": "Minimal",
+      "translation": "最小数据",
+      "storage_value": "Minimal"
+    },
+    {
+      "scope": "history.saving_policy",
+      "source": "Never",
+      "translation": "从不",
+      "storage_value": "Never"
+    },
+    {
+      "scope": "history.removal_policy",
+      "source": "Remove intermediate",
+      "translation": "移除中间缓存",
+      "storage_value": "Remove intermediate"
+    }
+  ]
+}

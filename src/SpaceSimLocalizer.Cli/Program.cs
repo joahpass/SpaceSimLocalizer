@@ -1,0 +1,626 @@
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using SpaceSimLocalizer.Core;
+
+return await RunAsync(args);
+
+static async Task<int> RunAsync(string[] args)
+{
+    try
+    {
+        if (args.Length == 0 || args[0] is "-h" or "--help" or "help")
+        {
+            PrintHelp();
+            return 0;
+        }
+
+        var command = args[0].ToLowerInvariant();
+        switch (command)
+        {
+            case "scan":
+            {
+                var game = Require(args, 1, "game directory");
+                var report = GameScanner.Scan(game);
+                Console.WriteLine(JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+                return report.Supported ? 0 : 2;
+            }
+            case "export-po":
+            {
+                var game = Require(args, 1, "game directory");
+                var output = Require(args, 2, "output directory");
+                var locale = args.Length > 3 ? args[3] : "zh-CN";
+                Directory.CreateDirectory(output);
+                var catalogs = GameScanner.CreateCatalogs(game, locale);
+                catalogs.Exe.Write(Path.Combine(output, "exe.po"));
+                catalogs.Assets.Write(Path.Combine(output, "assets.po"));
+                Console.WriteLine($"Exported {catalogs.Exe.Entries.Count} EXE and {catalogs.Assets.Entries.Count} asset strings.");
+                return 0;
+            }
+            case "build-pack":
+            {
+                var source = Require(args, 1, "language pack source directory");
+                var output = Require(args, 2, "output .sslpack");
+                var manifest = JsonSerializer.Deserialize<LanguagePackManifest>(
+                    File.ReadAllText(Path.Combine(source, "manifest.json")),
+                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    ?? throw new InvalidDataException("Invalid manifest.json.");
+                LanguagePack.Build(
+                    output,
+                    manifest,
+                    Path.Combine(source, "exe.po"),
+                    Path.Combine(source, "assets.po"),
+                    Optional(source, "glossary.json"),
+                    manifest.Font is null ? null : Optional(source, manifest.Font.File),
+                    Optional(source, "LICENSE.txt"),
+                    Optional(source, "exe-refs.json"),
+                    Optional(source, "translation-methods.json"),
+                    Optional(source, "display-aliases.json"));
+                Console.WriteLine($"Built {output}");
+                return 0;
+            }
+            case "build-exe-refs":
+            {
+                var game = Require(args, 1, "game directory");
+                var poPath = Require(args, 2, "EXE PO path");
+                var output = Require(args, 3, "output exe-refs.json");
+                var classificationPath = args.Length > 4 ? args[4] : null;
+                BuildExeReferenceMap(game, poPath, output, classificationPath);
+                Console.WriteLine($"Built {output}");
+                return 0;
+            }
+            case "promote-mixed-ui":
+            {
+                var sourcePath = Require(args, 1, "fully translated EXE PO");
+                var targetPath = Require(args, 2, "safe EXE PO");
+                var classificationPath = Require(args, 3, "UI classification JSON");
+                var count = PromoteMixedUi(sourcePath, targetPath, classificationPath);
+                Console.WriteLine($"Promoted {count} mixed-reference UI translations.");
+                return 0;
+            }
+            case "locate-text":
+            {
+                var game = Require(args, 1, "game directory");
+                if (args.Length < 3) throw new ArgumentException("Provide at least one text value.");
+                var image = PeImage.Open(Path.Combine(game, "SpaceSim.exe"));
+                var result = args.Skip(2).Select(text => new
+                {
+                    text,
+                    occurrences = image.FindUtf8Occurrences(text).Select(hit => new
+                    {
+                        rva = $"0x{hit.Rva:X8}",
+                        section = hit.Section,
+                        rip_references = image.FindRipRelativeLeaReferences(hit.Rva)
+                            .Select(rva => $"0x{rva:X8}"),
+                        absolute_references = image.FindAbsolutePointerReferences(hit.Rva)
+                            .Select(rva => $"0x{rva:X8}")
+                    })
+                });
+                Console.WriteLine(JsonSerializer.Serialize(result,
+                    new JsonSerializerOptions { WriteIndented = true }));
+                return 0;
+            }
+            case "unpack":
+            {
+                var input = Require(args, 1, "assets.data path");
+                var output = Path.GetFullPath(Require(args, 2, "output directory"));
+                Directory.CreateDirectory(output);
+                var archive = PackArchive.Read(input);
+                foreach (var entry in archive.Entries)
+                {
+                    var destination = Path.GetFullPath(Path.Combine(
+                        output, entry.Path.Replace('/', Path.DirectorySeparatorChar)));
+                    if (!destination.StartsWith(output + Path.DirectorySeparatorChar,
+                            StringComparison.OrdinalIgnoreCase))
+                        throw new InvalidDataException($"Unsafe archive path: {entry.Path}");
+                    Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+                    File.WriteAllBytes(destination, entry.Data);
+                }
+                Console.WriteLine($"Extracted {archive.Entries.Count} entries.");
+                return 0;
+            }
+            case "build-method-map":
+            {
+                var source = Require(args, 1, "language pack source directory");
+                var output = Require(args, 2, "output translation-methods.json");
+                var exe = PoCatalog.Read(Path.Combine(source, "exe.po"));
+                var assets = PoCatalog.Read(Path.Combine(source, "assets.po"));
+                var entries = new List<TranslationMethodEntry>();
+                entries.AddRange(exe.Entries.Select(entry => new TranslationMethodEntry
+                {
+                    Context = entry.Context,
+                    Method = TranslationMethods.ExeReferenceScoped,
+                    Status = string.IsNullOrWhiteSpace(entry.Translation)
+                             || string.Equals(entry.Source, entry.Translation, StringComparison.Ordinal)
+                        ? "untranslated"
+                        : "supported",
+                    Note = "Only reference sites listed in exe-refs.json are redirected."
+                }));
+                entries.AddRange(assets.Entries.Select(entry => new TranslationMethodEntry
+                {
+                    Context = entry.Context,
+                    Method = entry.Context.EndsWith("#/", StringComparison.Ordinal)
+                        ? TranslationMethods.AssetWholeText
+                        : TranslationMethods.AssetVisibleJson,
+                    Status = string.IsNullOrWhiteSpace(entry.Translation) ? "untranslated" : "supported",
+                    Note = "Storage identifiers and enum values are not translated."
+                }));
+                var aliasesPath = Path.Combine(source, "display-aliases.json");
+                if (File.Exists(aliasesPath))
+                {
+                    var aliases = TranslationMethods.ReadAliases(aliasesPath);
+                    entries.AddRange(aliases.Aliases.Select(alias => new TranslationMethodEntry
+                    {
+                        Context = $"runtime:{alias.Scope}:{alias.Source}",
+                        Method = TranslationMethods.RuntimeDisplayAlias,
+                        Status = "catalogued",
+                        Note = "Display translation is separate from the preserved storage value."
+                    }));
+                }
+                File.WriteAllText(output, JsonSerializer.Serialize(
+                    new TranslationMethodDocument { Entries = entries },
+                    new JsonSerializerOptions { WriteIndented = true }));
+                Console.WriteLine($"Wrote {entries.Count} translation-method records.");
+                return 0;
+            }
+            case "apply":
+            {
+                var game = Require(args, 1, "game directory");
+                var pack = Require(args, 2, "language pack");
+                var result = new SafeInstaller().Apply(game, pack);
+                Console.WriteLine(JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented = true }));
+                return 0;
+            }
+            case "verify":
+            {
+                var game = Require(args, 1, "game directory");
+                var failures = new SafeInstaller().Verify(game);
+                if (args.Contains("--json", StringComparer.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine(JsonSerializer.Serialize(new
+                    {
+                        game_directory = Path.GetFullPath(game),
+                        valid = failures.Count == 0,
+                        errors = failures
+                    }, new JsonSerializerOptions { WriteIndented = true }));
+                    return failures.Count == 0 ? 0 : 3;
+                }
+                if (failures.Count == 0)
+                {
+                    Console.WriteLine("Verification passed.");
+                    return 0;
+                }
+                foreach (var failure in failures) Console.Error.WriteLine(failure);
+                return 3;
+            }
+            case "restore":
+            {
+                var game = Require(args, 1, "game directory");
+                new SafeInstaller().Restore(game);
+                Console.WriteLine("Original game files restored.");
+                return 0;
+            }
+            case "credential-set":
+            {
+                var name = Require(args, 1, "credential name");
+                if (!Console.IsInputRedirected) Console.Write("API key: ");
+                var key = Console.IsInputRedirected
+                    ? (Console.In.ReadLine() ?? "")
+                    : ReadSecret();
+                if (string.IsNullOrWhiteSpace(key))
+                    throw new ArgumentException("API key is empty.");
+                WindowsCredentialStore.Save("SpaceSimLocalizer/" + name, key);
+                if (!Console.IsInputRedirected) Console.WriteLine();
+                Console.WriteLine("Credential saved in Windows Credential Manager.");
+                return 0;
+            }
+            case "translate-ai":
+            {
+                var poPath = Require(args, 1, "PO path");
+                var baseUrl = Require(args, 2, "base URL");
+                var model = Require(args, 3, "model");
+                var credential = Require(args, 4, "credential name");
+                var key = WindowsCredentialStore.Read("SpaceSimLocalizer/" + credential)
+                    ?? throw new InvalidOperationException("Credential was not found.");
+                var catalog = PoCatalog.Read(poPath);
+                var pending = catalog.Entries.Where(e => string.IsNullOrWhiteSpace(e.Translation)).Take(50).ToArray();
+                using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(3) };
+                var translator = new OpenAiCompatibleTranslator(http, baseUrl, model, key);
+                var drafts = await translator.TranslateDraftsAsync(
+                    pending.Select(e => e.Source).ToArray(), catalog.Language);
+                var map = pending.Select((entry, i) => (entry.Context, Draft: drafts[i]))
+                    .ToDictionary(x => x.Context, x => x.Draft, StringComparer.Ordinal);
+                var revised = catalog.Entries.Select(e => map.TryGetValue(e.Context, out var draft)
+                    ? e with { Translation = draft, Fuzzy = true }
+                    : e).ToArray();
+                catalog.Entries.Clear();
+                catalog.Entries.AddRange(revised);
+                catalog.Write(poPath);
+                Console.WriteLine($"Added {drafts.Count} fuzzy AI drafts for review.");
+                return 0;
+            }
+            case "translate-ai-all":
+            {
+                var poPath = Require(args, 1, "PO path");
+                var baseUrl = Require(args, 2, "base URL");
+                var model = Require(args, 3, "model");
+                var credential = Require(args, 4, "credential name");
+                var approve = args.Contains("--approve", StringComparer.OrdinalIgnoreCase);
+                var batchSize = ReadIntOption(args, "--batch", 30, 1, 100);
+                var key = WindowsCredentialStore.Read("SpaceSimLocalizer/" + credential)
+                    ?? throw new InvalidOperationException("Credential was not found.");
+                var glossaryPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(poPath))!, "glossary.json");
+                var glossary = File.Exists(glossaryPath)
+                    ? JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(glossaryPath))
+                    : null;
+                using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+                var translator = new OpenAiCompatibleTranslator(http, baseUrl, model, key);
+                var completed = await TranslateAllAsync(
+                    poPath, translator, glossary, batchSize, approve);
+                Console.WriteLine($"Translated {completed} entries. Approved={approve}.");
+                return 0;
+            }
+            case "approve-po":
+            {
+                var poPath = Require(args, 1, "PO path");
+                var catalog = PoCatalog.Read(poPath);
+                TranslationValidator.ThrowIfInvalid(catalog.Entries);
+                var revised = catalog.Entries.Select(e =>
+                    !string.IsNullOrWhiteSpace(e.Translation) ? e with { Fuzzy = false } : e).ToArray();
+                catalog.Entries.Clear();
+                catalog.Entries.AddRange(revised);
+                catalog.Write(poPath);
+                Console.WriteLine($"Approved {revised.Count(e => !string.IsNullOrWhiteSpace(e.Translation))} validated translations.");
+                return 0;
+            }
+            case "sanitize-exe-po":
+            {
+                var poPath = Require(args, 1, "EXE PO path");
+                var catalog = PoCatalog.Read(poPath);
+                var excluded = PeTextSafety.Sanitize(catalog);
+                TranslationValidator.ThrowIfInvalid(catalog.Entries);
+                catalog.Write(poPath);
+                Console.WriteLine($"Preserved {excluded} likely internal strings; {catalog.Entries.Count - excluded} remain translated candidates.");
+                return 0;
+            }
+            case "sanitize-exe-po-profile":
+            {
+                var input = Require(args, 1, "input EXE PO path");
+                var output = Require(args, 2, "output EXE PO path");
+                var exeHash = Require(args, 3, "pristine EXE SHA-256");
+                var catalog = PoCatalog.Read(input);
+                var allowed = PePatchSafetyProfile.GetRequired(exeHash);
+                var excluded = PeTextSafety.Sanitize(catalog, allowed);
+                TranslationValidator.ThrowIfInvalid(catalog.Entries);
+                catalog.Write(output);
+                var translated = catalog.Entries.Count(e =>
+                    !e.Fuzzy
+                    && !string.IsNullOrWhiteSpace(e.Translation)
+                    && !string.Equals(e.Source, e.Translation, StringComparison.Ordinal));
+                Console.WriteLine(
+                    $"Safety profile preserved {excluded} entries; {translated} verified UI translations remain.");
+                return 0;
+            }
+            case "subset-po":
+            {
+                var input = Require(args, 1, "input PO path");
+                var output = Require(args, 2, "output PO path");
+                if (!int.TryParse(Require(args, 3, "start index"), out var start) || start < 0)
+                    throw new ArgumentException("Start index must be a non-negative integer.");
+                if (!int.TryParse(Require(args, 4, "count"), out var count) || count < 0)
+                    throw new ArgumentException("Count must be a non-negative integer.");
+                var source = PoCatalog.Read(input);
+                var candidates = source.Entries
+                    .Where(e => !e.Fuzzy
+                                && !string.IsNullOrWhiteSpace(e.Translation)
+                                && !string.Equals(e.Source, e.Translation, StringComparison.Ordinal))
+                    .ToArray();
+                var subset = new PoCatalog { Language = source.Language };
+                subset.Entries.AddRange(candidates.Skip(start).Take(count));
+                subset.Write(output);
+                Console.WriteLine($"Wrote {subset.Entries.Count} of {candidates.Length} patch candidates.");
+                return 0;
+            }
+            default:
+                throw new ArgumentException($"Unknown command '{command}'.");
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"ERROR: {ex.Message}");
+        return 1;
+    }
+}
+
+static async Task<int> TranslateAllAsync(
+    string poPath,
+    OpenAiCompatibleTranslator translator,
+    IReadOnlyDictionary<string, string>? glossary,
+    int batchSize,
+    bool approve)
+{
+    var translatedCount = 0;
+    while (true)
+    {
+        var catalog = PoCatalog.Read(poPath);
+        var existingBySource = catalog.Entries
+            .Where(e => !string.IsNullOrWhiteSpace(e.Translation))
+            .GroupBy(e => e.Source, StringComparer.Ordinal)
+            .ToDictionary(g => g.Key, g => g.First().Translation, StringComparer.Ordinal);
+
+        var propagated = false;
+        var current = catalog.Entries.ToArray();
+        for (var i = 0; i < current.Length; i++)
+        {
+            if (string.IsNullOrWhiteSpace(current[i].Translation)
+                && ShouldKeepSource(current[i].Source))
+            {
+                current[i] = current[i] with { Translation = current[i].Source, Fuzzy = false };
+                propagated = true;
+                translatedCount++;
+            }
+            else if (string.IsNullOrWhiteSpace(current[i].Translation)
+                && existingBySource.TryGetValue(current[i].Source, out var known))
+            {
+                current[i] = current[i] with { Translation = known, Fuzzy = !approve };
+                propagated = true;
+                translatedCount++;
+            }
+        }
+        if (propagated)
+        {
+            catalog.Entries.Clear();
+            catalog.Entries.AddRange(current);
+            catalog.Write(poPath);
+        }
+
+        var pendingSources = current
+            .Where(e => string.IsNullOrWhiteSpace(e.Translation))
+            .Select(e => e.Source)
+            .Distinct(StringComparer.Ordinal)
+            .Take(batchSize)
+            .ToArray();
+        if (pendingSources.Length == 0)
+            return translatedCount;
+
+        IReadOnlyList<string>? drafts = null;
+        Exception? lastError = null;
+        for (var attempt = 1; attempt <= 5; attempt++)
+        {
+            try
+            {
+                drafts = await translator.TranslateDraftsAsync(
+                    pendingSources, catalog.Language, glossary);
+                break;
+            }
+            catch (Exception ex) when (attempt < 5)
+            {
+                lastError = ex;
+                Console.Error.WriteLine($"Batch failed ({attempt}/5): {ex.Message}");
+                await Task.Delay(TimeSpan.FromSeconds(Math.Pow(2, attempt)));
+            }
+        }
+        if (drafts is null)
+            throw new InvalidOperationException("Translation batch failed after 5 attempts.", lastError);
+
+        var translatedBySource = pendingSources
+            .Select((source, i) => (source, translation: drafts[i]))
+            .ToDictionary(x => x.source, x => x.translation, StringComparer.Ordinal);
+        catalog = PoCatalog.Read(poPath);
+        current = catalog.Entries.ToArray();
+        var batchApplied = 0;
+        for (var i = 0; i < current.Length; i++)
+        {
+            if (string.IsNullOrWhiteSpace(current[i].Translation)
+                && translatedBySource.TryGetValue(current[i].Source, out var translated))
+            {
+                current[i] = current[i] with { Translation = translated, Fuzzy = !approve };
+                batchApplied++;
+            }
+        }
+        TranslationValidator.ThrowIfInvalid(current);
+        catalog.Entries.Clear();
+        catalog.Entries.AddRange(current);
+        catalog.Write(poPath);
+        translatedCount += batchApplied;
+        var remaining = current.Count(e => string.IsNullOrWhiteSpace(e.Translation));
+        Console.WriteLine($"Saved batch: +{batchApplied}, remaining {remaining}");
+    }
+}
+
+static bool ShouldKeepSource(string source)
+{
+    var visible = Regex.Replace(
+        source,
+        @"##[A-Za-z0-9_.:-]+|\{(?:[^{}]|\{\{|\}\})*\}|%(?:\d+\$)?[-+ #0]*(?:\d+|\*)?(?:\.(?:\d+|\*))?[hlLjzt]*[diuoxXfFeEgGaAcspn%]",
+        "",
+        RegexOptions.CultureInvariant);
+    return !visible.Any(char.IsLetter);
+}
+
+static string Require(string[] args, int index, string name) =>
+    args.Length > index ? args[index] : throw new ArgumentException($"Missing {name}.");
+
+static string? Optional(string directory, string name)
+{
+    var path = Path.Combine(directory, name);
+    return File.Exists(path) ? path : null;
+}
+
+static string ReadSecret()
+{
+    var result = new System.Text.StringBuilder();
+    ConsoleKeyInfo key;
+    while ((key = Console.ReadKey(intercept: true)).Key != ConsoleKey.Enter)
+    {
+        if (key.Key == ConsoleKey.Backspace && result.Length > 0) result.Length--;
+        else if (!char.IsControl(key.KeyChar)) result.Append(key.KeyChar);
+    }
+    return result.ToString();
+}
+
+static int ReadIntOption(string[] args, string name, int defaultValue, int minimum, int maximum)
+{
+    var index = Array.FindIndex(args, value => string.Equals(value, name, StringComparison.OrdinalIgnoreCase));
+    if (index < 0) return defaultValue;
+    if (index + 1 >= args.Length || !int.TryParse(args[index + 1], out var value)
+        || value < minimum || value > maximum)
+        throw new ArgumentException($"{name} must be between {minimum} and {maximum}.");
+    return value;
+}
+
+static void BuildExeReferenceMap(
+    string gameDirectory,
+    string poPath,
+    string output,
+    string? classificationPath)
+{
+    var exePath = Path.Combine(gameDirectory, "SpaceSim.exe");
+    var bytes = File.ReadAllBytes(exePath);
+    var image = new PeImage(bytes);
+    var catalog = PoCatalog.Read(poPath);
+    var explicitReferences = classificationPath is null
+        ? new Dictionary<uint, uint[]>()
+        : ReadUiReferences(classificationPath);
+    var legacyAllowed = PePatchSafetyProfile.GetRequired(GameScanner.HashFile(exePath));
+    var entries = new List<(
+        uint SourceRva,
+        IEnumerable<ExeReferenceMap.ResolvedSite> Sites)>();
+    foreach (var entry in catalog.Entries.Where(entry =>
+                 !entry.Fuzzy
+                 && !string.IsNullOrWhiteSpace(entry.Translation)
+                 && !string.Equals(entry.Source, entry.Translation, StringComparison.Ordinal)))
+    {
+        if (!PeImage.TryParseContextRva(entry.Context, out var sourceRva)
+            || !PeTextSafety.ShouldPatch(entry.Source))
+            continue;
+        IReadOnlyList<ExeReferenceMap.ResolvedSite> refs;
+        if (explicitReferences.TryGetValue(sourceRva, out var selected) && selected.Length > 0)
+            refs = selected.Select(reference => new ExeReferenceMap.ResolvedSite(
+                ExeReferenceKind.RipLea, reference, "", "ui")).ToArray();
+        else if (legacyAllowed.Contains(sourceRva))
+            refs = image.FindRipRelativeLeaReferences(sourceRva)
+                .Select(reference => new ExeReferenceMap.ResolvedSite(
+                    ExeReferenceKind.RipLea, reference, "", "ui-only"))
+                .Concat(image.FindAbsolutePointerReferences(sourceRva)
+                    .Select(reference => new ExeReferenceMap.ResolvedSite(
+                        ExeReferenceKind.Absolute64, reference, "", "ui-only")))
+                .ToArray();
+        else
+            continue;
+        if (refs.Count > 0)
+            entries.Add((sourceRva, refs));
+    }
+    ExeReferenceMap.Write(output, bytes, entries);
+}
+
+static Dictionary<uint, uint[]> ReadUiReferences(string path)
+{
+    using var document = JsonDocument.Parse(File.ReadAllText(path));
+    var root = document.RootElement;
+    var result = new Dictionary<uint, uint[]>();
+    foreach (var groupName in new[] { "approved", "rejected" })
+    {
+        if (!root.TryGetProperty(groupName, out var group)) continue;
+        foreach (var item in group.EnumerateArray())
+        {
+            if (!item.TryGetProperty("source_rva", out var sourceValue)
+                || !TryHex(sourceValue.GetString(), out var sourceRva)
+                || !item.TryGetProperty("references", out var references))
+                continue;
+            var selected = new List<uint>();
+            foreach (var reference in references.EnumerateArray())
+            {
+                if (reference.ValueKind == JsonValueKind.Object)
+                {
+                    var classification = reference.TryGetProperty("class", out var classValue)
+                        ? classValue.GetString()
+                        : null;
+                    if (classification is not ("ui" or "neutral")
+                        || !reference.TryGetProperty("reference_rva", out var rvaValue)
+                        || !TryHex(rvaValue.GetString(), out var objectRva))
+                        continue;
+                    selected.Add(objectRva);
+                }
+                else
+                {
+                    var value = reference.GetString() ?? "";
+                    if (!value.Contains("class=ui", StringComparison.OrdinalIgnoreCase)
+                        && !value.Contains("class=neutral", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    var match = Regex.Match(value, @"reference_rva=(0x[0-9A-Fa-f]+)");
+                    if (match.Success && TryHex(match.Groups[1].Value, out var referenceRva))
+                        selected.Add(referenceRva);
+                }
+            }
+            if (selected.Count > 0)
+                result[sourceRva] = selected.Distinct().ToArray();
+        }
+    }
+    return result;
+}
+
+static bool TryHex(string? value, out uint result)
+{
+    var text = value?.StartsWith("0x", StringComparison.OrdinalIgnoreCase) == true
+        ? value[2..]
+        : value;
+    return uint.TryParse(text, System.Globalization.NumberStyles.HexNumber,
+        System.Globalization.CultureInfo.InvariantCulture, out result);
+}
+
+static int PromoteMixedUi(string sourcePath, string targetPath, string classificationPath)
+{
+    var permitted = ReadUiReferences(classificationPath).Keys.ToHashSet();
+    var source = PoCatalog.Read(sourcePath);
+    var target = PoCatalog.Read(targetPath);
+    var sourceByContext = source.Entries.ToDictionary(entry => entry.Context, StringComparer.Ordinal);
+    var revised = target.Entries.ToArray();
+    var changed = 0;
+    for (var index = 0; index < revised.Length; index++)
+    {
+        var current = revised[index];
+        if (!PeImage.TryParseContextRva(current.Context, out var rva)
+            || !permitted.Contains(rva)
+            || !sourceByContext.TryGetValue(current.Context, out var translated)
+            || translated.Fuzzy
+            || string.IsNullOrWhiteSpace(translated.Translation)
+            || string.Equals(translated.Source, translated.Translation, StringComparison.Ordinal))
+            continue;
+        if (string.Equals(current.Translation, translated.Translation, StringComparison.Ordinal)
+            && !current.Fuzzy)
+            continue;
+        revised[index] = current with { Translation = translated.Translation, Fuzzy = false };
+        changed++;
+    }
+    TranslationValidator.ThrowIfInvalid(revised);
+    target.Entries.Clear();
+    target.Entries.AddRange(revised);
+    target.Write(targetPath);
+    return changed;
+}
+
+static void PrintHelp()
+{
+    Console.WriteLine("""
+SpaceSimLocalizer CLI
+
+  scan <game-dir>
+  export-po <game-dir> <output-dir> [locale]
+  build-pack <pack-source-dir> <output.sslpack>
+  build-exe-refs <game-dir> <exe.po> <output.json> [ui-classification.json]
+  promote-mixed-ui <full-exe.po> <safe-exe.po> <ui-classification.json>
+  locate-text <game-dir> <text> [text...]
+  unpack <assets.data> <output-dir>
+  build-method-map <pack-source-dir> <output.json>
+  apply <game-dir> <pack.sslpack>
+  verify <game-dir> [--json]
+  restore <game-dir>
+  credential-set <name>
+  translate-ai <po-path> <base-url> <model> <credential-name>
+  translate-ai-all <po-path> <base-url> <model> <credential-name> [--batch 30] [--approve]
+  approve-po <po-path>
+  sanitize-exe-po <exe.po>
+  sanitize-exe-po-profile <input.po> <output.po> <pristine-exe-sha256>
+  subset-po <input.po> <output.po> <start> <count>
+""");
+}

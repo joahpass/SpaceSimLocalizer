@@ -1,0 +1,23 @@
+[b]SpaceSim 简体中文汉化工具[/b]
+
+适用于 Steam App 4055380、Build 24640309。
+
+[b]下载与安装[/b]
+1. 在 GitHub Releases 下载 SpaceSimLocalizer-win-x64.zip：
+https://github.com/joahpass/SpaceSimLocalizer/releases/latest
+2. 完整解压后运行 SpaceSimLocalizer.exe。
+3. 工具会自动找到 SpaceSim，点击“一键汉化”即可。
+
+[b]安全性[/b]
+工具会校验游戏版本、备份原版文件、逐项验证 EXE 界面引用，并可随时恢复原版。
+不注入 DLL，不收集遥测，不包含游戏文件。项目源码、构建流程和 SHA-256 校验值均公开。
+
+[b]重要说明[/b]
+订阅此创意工坊项目不会自动修改游戏；本项目是说明与更新入口，汉化程序请从上面的
+GitHub 官方 Release 下载。Steam 更新后若提示版本不兼容，请等待新语言包，禁止强制应用。
+
+[b]当前覆盖[/b]
+主菜单、设置、相机、模拟、对象属性、材质、求解器、教程、预设说明和中文字体。
+
+[b]恢复[/b]
+重新打开工具，点击“恢复原版”。也可以通过 Steam 验证游戏文件。

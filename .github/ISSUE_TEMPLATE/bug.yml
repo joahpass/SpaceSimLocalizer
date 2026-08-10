@@ -1,0 +1,27 @@
+name: 汉化问题 / Bug report
+description: 报告遗漏英文、显示异常或工具故障
+title: "[Bug] "
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: 工具版本
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: SpaceSim Build ID
+    validations:
+      required: true
+  - type: textarea
+    id: page
+    attributes:
+      label: 出现问题的页面和复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 扫描或验证输出
+      description: 请删除用户名、私有路径和任何密钥；不要上传游戏文件。

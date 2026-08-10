@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Language: zh-CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. RVA 0x007593AC; 1 verified reference
+msgctxt "exe:rva=0x007593AC;sha1=42C5CDA0FF"
+msgid "PLAY"
+msgstr "播放"
+
+#. RVA 0x007593B4; 1 verified reference
+msgctxt "exe:rva=0x007593B4;sha1=9935DFB5A4"
+msgid "PAUSE"
+msgstr "暂停"
+
+#. RVA 0x0076C9E0; 14 verified references
+msgctxt "exe:rva=0x0076C9E0;sha1=77DFD2135F"
+msgid "Cancel"
+msgstr "取消"
+
+#. RVA 0x007768A8; 3 verified references
+msgctxt "exe:rva=0x007768A8;sha1=EFC007A393"
+msgid "Save"
+msgstr "保存"
+
+#. RVA 0x0078BDE8; 4 verified references
+msgctxt "exe:rva=0x0078BDE8;sha1=6C63228CC7"
+msgid "Simulation parameters"
+msgstr "模拟参数"
+
+#. RVA 0x0078C4A8; 4 verified references
+msgctxt "exe:rva=0x0078C4A8;sha1=943E43E626"
+msgid "Object list"
+msgstr "天体列表"
+
+#. RVA 0x007971C8; 2 verified references
+msgctxt "exe:rva=0x007971C8;sha1=C7F73BB54D"
+msgid "Settings"
+msgstr "设置"

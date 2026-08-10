@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceSimLocalizer.Core", "src\SpaceSimLocalizer.Core\SpaceSimLocalizer.Core.csproj", "{27D6CA0D-E799-4012-B7AE-A59D97A1BE57}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceSimLocalizer.Cli", "src\SpaceSimLocalizer.Cli\SpaceSimLocalizer.Cli.csproj", "{4F4368F6-04FC-453A-A796-1881A58478E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceSimLocalizer.Gui", "src\SpaceSimLocalizer.Gui\SpaceSimLocalizer.Gui.csproj", "{C86815BB-F3FD-4711-A5F9-09FD81CF2A89}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpaceSimLocalizer.Tests", "tests\SpaceSimLocalizer.Tests\SpaceSimLocalizer.Tests.csproj", "{DD263C1C-EA17-43CD-93C2-5778BEBF3C65}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27D6CA0D-E799-4012-B7AE-A59D97A1BE57}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27D6CA0D-E799-4012-B7AE-A59D97A1BE57}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27D6CA0D-E799-4012-B7AE-A59D97A1BE57}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27D6CA0D-E799-4012-B7AE-A59D97A1BE57}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F4368F6-04FC-453A-A796-1881A58478E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F4368F6-04FC-453A-A796-1881A58478E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F4368F6-04FC-453A-A796-1881A58478E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F4368F6-04FC-453A-A796-1881A58478E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C86815BB-F3FD-4711-A5F9-09FD81CF2A89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C86815BB-F3FD-4711-A5F9-09FD81CF2A89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C86815BB-F3FD-4711-A5F9-09FD81CF2A89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C86815BB-F3FD-4711-A5F9-09FD81CF2A89}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD263C1C-EA17-43CD-93C2-5778BEBF3C65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD263C1C-EA17-43CD-93C2-5778BEBF3C65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD263C1C-EA17-43CD-93C2-5778BEBF3C65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD263C1C-EA17-43CD-93C2-5778BEBF3C65}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

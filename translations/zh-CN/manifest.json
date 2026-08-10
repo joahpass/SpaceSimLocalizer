@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "display_name": "简体中文（DeepSeek 完整版）",
+  "steam_app_id": "4055380",
+  "source_catalog_version": "24640309-deepseek-v4-flash",
+  "supported_builds": [
+    {
+      "build_id": "24640309",
+      "exe_sha256": "7CC5CDF0F5F4BD2DF5F8EBB834C713503620A36408576268A5BE24CA69232CA6",
+      "assets_sha256": "2A37E15EF4FC4FE895E948B8E0CCECA4299BED318003B68523931A3FF82C7A44"
+    }
+  ],
+  "font": null,
+  "completion": 1.0
+}
