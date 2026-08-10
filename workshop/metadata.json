@@ -1,0 +1,17 @@
+{
+  "title": "SpaceSim Localizer | 简中・日本語・Français",
+  "visibility": "public",
+  "content_type": "simulation",
+  "steam_app_id": "4055380",
+  "supported_build": "24640309",
+  "description_primary": "description-zh-CN.txt",
+  "description_secondary": "description-en.txt",
+  "preview": "../assets/branding/spacesim-localizer-workshop.jpg",
+  "release_url": "https://github.com/joahpass/SpaceSimLocalizer/releases/latest",
+  "tags": [
+    "Localization",
+    "Chinese",
+    "Japanese",
+    "French"
+  ]
+}

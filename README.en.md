@@ -1,11 +1,14 @@
 # SpaceSim Localizer
 
-[简体中文](README.md) · [English](README.en.md) · [Latest release](https://github.com/joahpass/SpaceSimLocalizer/releases/latest)
+[简体中文](README.md) · [English](README.en.md) · [Latest release](https://github.com/joahpass/SpaceSimLocalizer/releases/latest) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3781167033)
 
 ![SpaceSim Localizer](assets/branding/spacesim-localizer-cover.png)
 
 An open-source, reversible localization launcher for Steam App `4055380`.
 The current release is verified against SpaceSim Build `24640309`.
+
+The Workshop page is the subscription and update entry. The executable and
+language packs remain available from GitHub Releases.
 
 ## Download
 

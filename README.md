@@ -1,11 +1,13 @@
 # SpaceSim Localizer
 
-[简体中文](README.md) · [English](README.en.md) · [下载最新版](https://github.com/joahpass/SpaceSimLocalizer/releases/latest)
+[简体中文](README.md) · [English](README.en.md) · [下载最新版](https://github.com/joahpass/SpaceSimLocalizer/releases/latest) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3781167033)
 
 ![SpaceSim Localizer](assets/branding/spacesim-localizer-cover.png)
 
 面向 Steam App `4055380` 的开源、可逆简体中文汉化工具。当前正式支持
 SpaceSim Build `24640309`。
+
+创意工坊页面用于订阅、收藏和查看更新；实际汉化程序及语言包仍从 GitHub Releases 下载。
 
 ## 玩家使用
 

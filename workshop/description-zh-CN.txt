@@ -1,12 +1,13 @@
-[b]SpaceSim 简体中文汉化工具[/b]
+[b]SpaceSim 多语言汉化工具 / Localizer[/b]
 
 适用于 Steam App 4055380、Build 24640309。
+当前提供简体中文稳定版、日语预览版和法语预览版。
 
 [b]下载与安装[/b]
-1. 在 GitHub Releases 下载 SpaceSimLocalizer-win-x64.zip：
+1. 在 GitHub Releases 下载 SpaceSimLocalizer.exe 和需要的语言包，或下载整合包：
 https://github.com/joahpass/SpaceSimLocalizer/releases/latest
-2. 完整解压后运行 SpaceSimLocalizer.exe。
-3. 工具会自动找到 SpaceSim，点击“一键汉化”即可。
+2. 把 .sslpack 与 SpaceSimLocalizer.exe 放在同一文件夹。
+3. 运行工具，选择语言并应用。工具会自动寻找 Steam 游戏目录。
 
 [b]安全性[/b]
 工具会校验游戏版本、备份原版文件、逐项验证 EXE 界面引用，并可随时恢复原版。
@@ -16,8 +17,18 @@ https://github.com/joahpass/SpaceSimLocalizer/releases/latest
 订阅此创意工坊项目不会自动修改游戏；本项目是说明与更新入口，汉化程序请从上面的
 GitHub 官方 Release 下载。Steam 更新后若提示版本不兼容，请等待新语言包，禁止强制应用。
 
+[b]语言包[/b]
+• 简体中文（zh-CN）：稳定版
+• 日本語（ja-JP）：DeepSeek 初译预览版
+• Français（fr-FR）：DeepSeek 初译预览版
+
 [b]当前覆盖[/b]
-主菜单、设置、相机、模拟、对象属性、材质、求解器、教程、预设说明和中文字体。
+主菜单、设置、相机、模拟、对象属性、材质、求解器、教程、预设说明和对应语言字体。
 
 [b]恢复[/b]
 重新打开工具，点击“恢复原版”。也可以通过 Steam 验证游戏文件。
+
+[b]English[/b]
+This Workshop item is an information and update entry. Subscribing does not
+modify the game. Download the open-source launcher and the desired language
+pack from the GitHub Releases link above.

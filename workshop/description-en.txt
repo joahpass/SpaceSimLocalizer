@@ -1,13 +1,19 @@
-[b]SpaceSim Simplified Chinese Localizer[/b]
+[b]SpaceSim Localizer — Chinese, Japanese and French[/b]
 
 Verified for Steam App 4055380, Build 24640309.
 
 Download the open-source one-click tool from:
 https://github.com/joahpass/SpaceSimLocalizer/releases/latest
 
-Extract the full ZIP, run SpaceSimLocalizer.exe and choose the one-click action.
+Download SpaceSimLocalizer.exe and the desired .sslpack into the same folder,
+or extract the all-in-one ZIP. Run the launcher, select a language, and apply.
 The tool validates the game build, keeps a pristine backup and can restore the
 original files at any time.
+
+[b]Language packs[/b]
+• Simplified Chinese (zh-CN): stable
+• Japanese (ja-JP): DeepSeek preview
+• French (fr-FR): DeepSeek preview
 
 Subscribing to this Workshop item does not patch the game. This item is an
 information and update entry because SpaceSim consumes Workshop items as objects
