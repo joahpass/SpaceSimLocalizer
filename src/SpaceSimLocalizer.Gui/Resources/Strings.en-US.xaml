@@ -50,6 +50,9 @@
     <sys:String x:Key="NotSelected">Not selected</sys:String>
     <sys:String x:Key="BackupAvailable">Backup available</sys:String>
     <sys:String x:Key="BackupMissing">No backup yet</sys:String>
+    <sys:String x:Key="Localized">Localized</sys:String>
+    <sys:String x:Key="NotLocalized">Not localized</sys:String>
+    <sys:String x:Key="Incompatible">Incompatible</sys:String>
     <sys:String x:Key="OriginalReady">Original files ready</sys:String>
     <sys:String x:Key="MissingPack">Language pack missing</sys:String>
     <sys:String x:Key="ApplyFormat">Apply {0}</sys:String>

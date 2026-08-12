@@ -31,19 +31,19 @@ libraries. No .NET installation is required.
 
 ## Language packs
 
-| Locale | Display name | Channel | Coverage |
-| --- | --- | --- | --- |
-| `zh-CN` | 简体中文 | Stable | Reviewed safe UI and asset catalog |
-| `ja-JP` | 日本語 | Preview | Same safe catalog, DeepSeek draft |
-| `fr-FR` | Français | Preview | Same safe catalog, DeepSeek draft |
+| Locale | Display name | Channel |
+| --- | --- | --- |
+| `zh-CN` | 简体中文 | Stable |
+| `ja-JP` | 日本語 | Preview |
+| `fr-FR` | Français | Preview |
 
-Japanese and French contain 1,225 approved EXE catalog entries and 1,661 asset
-entries each. Their fonts are subset specifically for the translated character
-sets and pass complete glyph-coverage validation. Native-speaker terminology
-and tone improvements are welcome.
+Native-speaker terminology and tone improvements for the preview packs are
+welcome.
 
 The launcher itself can switch between English and Simplified Chinese from the
-top-right button. The choice is remembered for the current Windows user.
+top-right button. Language selectors show names only, and game status is always
+shown as “Localized,” “Not localized,” or “Incompatible.” The language choice is
+remembered for the current Windows user.
 
 ## Safety model
 
@@ -76,6 +76,10 @@ Each `translation-methods.json` identifies how a string is handled:
 This separation prevents translated labels from changing save values, scripts,
 network data, or internal library behavior.
 
+Schema v3 runtime aliases replace only the preview and item-label pointers
+passed to the verified combo-box helpers. The original English enum arrays,
+selection indices, and `.sim` values remain byte-for-byte unchanged.
+
 ## CLI
 
 The standalone CLI provides equivalent maintenance commands:
@@ -106,12 +110,15 @@ The release script produces standalone GUI and CLI executables, three
 independent language packs, the all-in-one ZIP, Workshop materials, and a
 SHA-256 manifest.
 
-The `coverage` command uses `docs/ui-review.json` to report visible translation,
-in-game review, native review, and font coverage separately. Stable builds must
-pass every gate; maintainers use `.\scripts\build-release.ps1 -Prerelease` for
-honestly labelled test artifacts.
-Every display alias must also be connected to a fingerprinted UI call site;
-catalog entries alone do not count as applied localization.
+Quality and safety validation data remains available to maintainers through the
+CLI and is not shown in the player launcher. Maintainers use
+`.\scripts\build-release.ps1 -Prerelease` for test artifacts.
+
+Maintainers can use parallel `deepseek-v4-flash` proposal jobs followed by
+independent consensus votes. Only entries that pass consensus, placeholder,
+format, and font checks are written to the release catalog. See
+[`CONTRIBUTING.md`](CONTRIBUTING.md); API keys remain in Windows Credential
+Manager.
 
 ## Reporting issues
 

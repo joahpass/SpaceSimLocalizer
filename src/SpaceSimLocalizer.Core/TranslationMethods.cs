@@ -32,7 +32,7 @@ public static class TranslationMethods
                            File.ReadAllText(path),
                            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                        ?? throw new InvalidDataException("Invalid display-aliases.json.");
-        if (document.SchemaVersion is < 1 or > 2)
+        if (document.SchemaVersion is < 1 or > 3)
             throw new InvalidDataException($"Unsupported display-alias schema {document.SchemaVersion}.");
         if (document.Aliases.Any(alias =>
                 string.IsNullOrWhiteSpace(alias.Scope)
@@ -45,7 +45,7 @@ public static class TranslationMethods
         {
             foreach (var alias in document.Aliases)
             {
-                if (alias.PatchType is not ("catalog-only" or "direct-reference"))
+                if (alias.PatchType is not ("catalog-only" or "direct-reference" or "runtime-lookup"))
                     throw new InvalidDataException(
                         $"Unsupported display alias patch type '{alias.PatchType}'.");
                 if (alias.PatchType == "direct-reference"
@@ -56,6 +56,11 @@ public static class TranslationMethods
                             StringComparison.OrdinalIgnoreCase)))
                     throw new InvalidDataException(
                         $"Display alias '{alias.Scope}:{alias.Source}' is not an approved direct-reference patch.");
+                if (alias.PatchType == "runtime-lookup"
+                    && !string.Equals(alias.ReviewStatus, "approved",
+                        StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException(
+                        $"Display alias '{alias.Scope}:{alias.Source}' is not an approved runtime lookup.");
                 if (alias.References.Any(reference =>
                         !string.Equals(reference.Classification, "display-alias",
                             StringComparison.OrdinalIgnoreCase)))
@@ -63,8 +68,51 @@ public static class TranslationMethods
                         $"Display alias '{alias.Scope}:{alias.Source}' contains a non-alias reference.");
             }
         }
+        if (document.SchemaVersion >= 3)
+        {
+            if (document.RuntimeLookups
+                .GroupBy(site => site.CallRva, StringComparer.OrdinalIgnoreCase)
+                .Any(group => group.Count() > 1))
+                throw new InvalidDataException(
+                    "display-aliases.json contains duplicate runtime lookup call sites.");
+            var runtimeSources = document.Aliases
+                .Where(alias => alias.PatchType == "runtime-lookup")
+                .Select(alias => alias.Source)
+                .ToHashSet(StringComparer.Ordinal);
+            foreach (var site in document.RuntimeLookups)
+            {
+                if (site.Kind is not ("begin-combo-preview" or "selectable-label")
+                    || !TryParseRva(site.CallRva, out _)
+                    || !TryParseRva(site.TargetRva, out _)
+                    || !TryParseRva(site.ReturnRva, out _)
+                    || site.OverwriteLength != 5
+                    || site.Fingerprint.Length != 16
+                    || !site.Fingerprint.All(Uri.IsHexDigit)
+                    || !string.Equals(site.CallingConvention, "windows-x64",
+                        StringComparison.Ordinal)
+                    || site.InputRegister != (site.Kind == "begin-combo-preview" ? "rdx" : "rcx")
+                    || !string.Equals(site.ReviewStatus, "approved",
+                        StringComparison.OrdinalIgnoreCase)
+                    || site.AllowedSources.Count == 0
+                    || site.AllowedSources.Any(source => !runtimeSources.Contains(source)))
+                    throw new InvalidDataException(
+                        $"Runtime display lookup at '{site.CallRva}' is not safely described.");
+            }
+            if (runtimeSources.Any(source => !document.RuntimeLookups.Any(site =>
+                    site.AllowedSources.Contains(source, StringComparer.Ordinal))))
+                throw new InvalidDataException(
+                    "Every runtime display alias must be authorized by a lookup call site.");
+        }
         return document;
     }
+
+    public static bool IsConnected(
+        DisplayAliasDocument document,
+        DisplayAliasEntry alias) =>
+        alias.PatchType == "direct-reference"
+        || alias.PatchType == "runtime-lookup"
+        && document.RuntimeLookups.Any(site =>
+            site.AllowedSources.Contains(alias.Source, StringComparer.Ordinal));
 
     public static PoCatalog BuildExecutableCatalog(
         PoCatalog baseCatalog,

@@ -46,26 +46,18 @@ public static partial class QualityAndAudit
             PeImage.TryParseContextRva(entry.Context, out var rva)
             && allowedExeContexts.Contains($"0x{rva:X8}")).ToArray();
         var aliasesPath = Path.Combine(packSourceDirectory, "display-aliases.json");
-        var aliases = File.Exists(aliasesPath)
-            ? TranslationMethods.ReadAliases(aliasesPath).Aliases
-            : [];
+        var aliasDocument = File.Exists(aliasesPath)
+            ? TranslationMethods.ReadAliases(aliasesPath)
+            : null;
+        var aliases = aliasDocument?.Aliases ?? [];
         var visibleTotal = visibleExe.Length + assets.Entries.Count + aliases.Count;
         var retained = ReadRetainedSources(packSourceDirectory);
         var translated = visibleExe.Count(entry => IsTranslated(entry, retained))
                          + assets.Entries.Count(entry => IsTranslated(entry, retained))
-                         + aliases.Count(alias => !string.IsNullOrWhiteSpace(alias.Translation));
-        var visibleContexts = visibleExe.Select(entry => entry.Context)
-            .Concat(assets.Entries.Select(entry => entry.Context))
-            .Concat(aliases.Select(alias => $"runtime:{alias.Scope}:{alias.Source}"))
-            .ToHashSet(StringComparer.Ordinal);
-        var reviewed = review.Items.Count(item =>
-            visibleContexts.Contains(item.Context)
-            && string.Equals(item.Status, "passed", StringComparison.OrdinalIgnoreCase));
-        var nativeReviewed = review.Items.Count(item =>
-            visibleContexts.Contains(item.Context)
-            && string.Equals(item.Status, "passed", StringComparison.OrdinalIgnoreCase)
-            && item.NativeReviewed);
-
+                         + aliases.Count(alias =>
+                             !string.IsNullOrWhiteSpace(alias.Translation)
+                             && aliasDocument is not null
+                             && TranslationMethods.IsConnected(aliasDocument, alias));
         var requiredRunes = CollectRequiredRunes(exe, assets, aliases);
         var fontPath = ResolveFont(packSourceDirectory);
         var covered = fontPath is null
@@ -76,23 +68,23 @@ public static partial class QualityAndAudit
         var untranslated = visibleExe.Concat(assets.Entries)
             .Where(entry => !IsTranslated(entry, retained))
             .Select(entry => entry.Context)
-            .Concat(aliases.Where(alias => string.IsNullOrWhiteSpace(alias.Translation))
+            .Concat(aliases.Where(alias =>
+                    string.IsNullOrWhiteSpace(alias.Translation)
+                    || aliasDocument is null
+                    || !TranslationMethods.IsConnected(aliasDocument, alias))
                 .Select(alias => $"runtime:{alias.Scope}:{alias.Source}"))
             .Order(StringComparer.Ordinal).ToList();
         return new LanguagePackQuality
         {
             VisibleTotal = visibleTotal,
             Translated = translated,
-            InGameReviewed = Math.Min(reviewed, visibleTotal),
-            NativeReviewed = Math.Min(nativeReviewed, visibleTotal),
             FontRequired = requiredRunes.Count,
             FontCovered = requiredRunes.Count(covered.Contains),
             FontMissingGlyphs = missing,
             UntranslatedContexts = untranslated,
             AliasTotal = aliases.Count,
-            AliasConnected = aliases.Count(alias =>
-                string.Equals(alias.PatchType, "direct-reference",
-                    StringComparison.OrdinalIgnoreCase))
+            AliasConnected = aliasDocument is null ? 0 : aliases.Count(alias =>
+                TranslationMethods.IsConnected(aliasDocument, alias))
         };
     }
 
@@ -258,8 +250,8 @@ public static partial class QualityAndAudit
                     SourceType = "display-alias",
                     Status = "pending",
                     Note = alias.PatchType == "direct-reference"
-                        ? "已接入，等待实机截图审校。"
-                        : "已翻译但未接入真实 UI 调用点。"
+                        ? "已接入游戏界面。"
+                        : "已有候选译文，但尚未接入游戏界面。"
                 }));
         }
         return new UiReviewDocument

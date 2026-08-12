@@ -433,7 +433,7 @@ msgstr "尘埃"
 
 msgctxt "asset:sims/Thorne-Żytkow_object.txt#/"
 msgid "A collision of a neutron star with a red giant, leading to the formation of a hypothetical hybrid star with the neutron star at its core, also known as a Thorne-Żytkow object."
-msgstr "中子星与红巨星碰撞，形成一种假想的混合恒星，其中子星位于核心，也称为索恩-祖特阔夫天体。"
+msgstr "中子星与红巨星碰撞，形成一种假想的混合恒星，其中中子星位于核心，也称为索恩-祖特阔夫天体。"
 
 msgctxt "asset:sims/WASP-103b.sim#/bodies/0/state/name"
 msgid "WASP-103"
@@ -1369,7 +1369,7 @@ msgstr "尘埃"
 
 msgctxt "asset:sims/capturing_trojans.txt#/"
 msgid "A planet orbits its parent star together with an asteroid disk. After a while, we see stable orbits of asteroids - so-called Trojans - around the Lagrange points L4 and L5. The simulation is viewed in a co-rotating reference frame, with contour lines showing curves of constant effective potential."
-msgstr "一颗行星与其小行星盘一起绕母星运行。一段时间后，我们看到小行星在拉格朗日点 L4 和 L5 周围形成稳定轨道——即所谓的特洛伊天体。模拟在共转参考系中观察，等高线显示恒定有效势的曲线。"
+msgstr "一颗行星与小行星盘共同绕母星运行。一段时间后，部分小行星会在拉格朗日点 L4 和 L5 附近形成稳定轨道，成为特洛伊天体。画面采用共转参考系，等高线表示等有效势线。"
 
 msgctxt "asset:sims/celestial_barrier.sim#/bodies/0/state/name"
 msgid "Earth"
@@ -2665,7 +2665,7 @@ msgstr "橙色大气"
 
 msgctxt "asset:sims/dyson_sphere.txt#/"
 msgid "The simulation shows a Dyson sphere, a hypothetical megastructure constructed around a star to harvest its energy. Unfortunately, the alien builders skimped on materials - the ring breaks due to the enormous gravitational forces and collapses into the star."
-msgstr "该模拟展示了一个戴森球，这是一种假设的巨型结构，围绕恒星建造以收集其能量。不幸的是，外星建造者偷工减料——环因巨大的引力而断裂并坍缩进恒星。"
+msgstr "戴森球是一种环绕恒星建造、用于收集恒星能量的假想巨型结构。可惜外星建造者偷工减料：环体承受不住巨大的引力，断裂后坠入恒星。"
 
 msgctxt "asset:sims/eccentric_moon.sim#/bodies/0/state/name"
 msgid "Jupiter"
@@ -2769,7 +2769,7 @@ msgstr "尘埃"
 
 msgctxt "asset:sims/eccentric_moon.txt#/"
 msgid "A large moon is orbiting on a highly eccentric orbit. Every time it gets close to the planet, it gets deformed, heated up and eventually disintegrates into fragments."
-msgstr "一颗大型月球在高度椭圆的轨道上运行。每次接近行星时，它都会变形、升温，最终碎裂成碎片。"
+msgstr "一颗大型卫星沿高偏心率轨道运行。每次接近行星时，它都会发生形变并升温，最终碎裂。"
 
 msgctxt "asset:sims/evolution_of_the_solar_system.sim#/bodies/0/state/name"
 msgid "Sun"
@@ -2881,7 +2881,7 @@ msgstr "尘埃"
 
 msgctxt "asset:sims/evolution_of_the_solar_system.txt#/"
 msgid "Simplified model of the evolution of our Solar System. The planets orbit around the Sun in elliptic trajectories, perturbed by gravitational effect of other planets. Over time, the Sun evolves and reaches the end of the main sequence, growing into a Red Giant."
-msgstr "我们太阳系演化的简化模型。行星在椭圆轨道上绕太阳运行，受到其他行星引力效应的扰动。随着时间推移，太阳演化并到达主序带的末期，膨胀成红巨星。"
+msgstr "太阳系演化的简化模型。各行星沿椭圆轨道绕太阳运行，同时受到其他行星的引力摄动。太阳随后离开主序阶段，膨胀为红巨星。"
 
 msgctxt "asset:sims/extreme_stellar_wind.sim#/bodies/0/state/name"
 msgid "Earth"
@@ -3165,7 +3165,7 @@ msgstr "尘埃"
 
 msgctxt "asset:sims/galaxy_formation.txt#/"
 msgid "Simulation starts shortly after the Big Bang, when the space is uniformly filled with matter. As the universe expands, we see emergence of structures and formation of galaxies. The preset shows a small cube-shaped region of the universe, simulated using periodic boundary conditions."
-msgstr "模拟开始于大爆炸后不久，此时空间均匀充满物质。随着宇宙膨胀，我们看到结构的出现和星系的形成。该预设展示了宇宙的一个小立方体区域，使用周期性边界条件进行模拟。"
+msgstr "模拟从大爆炸后不久开始，此时物质均匀分布在空间中。随着宇宙膨胀，结构逐渐涌现，星系开始形成。这里以周期性边界条件模拟宇宙中的一小块立方体区域。"
 
 msgctxt "asset:sims/galaxy_group.sim#/bodies/0/state/name"
 msgid "Galaxy"
@@ -3265,7 +3265,7 @@ msgstr "尘埃"
 
 msgctxt "asset:sims/galaxy_group.txt#/"
 msgid "The simulation starts with a gas disk. Due to low values of the Toomre Q parameter, the disk spontaneously collapses in a process known as Jeans instability and several elliptical galaxies are born. The galaxies then gravitationally interact and merge into larger galaxies."
-msgstr "模拟从气体盘开始。由于Toomre Q参数值较低，盘在称为金斯不稳定的过程中自发坍缩，诞生了几个椭圆星系。随后这些星系通过引力相互作用并合并成更大的星系。"
+msgstr "模拟初始为一个气体盘。由于 Toomre Q 参数较低，盘体因金斯不稳定性自发坍缩，形成数个椭圆星系；这些星系随后在引力作用下相互并合，形成更大的星系。"
 
 msgctxt "asset:sims/gas_giant_collision.sim#/bodies/0/state/name"
 msgid "Jupiter"

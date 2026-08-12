@@ -1,47 +1,103 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "aliases": [
     {
       "scope": "solver.family",
       "source": "N-Body",
       "translation": "N体",
-      "storage_value": "N-Body"
+      "storage_value": "N-Body",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
     },
     {
       "scope": "solver.integrator",
       "source": "Leapfrog",
-      "translation": "跳跃积分",
-      "storage_value": "Leapfrog"
+      "translation": "蛙跳积分",
+      "storage_value": "Leapfrog",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
     },
     {
       "scope": "solver.initial_point",
       "source": "Quantile average",
-      "translation": "分位数平均",
-      "storage_value": "Quantile average"
+      "translation": "分位平均",
+      "storage_value": "Quantile average",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
     },
     {
       "scope": "history.interpolation",
       "source": "Cubic",
       "translation": "三次插值",
-      "storage_value": "Cubic"
+      "storage_value": "Cubic",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
     },
     {
       "scope": "history.content",
       "source": "Minimal",
-      "translation": "最小数据",
-      "storage_value": "Minimal"
+      "translation": "最小",
+      "storage_value": "Minimal",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
     },
     {
       "scope": "history.saving_policy",
       "source": "Never",
       "translation": "从不",
-      "storage_value": "Never"
+      "storage_value": "Never",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
     },
     {
       "scope": "history.removal_policy",
       "source": "Remove intermediate",
-      "translation": "移除中间缓存",
-      "storage_value": "Remove intermediate"
+      "translation": "移除中间数据",
+      "storage_value": "Remove intermediate",
+      "patch_type": "runtime-lookup",
+      "review_status": "approved"
+    }
+  ],
+  "runtime_lookups": [
+    {
+      "call_rva": "0x00279A96",
+      "kind": "begin-combo-preview",
+      "target_rva": "0x0016EBE0",
+      "overwrite_length": 5,
+      "fingerprint": "6A37410EB97B434B",
+      "calling_convention": "windows-x64",
+      "input_register": "rdx",
+      "return_rva": "0x00279A9B",
+      "allowed_sources": [
+        "N-Body",
+        "Leapfrog",
+        "Quantile average",
+        "Cubic",
+        "Minimal",
+        "Never",
+        "Remove intermediate"
+      ],
+      "review_status": "approved"
+    },
+    {
+      "call_rva": "0x00279B29",
+      "kind": "selectable-label",
+      "target_rva": "0x0017E8B0",
+      "overwrite_length": 5,
+      "fingerprint": "081C9D8A66450944",
+      "calling_convention": "windows-x64",
+      "input_register": "rcx",
+      "return_rva": "0x00279B2E",
+      "allowed_sources": [
+        "N-Body",
+        "Leapfrog",
+        "Quantile average",
+        "Cubic",
+        "Minimal",
+        "Never",
+        "Remove intermediate"
+      ],
+      "review_status": "approved"
     }
   ]
 }

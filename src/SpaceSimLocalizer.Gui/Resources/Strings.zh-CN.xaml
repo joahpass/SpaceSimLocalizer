@@ -50,6 +50,9 @@
     <sys:String x:Key="NotSelected">未选择</sys:String>
     <sys:String x:Key="BackupAvailable">备份可用</sys:String>
     <sys:String x:Key="BackupMissing">尚未备份</sys:String>
+    <sys:String x:Key="Localized">已汉化</sys:String>
+    <sys:String x:Key="NotLocalized">未汉化</sys:String>
+    <sys:String x:Key="Incompatible">不兼容</sys:String>
     <sys:String x:Key="OriginalReady">原版已就绪</sys:String>
     <sys:String x:Key="MissingPack">缺少语言包</sys:String>
     <sys:String x:Key="ApplyFormat">应用{0}</sys:String>

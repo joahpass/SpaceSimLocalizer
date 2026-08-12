@@ -68,6 +68,164 @@ public sealed class OpenAiCompatibleTranslator
         return result;
     }
 
+    public async Task<IReadOnlyList<string>> PolishDraftsAsync(
+        IReadOnlyList<(string Source, string Current)> entries,
+        string targetLanguage,
+        IReadOnlyDictionary<string, string>? glossary = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (entries.Count == 0) return [];
+        var protectedSources = entries.Select(entry => ProtectTokens(entry.Source)).ToArray();
+        var protectedCurrents = entries.Select(entry => ProtectTokens(entry.Current)).ToArray();
+        var input = entries.Select((_, index) => new
+            {
+                id = index.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                source = protectedSources[index].Text,
+                current = protectedCurrents[index].Text
+            }).ToArray();
+        var glossaryText = glossary is null ? "{}" : JsonSerializer.Serialize(glossary);
+        var body = new
+        {
+            model = _model,
+            temperature = 0.15,
+            thinking = new { type = "disabled" },
+            response_format = new { type = "json_object" },
+            messages = new object[]
+            {
+                new
+                {
+                    role = "system",
+                    content =
+                        $"You are the Chinese localization editor for the astronomy simulator SpaceSim. " +
+                        $"Polish the existing {targetLanguage} translations so they read like concise, professional game UI written by a human. " +
+                        "Remove literal machine-translation phrasing, unnecessary subjects, bureaucratic wording and repeated explanations. " +
+                        "Do not add information, change scientific meaning, translate identifiers, or invent terminology. " +
+                        "Preserve protected tokens, units, line breaks and punctuation required by the UI. " +
+                        "If the current translation is already natural, return it unchanged. " +
+                        "Input is an array of objects with id/source/current. Return only a JSON object mapping every id to the polished string. " +
+                        $"Required glossary: {glossaryText}"
+                },
+                new { role = "user", content = JsonSerializer.Serialize(input) }
+            }
+        };
+        using var content = new StringContent(
+            JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
+        using var response = await _http.PostAsync(_endpoint, content, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        using var document = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(cancellationToken));
+        var text = document.RootElement.GetProperty("choices")[0]
+            .GetProperty("message").GetProperty("content").GetString()
+            ?? throw new InvalidDataException("Translation provider returned no content.");
+        var result = ParseNumberedResult(StripCodeFence(text), entries.Count);
+        for (var index = 0; index < result.Length; index++)
+        {
+            result[index] = RestoreTokens(result[index], protectedCurrents[index].Tokens);
+            TranslationValidator.ThrowIfInvalid(
+                [new TranslationEntry($"polish:{index}", entries[index].Source, result[index])]);
+        }
+        return result;
+    }
+
+    public async Task<IReadOnlyList<string>> ReviewPolishDraftsAsync(
+        IReadOnlyList<(string Source, string Current, string Proposal)> entries,
+        string targetLanguage,
+        IReadOnlyDictionary<string, string>? glossary = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (entries.Count == 0) return [];
+        var protectedSources = entries.Select(entry => ProtectTokens(entry.Source)).ToArray();
+        var protectedCurrents = entries.Select(entry => ProtectTokens(entry.Current)).ToArray();
+        var protectedProposals = entries.Select(entry => ProtectTokens(entry.Proposal)).ToArray();
+        var input = entries.Select((_, index) => new
+        {
+            id = index.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            source = protectedSources[index].Text,
+            current = protectedCurrents[index].Text,
+            proposal = protectedProposals[index].Text
+        }).ToArray();
+        var glossaryText = glossary is null ? "{}" : JsonSerializer.Serialize(glossary);
+        var body = new
+        {
+            model = _model,
+            temperature = 0.0,
+            thinking = new { type = "disabled" },
+            response_format = new { type = "json_object" },
+            messages = new object[]
+            {
+                new
+                {
+                    role = "system",
+                    content =
+                        $"Act as the final {targetLanguage} localization reviewer for SpaceSim. " +
+                        "For each item compare the English source, current translation, and proposed polish. " +
+                        "Return the most accurate, concise and natural game text. Keep the current translation when the proposal is not a clear improvement. " +
+                        "Reject added spaces, lost scientific details, invented facts, inconsistent terminology, and unnecessary rewriting. " +
+                        "You may repair a proposal when the correction is unambiguous. Preserve every protected token, unit, newline and UI identifier exactly. " +
+                        "Return only a JSON object mapping every id to the final reviewed translation. " +
+                        $"Required glossary: {glossaryText}"
+                },
+                new { role = "user", content = JsonSerializer.Serialize(input) }
+            }
+        };
+        using var content = new StringContent(
+            JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
+        using var response = await _http.PostAsync(_endpoint, content, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        using var document = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(cancellationToken));
+        var text = document.RootElement.GetProperty("choices")[0]
+            .GetProperty("message").GetProperty("content").GetString()
+            ?? throw new InvalidDataException("Translation reviewer returned no content.");
+        var result = ParseNumberedResult(StripCodeFence(text), entries.Count);
+        for (var index = 0; index < result.Length; index++)
+        {
+            result[index] = RestoreTokens(result[index], protectedCurrents[index].Tokens);
+            TranslationValidator.ThrowIfInvalid(
+                [new TranslationEntry($"review:{index}", entries[index].Source, result[index])]);
+        }
+        return result;
+    }
+
+    public async Task<string> AnalyzeJsonAsync(
+        string instruction,
+        string evidenceJson,
+        CancellationToken cancellationToken = default)
+    {
+        var body = new
+        {
+            model = _model,
+            temperature = 0.0,
+            thinking = new { type = "disabled" },
+            response_format = new { type = "json_object" },
+            messages = new object[]
+            {
+                new
+                {
+                    role = "system",
+                    content =
+                        "You are a conservative Windows x64 reverse-engineering reviewer. " +
+                        "Never invent addresses, instructions, data flow, or safety conclusions. " +
+                        "Return a compact valid JSON object only."
+                },
+                new
+                {
+                    role = "user",
+                    content = instruction + "\n\nEvidence JSON:\n" + evidenceJson
+                }
+            }
+        };
+        using var content = new StringContent(
+            JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
+        using var response = await _http.PostAsync(_endpoint, content, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        using var document = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(cancellationToken));
+        return document.RootElement.GetProperty("choices")[0]
+                   .GetProperty("message").GetProperty("content").GetString()
+               ?? throw new InvalidDataException("Analysis provider returned no content.");
+    }
+
     private static string[] ParseNumberedResult(string json, int expectedCount)
     {
         using var document = JsonDocument.Parse(json);

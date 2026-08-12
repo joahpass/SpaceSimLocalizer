@@ -9911,7 +9911,7 @@ msgstr "##table"
 #. RVA 0x00773FB0; 1 verified reference(s)
 msgctxt "exe:rva=0x00773FB0;sha1=90EAE2CB25"
 msgid "Change object's position and velocity, put a sattelite on a orbit around another planet, and change its orbital elements."
-msgstr "改变天体的位置和速度，将卫星置于绕另一行星的轨道上，并修改其轨道要素。"
+msgstr "调整天体的位置和速度，让卫星环绕另一颗行星，并修改其轨道要素。"
 
 #. RVA 0x00774030; 2 verified reference(s)
 msgctxt "exe:rva=0x00774030;sha1=7326E518A3"
@@ -9921,7 +9921,7 @@ msgstr "速度与精度"
 #. RVA 0x00774050; 1 verified reference(s)
 msgctxt "exe:rva=0x00774050;sha1=8BA7148E22"
 msgid "Adjust the speed of the simulation, balance the performance and accuracy, and discover different types of particles."
-msgstr "调整模拟速度，平衡性能与精度，并发现不同类型的粒子。"
+msgstr "调整模拟速度，权衡性能与精度，并了解各种粒子类型。"
 
 #. RVA 0x007740C8; 6 verified reference(s)
 msgctxt "exe:rva=0x007740C8;sha1=41DEF7A0FE"
@@ -9941,7 +9941,7 @@ msgstr "基础知识"
 #. RVA 0x007740F0; 1 verified reference(s)
 msgctxt "exe:rva=0x007740F0;sha1=54B1A93622"
 msgid "Add objects into the simulation, modify their properties, start a simulation, and record a video."
-msgstr "将天体添加到模拟中，修改其属性，启动模拟，并录制视频。"
+msgstr "添加天体、修改属性、开始模拟并录制视频。"
 
 #. RVA 0x00774154; 3 verified reference(s)
 msgctxt "exe:rva=0x00774154;sha1=383C79E5FE"
@@ -9951,12 +9951,12 @@ msgstr "轨道"
 #. RVA 0x00774160; 1 verified reference(s)
 msgctxt "exe:rva=0x00774160;sha1=7ECCA9A0AF"
 msgid "Record a simulation timeline, set up a camera path and learn about camera transitions."
-msgstr "记录模拟时间线，设置相机路径，并了解相机过渡。"
+msgstr "记录模拟时间线、设置相机路径并了解镜头转场。"
 
 #. RVA 0x007741F0; 1 verified reference(s)
 msgctxt "exe:rva=0x007741F0;sha1=5F4A632DB9"
 msgid "Transfrom particles from dust to gas, adjust the material emission and opacity, and change the renderer used for the visualization."
-msgstr "将粒子从尘埃转变为气体，调整材质发射与不透明度，并更改用于可视化的渲染器。"
+msgstr "将尘埃粒子转化为气体，调整材质的发光和不透明度，并切换渲染器。"
 
 #. RVA 0x00774278; 4 verified reference(s)
 msgctxt "exe:rva=0x00774278;sha1=90CCD64974"
@@ -9966,7 +9966,7 @@ msgstr "历史"
 #. RVA 0x00774280; 1 verified reference(s)
 msgctxt "exe:rva=0x00774280;sha1=FB878E2B98"
 msgid "Save the simulation to history, view the replay, and learn about interpolation."
-msgstr "将模拟保存到历史记录，查看回放，并了解插值。"
+msgstr "保存模拟历史、查看回放并了解插值。"
 
 #. RVA 0x007742D0; 2 verified reference(s)
 msgctxt "exe:rva=0x007742D0;sha1=CECA534EC7"
@@ -10076,7 +10076,7 @@ msgstr "缩略图选项"
 #. RVA 0x007745A0; 1 verified reference(s)
 msgctxt "exe:rva=0x007745A0;sha1=D9B5BBA2E5"
 msgid "Use deformable"
-msgstr "使用可变形"
+msgstr "使用可变形天体"
 
 #. RVA 0x007745B0; 1 verified reference(s)
 msgctxt "exe:rva=0x007745B0;sha1=8B69DC8601"
@@ -10686,7 +10686,7 @@ msgstr "replay"
 #. RVA 0x00775AD8; 1 verified reference(s)
 msgctxt "exe:rva=0x00775AD8;sha1=BD1E77E921"
 msgid "Add cameras into the simulation."
-msgstr "向模拟中添加摄像机。"
+msgstr "向模拟中添加相机。"
 
 #. RVA 0x00775B00; 1 verified reference(s)
 msgctxt "exe:rva=0x00775B00;sha1=1F949A0F05"
@@ -10696,7 +10696,7 @@ msgstr "移除选中的摄像机。"
 #. RVA 0x00775B50; 1 verified reference(s)
 msgctxt "exe:rva=0x00775B50;sha1=8B543409BB"
 msgid "List all cameras."
-msgstr "列出所有摄像机。"
+msgstr "列出所有相机。"
 
 #. RVA 0x00775BA0; 2 verified reference(s)
 msgctxt "exe:rva=0x00775BA0;sha1=46A76AD032"
@@ -14241,7 +14241,7 @@ msgstr "%.5f"
 #. RVA 0x00786A60; 1 verified reference(s)
 msgctxt "exe:rva=0x00786A60;sha1=24378FFE41"
 msgid "Renders all particles as solid sphere, regardless of their current phase."
-msgstr "将所有粒子渲染为实体球体，无论其当前阶段如何。"
+msgstr "无论当前相态如何，均将粒子渲染为实体球体。"
 
 #. RVA 0x00786AB0; 1 verified reference(s)
 msgctxt "exe:rva=0x00786AB0;sha1=7D688AD750"
@@ -14261,7 +14261,7 @@ msgstr "toggle_table"
 #. RVA 0x00786AF0; 1 verified reference(s)
 msgctxt "exe:rva=0x00786AF0;sha1=FD77ECFAAE"
 msgid "Blending factor between gas and solid particles, used to avoid hard edges where particles intersect each other."
-msgstr "气体和固体粒子之间的混合因子，用于避免粒子相交处的硬边。"
+msgstr "气体与固体粒子的混合系数，可避免粒子相交处出现生硬边缘。"
 
 #. RVA 0x00786B60; 1 verified reference(s)
 msgctxt "exe:rva=0x00786B60;sha1=4373E1B084"
@@ -14276,7 +14276,7 @@ msgstr "刚性光源"
 #. RVA 0x00786B80; 1 verified reference(s)
 msgctxt "exe:rva=0x00786B80;sha1=CAE39E67A9"
 msgid "Enable light emitted by non-deformable objects."
-msgstr "启用非变形物体发出的光。"
+msgstr "启用不可变形天体发出的光。"
 
 #. RVA 0x00786BB0; 1 verified reference(s)
 msgctxt "exe:rva=0x00786BB0;sha1=B75E4D3505"
@@ -14351,7 +14351,7 @@ msgstr "光颜色"
 #. RVA 0x00786DE0; 1 verified reference(s)
 msgctxt "exe:rva=0x00786DE0;sha1=7F8C2E1AA6"
 msgid "Fraction of particles a body must have to be considered an occluder/light."
-msgstr "天体必须拥有的粒子比例，才能被视为遮挡物/光源。"
+msgstr "天体被视为遮挡物或光源所需的粒子比例。"
 
 #. RVA 0x00786E30; 1 verified reference(s)
 msgctxt "exe:rva=0x00786E30;sha1=40F6278E61"
@@ -14596,12 +14596,12 @@ msgstr "等值"
 #. RVA 0x00787370; 1 verified reference(s)
 msgctxt "exe:rva=0x00787370;sha1=B5BA00E3CE"
 msgid "Value determining the surface level, it mostly affects the size of isolated particles."
-msgstr "决定表面水平的数值，主要影响孤立粒子的大小。"
+msgstr "表面阈值，主要影响孤立粒子的大小。"
 
 #. RVA 0x007873D0; 1 verified reference(s)
 msgctxt "exe:rva=0x007873D0;sha1=74FD8D715B"
 msgid "Number of ray segments used to calculate the gravitational lensing. The default value should work fine unless there are multiple black holes visually affecting each other."
-msgstr "用于计算引力透镜的射线段数。默认值通常足够，除非有多个黑洞相互影响。"
+msgstr "计算引力透镜所用的射线段数。除非多个黑洞的视觉效果相互影响，否则默认值即可。"
 
 #. RVA 0x00787480; 1 verified reference(s)
 msgctxt "exe:rva=0x00787480;sha1=4D06472695"
@@ -14641,7 +14641,7 @@ msgstr "柔和阴影"
 #. RVA 0x00787550; 1 verified reference(s)
 msgctxt "exe:rva=0x00787550;sha1=FD2CB0611D"
 msgid "Number of light particles evaluated per pixel. Increasing the number decrease the noise in the image, at a cost of lower rendering performance."
-msgstr "每个像素评估的光粒子数量。增加数量可减少图像中的噪点，但会降低渲染性能。"
+msgstr "每像素计算的光粒子数。提高此值可减少画面噪点，但会降低渲染性能。"
 
 #. RVA 0x007875E0; 1 verified reference(s)
 msgctxt "exe:rva=0x007875E0;sha1=90E4B3084E"
@@ -14736,7 +14736,7 @@ msgstr "力"
 #. RVA 0x00787870; 1 verified reference(s)
 msgctxt "exe:rva=0x00787870;sha1=4F95395984"
 msgid "Enable visualization of the gravitational field"
-msgstr "启用引力场的可视化"
+msgstr "显示引力场"
 
 #. RVA 0x007878A0; 1 verified reference(s)
 msgctxt "exe:rva=0x007878A0;sha1=C09D172126"
@@ -14761,12 +14761,12 @@ msgstr "晶格类型"
 #. RVA 0x007878E0; 1 verified reference(s)
 msgctxt "exe:rva=0x007878E0;sha1=730144657F"
 msgid "Estimates the past paths of objects based on their initial velocities (backward prediction)."
-msgstr "根据物体的初始速度估计其过去的路径（向后预测）。"
+msgstr "根据天体的初始速度估算其过去的轨迹（反向预测）。"
 
 #. RVA 0x00787940; 1 verified reference(s)
 msgctxt "exe:rva=0x00787940;sha1=E33E66DE85"
 msgid "Relative to object"
-msgstr "相对于物体"
+msgstr "相对于天体"
 
 #. RVA 0x00787958; 1 verified reference(s)
 msgctxt "exe:rva=0x00787958;sha1=3E811AA19F"
@@ -14796,7 +14796,7 @@ msgstr "标签"
 #. RVA 0x007879C8; 1 verified reference(s)
 msgctxt "exe:rva=0x007879C8;sha1=F3A6E4C742"
 msgid "Shows object names."
-msgstr "显示物体名称。"
+msgstr "显示天体名称。"
 
 #. RVA 0x007879E0; 1 verified reference(s)
 msgctxt "exe:rva=0x007879E0;sha1=8286AC7A3E"
@@ -14821,7 +14821,7 @@ msgstr "粒子限制##waves"
 #. RVA 0x00787A30; 1 verified reference(s)
 msgctxt "exe:rva=0x00787A30;sha1=19E2828CF4"
 msgid "Shows Roche limits around large bodies for the currently selected object."
-msgstr "显示当前选中物体周围大天体的洛希极限。"
+msgstr "显示所选天体周围大型天体的洛希极限。"
 
 #. RVA 0x00787A80; 1 verified reference(s)
 msgctxt "exe:rva=0x00787A80;sha1=E50A923084"
@@ -14881,7 +14881,7 @@ msgstr "引力波"
 #. RVA 0x00787BC0; 1 verified reference(s)
 msgctxt "exe:rva=0x00787BC0;sha1=C9B25999BE"
 msgid "Show the structure of the Barnes-Hut tree used for gravity calculation."
-msgstr "显示用于引力计算的Barnes-Hut树结构。"
+msgstr "显示引力计算所用的 Barnes–Hut 树结构。"
 
 #. RVA 0x00787C08; 1 verified reference(s)
 msgctxt "exe:rva=0x00787C08;sha1=C05260EA2C"
@@ -15541,7 +15541,7 @@ msgstr "决定超新星粒子膨胀的速度。"
 #. RVA 0x00788F00; 1 verified reference(s)
 msgctxt "exe:rva=0x00788F00;sha1=15069EC832"
 msgid "Simulate stellar prominences as random ejections of massless particles."
-msgstr "模拟恒星日珥作为无质量粒子的随机喷射。"
+msgstr "以随机喷射无质量粒子的方式模拟恒星日珥。"
 
 #. RVA 0x00788F48; 1 verified reference(s)
 msgctxt "exe:rva=0x00788F48;sha1=EF88ABBB3D"
@@ -15551,7 +15551,7 @@ msgstr "日珥"
 #. RVA 0x00788F60; 1 verified reference(s)
 msgctxt "exe:rva=0x00788F60;sha1=F4604CDE1B"
 msgid "Simulate formation of black hole from a collapse of extremely dense objects."
-msgstr "模拟由极其致密天体坍缩形成黑洞的过程。"
+msgstr "模拟极高密度天体坍缩形成黑洞。"
 
 #. RVA 0x00788FB0; 1 verified reference(s)
 msgctxt "exe:rva=0x00788FB0;sha1=F161588753"
@@ -15656,7 +15656,7 @@ msgstr "将左侧连接到右侧，反之亦然。"
 #. RVA 0x00789200; 1 verified reference(s)
 msgctxt "exe:rva=0x00789200;sha1=E0B0C5471B"
 msgid "Parameter controlling the precision of gravity calculations. Smaller angle improves precision at the cost of performance."
-msgstr "控制引力计算精度的参数。较小的角度提高精度，但会牺牲性能。"
+msgstr "控制引力计算精度。角度越小，精度越高，但性能越低。"
 
 #. RVA 0x00789280; 1 verified reference(s)
 msgctxt "exe:rva=0x00789280;sha1=2EB2CF15BF"
@@ -15706,7 +15706,7 @@ msgstr "开口角"
 #. RVA 0x00789390; 1 verified reference(s)
 msgctxt "exe:rva=0x00789390;sha1=76118CBC68"
 msgid "Determines the precision of gravity calculations. Higher values make gravity more precise but slower to compute."
-msgstr "决定引力计算的精度。较高的值使引力更精确，但计算更慢。"
+msgstr "决定引力计算精度。值越高，精度越高，但计算越慢。"
 
 #. RVA 0x00789408; 2 verified reference(s)
 msgctxt "exe:rva=0x00789408;sha1=EAE601A144"
@@ -15956,7 +15956,7 @@ msgstr "模拟的总持续时间。如果未设置，模拟将一直运行直到
 #. RVA 0x00789A10; 1 verified reference(s)
 msgctxt "exe:rva=0x00789A10;sha1=920A53569D"
 msgid "Determines the convergence limit of the solver. Higher values make the solver faster but less precise."
-msgstr "确定求解器的收敛极限。较高的值使求解器更快但精度较低。"
+msgstr "决定求解器的收敛阈值。值越高，求解越快，但精度越低。"
 
 #. RVA 0x00789A78; 1 verified reference(s)
 msgctxt "exe:rva=0x00789A78;sha1=6451462D2F"
@@ -15976,7 +15976,7 @@ msgstr "压力迭代"
 #. RVA 0x00789AF0; 1 verified reference(s)
 msgctxt "exe:rva=0x00789AF0;sha1=26D09EC13F"
 msgid "Kernel determines the number of interacting particles. It balances speed and accuracy of the solver."
-msgstr "核半径决定相互作用的粒子数量。它平衡求解器的速度和精度。"
+msgstr "核半径决定参与相互作用的粒子数，用于权衡求解速度与精度。"
 
 #. RVA 0x00789B58; 1 verified reference(s)
 msgctxt "exe:rva=0x00789B58;sha1=B3D882DDD4"

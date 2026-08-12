@@ -33,14 +33,5 @@
       "fonts/Inconsolata-Regular.ttf"
     ]
   },
-  "completion": 0.9246,
-  "quality": {
-    "visible_total": 2893,
-    "translated": 2675,
-    "in_game_reviewed": 0,
-    "native_reviewed": 0,
-    "font_required": 100,
-    "font_covered": 100,
-    "font_missing_glyphs": []
-  }
+  "localization_status": "unlocalized"
 }

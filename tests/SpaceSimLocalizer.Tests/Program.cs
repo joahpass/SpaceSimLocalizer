@@ -14,6 +14,8 @@ var tests = new List<(string Name, Action Test)>
     ,("Display alias storage preservation", DisplayAliasValidation)
     ,("Multiple language-pack discovery", MultipleLanguagePackDiscovery)
     ,("Display alias schema v2 safety", DisplayAliasSchemaV2Safety)
+    ,("Runtime lookup wrapper encoding", RuntimeLookupWrapperEncoding)
+    ,("Display alias schema v3 safety", DisplayAliasSchemaV3Safety)
     ,("Font cmap coverage", FontCmapCoverage)
     ,("Structured UI review validation", StructuredUiReviewValidation)
     ,("Screenshot sidecar audit", ScreenshotSidecarAudit)
@@ -26,6 +28,7 @@ if (args.Length >= 2 && args[0] == "--game-dir")
     tests.Add(("Real PE scan and patch", () => RealPePatch(gameDirectory)));
     tests.Add(("Exact EXE reference patch", () => ExactReferencePatch(gameDirectory)));
     tests.Add(("Direct display alias patch", () => DirectDisplayAliasPatch(gameDirectory)));
+    tests.Add(("Runtime display lookup patch", () => RuntimeDisplayLookupPatch(gameDirectory)));
     if (args.Length >= 4 && args[2] == "--integration-pack")
         tests.Add(("Safe installer apply and restore", () => SafeInstallerIntegration(gameDirectory, args[3])));
 }
@@ -83,6 +86,9 @@ static void PlaceholderValidation()
     Assert(TranslationValidator.Validate(new TranslationEntry("x", "Mass: {} kg", "质量：{} 千克")).Count == 0, "Valid placeholder rejected.");
     Assert(TranslationValidator.Validate(new TranslationEntry("x", "Mass: {} kg", "质量：千克")).Count == 1, "Missing placeholder accepted.");
     Assert(TranslationValidator.Validate(new TranslationEntry("x", "Name##object", "名称##other")).Count == 1, "Changed ImGui ID accepted.");
+    Assert(TranslationValidator.Validate(new TranslationEntry(
+        "x", "in front of Earth", "在 地球前方")).Count == 1,
+        "CJK internal ASCII whitespace was accepted.");
 }
 
 static void AssetTranslation()
@@ -197,6 +203,56 @@ static void DisplayAliasSchemaV2Safety()
         try { _ = TranslationMethods.ReadAliases(temp); }
         catch (InvalidDataException) { rejected = true; }
         Assert(rejected, "A non-display alias reference was accepted.");
+    }
+    finally { File.Delete(temp); }
+}
+
+static void RuntimeLookupWrapperEncoding()
+{
+    var code = RuntimeLookupPatcher.EmitWrapper(
+        0x00950000, 0x0016EBE0, "rdx",
+        [("Minimal", 0x0094F000)]);
+    Assert(code.AsSpan().IndexOf("Minimal\0"u8) < 0,
+        "Wrapper unexpectedly embeds or mutates the English storage value.");
+    Assert(code[0] == 0x48 && code[1] == 0x85 && code[2] == 0xD2,
+        "RDX null guard was not emitted.");
+    Assert(code.Contains((byte)0xE9), "Wrapper does not tail-call the original function.");
+}
+
+static void DisplayAliasSchemaV3Safety()
+{
+    var root = FindRepositoryRoot();
+    var source = Path.Combine(root, "translations", "zh-CN-safe-expanded",
+        "display-aliases.json");
+    var valid = TranslationMethods.ReadAliases(source);
+    Assert(valid.SchemaVersion == 3 && valid.RuntimeLookups.Count == 2,
+        "The release runtime lookup document was not accepted.");
+    var temp = Path.GetTempFileName();
+    try
+    {
+        var duplicate = valid with
+        {
+            RuntimeLookups = [valid.RuntimeLookups[0], valid.RuntimeLookups[0]]
+        };
+        File.WriteAllText(temp, JsonSerializer.Serialize(duplicate));
+        var rejected = false;
+        try { _ = TranslationMethods.ReadAliases(temp); }
+        catch (InvalidDataException) { rejected = true; }
+        Assert(rejected, "Duplicate runtime lookup call sites were accepted.");
+
+        var wrongRegister = valid with
+        {
+            RuntimeLookups =
+            [
+                valid.RuntimeLookups[0] with { InputRegister = "rcx" },
+                valid.RuntimeLookups[1]
+            ]
+        };
+        File.WriteAllText(temp, JsonSerializer.Serialize(wrongRegister));
+        rejected = false;
+        try { _ = TranslationMethods.ReadAliases(temp); }
+        catch (InvalidDataException) { rejected = true; }
+        Assert(rejected, "A runtime lookup with the wrong input register was accepted.");
     }
     finally { File.Delete(temp); }
 }
@@ -402,6 +458,106 @@ static void DirectDisplayAliasPatch(string gameDirectory)
             "Display alias translation was not written to .l10n.");
     }
     finally { File.Delete(temp); }
+}
+
+static void RuntimeDisplayLookupPatch(string gameDirectory)
+{
+    var path = Path.Combine(gameDirectory, "SpaceSim.exe");
+    var original = File.ReadAllBytes(path);
+    var image = new PeImage(original);
+    var previewSite = RuntimeSite(
+        image, original, 0x00279A96, 0x0016EBE0,
+        "begin-combo-preview", "rdx");
+    var itemSite = RuntimeSite(
+        image, original, 0x00279B29, 0x0017E8B0,
+        "selectable-label", "rcx");
+    var aliases = new DisplayAliasDocument
+    {
+        SchemaVersion = 3,
+        Aliases =
+        [
+            new DisplayAliasEntry
+            {
+                Scope = "history.content",
+                Source = "Minimal",
+                Translation = "最小",
+                StorageValue = "Minimal",
+                PatchType = "runtime-lookup",
+                ReviewStatus = "approved"
+            }
+        ],
+        RuntimeLookups =
+        [
+            previewSite with { AllowedSources = ["Minimal"] },
+            itemSite with { AllowedSources = ["Minimal"] }
+        ]
+    };
+    var result = PePatcher.Patch(
+        original, new PoCatalog(), displayAliases: aliases);
+    var previewOffset = image.RvaToOffset(0x00279A96);
+    var itemOffset = image.RvaToOffset(0x00279B29);
+    Assert(!result.Image.AsSpan(previewOffset, 5)
+            .SequenceEqual(original.AsSpan(previewOffset, 5)),
+        "BeginCombo call was not redirected.");
+    Assert(!result.Image.AsSpan(itemOffset, 5)
+            .SequenceEqual(original.AsSpan(itemOffset, 5)),
+        "Selectable call was not redirected.");
+    Assert(original.AsSpan(image.RvaToOffset(0x007A46B0), 16)
+            .SequenceEqual(result.Image.AsSpan(image.RvaToOffset(0x007A46B0), 16)),
+        "Original UTF-16 storage label was modified.");
+    foreach (var rva in new uint[]
+             {
+                 0x00789DA0, 0x007A6640, 0x007A66D8, 0x007A46B0,
+                 0x007A46C0, 0x00771CF8, 0x007A4668,
+                 0x00928639, 0x009286B4, 0x0092874A,
+                 0x00928829, 0x0092890B, 0x009289EB
+             })
+    {
+        var offset = image.RvaToOffset(rva);
+        Assert(original.AsSpan(offset, 16)
+                .SequenceEqual(result.Image.AsSpan(offset, 16)),
+            $"Original enum/RTTI data changed at RVA 0x{rva:X8}.");
+    }
+    Assert(Encoding.UTF8.GetString(result.Image).Contains("最小", StringComparison.Ordinal),
+        "Runtime lookup translation was not written to .l10n.");
+
+    var rejected = false;
+    try
+    {
+        _ = PePatcher.Patch(original, new PoCatalog(),
+            displayAliases: aliases with
+            {
+                RuntimeLookups =
+                [
+                    previewSite with
+                    {
+                        Fingerprint = "0000000000000000",
+                        AllowedSources = ["Minimal"]
+                    }
+                ]
+            });
+    }
+    catch (InvalidDataException) { rejected = true; }
+    Assert(rejected, "Changed runtime call fingerprint was accepted.");
+}
+
+static RuntimeLookupPatchSite RuntimeSite(
+    PeImage image, byte[] original, uint callRva, uint targetRva,
+    string kind, string register)
+{
+    var bytes = original.AsSpan(image.RvaToOffset(callRva), 5);
+    return new RuntimeLookupPatchSite
+    {
+        CallRva = $"0x{callRva:X8}",
+        Kind = kind,
+        TargetRva = $"0x{targetRva:X8}",
+        OverwriteLength = 5,
+        Fingerprint = Convert.ToHexString(SHA256.HashData(bytes))[..16],
+        CallingConvention = "windows-x64",
+        InputRegister = register,
+        ReturnRva = $"0x{callRva + 5:X8}",
+        ReviewStatus = "approved"
+    };
 }
 
 static string TempDirectory()

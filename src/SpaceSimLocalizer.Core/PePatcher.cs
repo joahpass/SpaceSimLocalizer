@@ -21,7 +21,8 @@ public static class PePatcher
         bool patchGlyphRanges = false,
         IReadOnlySet<uint>? allowedSourceRvas = null,
         ExeReferenceMap? exactReferences = null,
-        IEnumerable<int>? additionalGlyphCodePoints = null)
+        IEnumerable<int>? additionalGlyphCodePoints = null,
+        DisplayAliasDocument? displayAliases = null)
     {
         TranslationValidator.ThrowIfInvalid(catalog.Entries);
         var image = new PeImage(original);
@@ -118,9 +119,6 @@ public static class PePatcher
             }
         }
 
-        if (approved.Count == 0 && fontOffset is null)
-            return new PePatchResult(original.ToArray(), 0, false, false, warnings);
-
         var lastSection = image.Sections.MaxBy(s => s.RawAddress + s.RawSize)!;
         var newRawAddress = PeImage.Align(
             Math.Max((uint)original.Length, lastSection.RawAddress + lastSection.RawSize),
@@ -128,6 +126,12 @@ public static class PePatcher
         var newVirtualAddress = PeImage.Align(
             image.Sections.Max(s => s.VirtualAddress + Math.Max(s.VirtualSize, s.RawSize)),
             image.SectionAlignment);
+        var runtimeWrappers = RuntimeLookupPatcher.Append(
+            payload, newVirtualAddress, image, displayAliases);
+
+        if (approved.Count == 0 && fontOffset is null && runtimeWrappers.Count == 0)
+            return new PePatchResult(original.ToArray(), 0, false, false, warnings);
+
         var virtualSize = checked((uint)payload.Count);
         var rawSize = PeImage.Align(virtualSize, image.FileAlignment);
 
@@ -144,6 +148,7 @@ public static class PePatcher
             var target = newVirtualAddress + translationOffsets[item.SourceRva];
             PatchExactReferences(image, output, item.Sites, target);
         }
+        RuntimeLookupPatcher.PatchCalls(image, output, runtimeWrappers);
 
         var fontPatched = false;
         if (fontOffset is not null && embeddedCompressedFontRva is not null)
@@ -167,8 +172,11 @@ public static class PePatcher
             throw new InvalidDataException(
                 "Could not verify and disable the active fonts' custom Latin-only glyph-range override.");
 
+        var sectionCharacteristics = runtimeWrappers.Count > 0
+            ? 0x60000020u // readable executable code; payload also contains read-only data
+            : ReadInitializedData;
         WriteSectionHeader(output, newHeaderOffset, ".l10n", virtualSize, newVirtualAddress,
-            rawSize, newRawAddress, ReadInitializedData);
+            rawSize, newRawAddress, sectionCharacteristics);
         BinaryPrimitives.WriteUInt16LittleEndian(
             output.AsSpan(image.PeHeaderOffset + 6, 2), checked((ushort)(image.NumberOfSections + 1)));
         BinaryPrimitives.WriteUInt32LittleEndian(

@@ -43,6 +43,9 @@ public sealed class LanguagePackManifest
     [JsonPropertyName("completion")]
     public double Completion { get; set; }
 
+    [JsonPropertyName("localization_status")]
+    public string LocalizationStatus { get; set; } = "unlocalized";
+
     [JsonPropertyName("quality")]
     public LanguagePackQuality? Quality { get; set; }
 
@@ -95,6 +98,9 @@ public sealed record DisplayAliasDocument
 
     [JsonPropertyName("aliases")]
     public List<DisplayAliasEntry> Aliases { get; init; } = [];
+
+    [JsonPropertyName("runtime_lookups")]
+    public List<RuntimeLookupPatchSite> RuntimeLookups { get; init; } = [];
 }
 
 public sealed record DisplayAliasEntry
@@ -127,18 +133,47 @@ public sealed record DisplayAliasEntry
     public string ReviewStatus { get; init; } = "catalogued";
 }
 
+public sealed record RuntimeLookupPatchSite
+{
+    [JsonPropertyName("call_rva")]
+    public string CallRva { get; init; } = "";
+
+    [JsonPropertyName("kind")]
+    public string Kind { get; init; } = "";
+
+    [JsonPropertyName("target_rva")]
+    public string TargetRva { get; init; } = "";
+
+    [JsonPropertyName("overwrite_length")]
+    public int OverwriteLength { get; init; } = 5;
+
+    [JsonPropertyName("fingerprint")]
+    public string Fingerprint { get; init; } = "";
+
+    [JsonPropertyName("calling_convention")]
+    public string CallingConvention { get; init; } = "windows-x64";
+
+    [JsonPropertyName("input_register")]
+    public string InputRegister { get; init; } = "";
+
+    [JsonPropertyName("return_rva")]
+    public string ReturnRva { get; init; } = "";
+
+    [JsonPropertyName("allowed_sources")]
+    public List<string> AllowedSources { get; init; } = [];
+
+    [JsonPropertyName("review_status")]
+    public string ReviewStatus { get; init; } = "catalogued";
+}
+
 public sealed record LanguagePackDescriptor(
     string Path,
     string Locale,
     string DisplayName,
     string PackVersion,
-    string ReleaseChannel,
-    double Completion,
-    LanguagePackQuality? Quality = null)
+    string ReleaseChannel)
 {
-    public string DisplayLabel => Quality is null
-        ? DisplayName
-        : $"{DisplayName} · 翻译 {Quality.VisibleCoverage:P0} · 实机 {Quality.InGameReviewCoverage:P0}";
+    public string DisplayLabel => DisplayName;
 }
 
 public sealed record LanguagePackQuality
@@ -148,12 +183,6 @@ public sealed record LanguagePackQuality
 
     [JsonPropertyName("translated")]
     public int Translated { get; init; }
-
-    [JsonPropertyName("in_game_reviewed")]
-    public int InGameReviewed { get; init; }
-
-    [JsonPropertyName("native_reviewed")]
-    public int NativeReviewed { get; init; }
 
     [JsonPropertyName("font_required")]
     public int FontRequired { get; init; }
@@ -174,18 +203,10 @@ public sealed record LanguagePackQuality
     public int AliasConnected { get; init; }
 
     [JsonIgnore]
-    public double VisibleCoverage => Ratio(Translated, VisibleTotal);
-
-    [JsonIgnore]
-    public double InGameReviewCoverage => Ratio(InGameReviewed, VisibleTotal);
-
-    [JsonIgnore]
-    public double NativeReviewCoverage => Ratio(NativeReviewed, VisibleTotal);
-
-    [JsonIgnore]
-    public double FontCoverage => Ratio(FontCovered, FontRequired);
-
-    private static double Ratio(int value, int total) => total <= 0 ? 0 : (double)value / total;
+    public bool IsLocalized =>
+        Translated == VisibleTotal
+        && FontCovered == FontRequired
+        && AliasConnected == AliasTotal;
 }
 
 public sealed record UiReviewDocument
@@ -427,4 +448,5 @@ public sealed record InstallationStatus(
     string AssetsSha256,
     string Locale,
     bool HasBackup,
+    bool IsFullyLocalized,
     string Message);

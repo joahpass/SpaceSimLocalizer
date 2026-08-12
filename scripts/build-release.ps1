@@ -9,8 +9,10 @@ $artifactRoot = Join-Path $projectRoot "artifacts"
 $publishRoot = Join-Path $artifactRoot "publish"
 $guiProjectPath = Join-Path $projectRoot "src\SpaceSimLocalizer.Gui\SpaceSimLocalizer.Gui.csproj"
 [xml]$guiProject = Get-Content -Raw -LiteralPath $guiProjectPath
-$releaseVersion = [string]$guiProject.Project.PropertyGroup.Version
+$releaseVersion = [string]$guiProject.Project.PropertyGroup.InformationalVersion
 $distRoot = Join-Path $artifactRoot "dist-$releaseVersion"
+$versionedGui = Join-Path $artifactRoot "SpaceSimLocalizer-$releaseVersion.exe"
+$versionedCli = Join-Path $artifactRoot "SpaceSimLocalizer.Cli-$releaseVersion.exe"
 $packSpecs = @(
     @{ Locale = "zh-CN"; Source = "zh-CN-safe-expanded" },
     @{ Locale = "ja-JP"; Source = "ja-JP" },
@@ -40,10 +42,26 @@ Get-ChildItem -LiteralPath $distRoot -File -ErrorAction SilentlyContinue | Remov
 Get-ChildItem -LiteralPath $publishRoot -Recurse -Filter "*.pdb" -File | Remove-Item -Force
 $standaloneGui = Join-Path $artifactRoot "SpaceSimLocalizer.exe"
 $standaloneCli = Join-Path $artifactRoot "SpaceSimLocalizer.Cli.exe"
-Copy-Item -LiteralPath (Join-Path $publishRoot "gui\SpaceSimLocalizer.exe") -Destination $standaloneGui -Force
-Copy-Item -LiteralPath (Join-Path $publishRoot "cli\SpaceSimLocalizer.Cli.exe") -Destination $standaloneCli -Force
-Copy-Item -LiteralPath $standaloneGui -Destination $distRoot
-Copy-Item -LiteralPath $standaloneCli -Destination $distRoot
+$publishedGui = Join-Path $publishRoot "gui\SpaceSimLocalizer.exe"
+$publishedCli = Join-Path $publishRoot "cli\SpaceSimLocalizer.Cli.exe"
+Copy-Item -LiteralPath $publishedGui -Destination $versionedGui -Force
+Copy-Item -LiteralPath $publishedCli -Destination $versionedCli -Force
+Copy-Item -LiteralPath $versionedGui -Destination (Join-Path $distRoot "SpaceSimLocalizer.exe")
+Copy-Item -LiteralPath $versionedCli -Destination (Join-Path $distRoot "SpaceSimLocalizer.Cli.exe")
+
+$fixedOutputs = @()
+try {
+    Copy-Item -LiteralPath $versionedGui -Destination $standaloneGui -Force
+    $fixedOutputs += $standaloneGui
+} catch [System.IO.IOException] {
+    Write-Warning "SpaceSimLocalizer.exe is in use. The versioned beta remains available at $versionedGui"
+}
+try {
+    Copy-Item -LiteralPath $versionedCli -Destination $standaloneCli -Force
+    $fixedOutputs += $standaloneCli
+} catch [System.IO.IOException] {
+    Write-Warning "SpaceSimLocalizer.Cli.exe is in use. The versioned beta remains available at $versionedCli"
+}
 foreach ($pack in $packSpecs) {
     Copy-Item -LiteralPath $pack.Output -Destination $distRoot
 }
@@ -63,7 +81,8 @@ Compress-Archive -Path `
     (Join-Path $projectRoot "assets\branding\spacesim-localizer-cover.png") `
     -DestinationPath $workshopZip -CompressionLevel Optimal
 
-$hashTargets = @($standaloneGui, $standaloneCli, $releaseZip, $workshopZip)
+$hashTargets = @($versionedGui, $versionedCli, $releaseZip, $workshopZip)
+$hashTargets += $fixedOutputs
 $hashTargets += $packSpecs | ForEach-Object { $_.Output }
 $hashLines = foreach ($target in $hashTargets) {
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $target).Hash.ToLowerInvariant()

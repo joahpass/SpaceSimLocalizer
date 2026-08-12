@@ -119,16 +119,16 @@ public partial class MainWindow : Window
         switch (_status.Kind)
         {
             case InstallationKind.Original:
-                GameMetricValue.Text = T("OriginalReady");
+                GameMetricValue.Text = T("NotLocalized");
                 PrimaryButton.Content = SelectedPack is null
                     ? T("MissingPack")
                     : F("ApplyFormat", SelectedPack.DisplayName);
                 PrimaryButton.IsEnabled = SelectedPack is not null;
                 break;
             case InstallationKind.Localized:
-                GameMetricValue.Text = string.IsNullOrWhiteSpace(_status.Locale)
-                    ? T("PackApplied")
-                    : T("LocalizationEnabled");
+                GameMetricValue.Text = _status.IsFullyLocalized
+                    ? T("Localized")
+                    : T("NotLocalized");
                 LanguageMetricValue.Text = SelectedPack is not null
                                            && string.Equals(SelectedPack.Locale, _status.Locale,
                                                StringComparison.OrdinalIgnoreCase)
@@ -142,12 +142,12 @@ public partial class MainWindow : Window
                 PrimaryButton.IsEnabled = _status.HasBackup;
                 break;
             case InstallationKind.Unknown:
-                GameMetricValue.Text = T("VersionUnsupported");
+                GameMetricValue.Text = T("Incompatible");
                 PrimaryButton.Content = T("CannotLocalize");
                 PrimaryButton.IsEnabled = false;
                 break;
             default:
-                GameMetricValue.Text = T("GameNotFound");
+                GameMetricValue.Text = T("Incompatible");
                 PrimaryButton.Content = T("ChooseDirectory");
                 PrimaryButton.IsEnabled = true;
                 break;

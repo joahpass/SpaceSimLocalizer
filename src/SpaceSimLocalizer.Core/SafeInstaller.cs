@@ -54,6 +54,9 @@ public sealed class SafeInstaller
             .Where(entry => !entry.Fuzzy && !string.IsNullOrWhiteSpace(entry.Translation))
             .SelectMany(entry => entry.Translation.EnumerateRunes())
             .Select(rune => rune.Value)
+            .Concat((pack.DisplayAliases?.Aliases ?? [])
+                .SelectMany(alias => alias.Translation.EnumerateRunes())
+                .Select(rune => rune.Value))
             .ToArray();
         var peResult = PePatcher.Patch(
             pristineExe,
@@ -62,7 +65,8 @@ public sealed class SafeInstaller
             patchGlyphRanges: replacementFont is not null,
             allowedSourceRvas: allowedSourceRvas,
             exactReferences: executableReferences,
-            additionalGlyphCodePoints: assetGlyphCodePoints);
+            additionalGlyphCodePoints: assetGlyphCodePoints,
+            displayAliases: pack.DisplayAliases);
         var warnings = peResult.Warnings.ToList();
         if (replacementFont is not null && !peResult.FontPatched)
             warnings.Add("The language-pack font was not connected to the default ImGui font loader.");
@@ -88,9 +92,12 @@ public sealed class SafeInstaller
                 Locale = pack.Manifest.Locale,
                 PackVersion = pack.Manifest.PackVersion,
                 AliasTotal = pack.DisplayAliases?.Aliases.Count ?? 0,
-                AliasConnected = pack.DisplayAliases?.Aliases.Count(alias =>
-                    string.Equals(alias.PatchType, "direct-reference",
-                        StringComparison.OrdinalIgnoreCase)) ?? 0,
+                AliasConnected = pack.DisplayAliases is null ? 0
+                    : pack.DisplayAliases.Aliases.Count(alias =>
+                        TranslationMethods.IsConnected(pack.DisplayAliases, alias)),
+                IsFullyLocalized = string.Equals(
+                    pack.Manifest.LocalizationStatus, "localized",
+                    StringComparison.OrdinalIgnoreCase),
                 BackupDirectory = pristine.Directory,
                 ExeSha256 = exeHash,
                 AssetsSha256 = assetsHash,
@@ -110,9 +117,9 @@ public sealed class SafeInstaller
             pack.Manifest.Locale,
             assetsApplied,
             peResult.TranslationCount,
-            pack.DisplayAliases?.Aliases.Count(alias =>
-                string.Equals(alias.PatchType, "direct-reference",
-                    StringComparison.OrdinalIgnoreCase)) ?? 0,
+            pack.DisplayAliases is null ? 0
+                : pack.DisplayAliases.Aliases.Count(alias =>
+                    TranslationMethods.IsConnected(pack.DisplayAliases, alias)),
             pristine.Directory,
             warnings);
     }
@@ -166,7 +173,9 @@ public sealed class SafeInstaller
             GameDirectory = Path.GetFileName(
                 status.GameDirectory.TrimEnd(Path.DirectorySeparatorChar,
                     Path.AltDirectorySeparatorChar)),
-            Status = status.Kind.ToString(),
+            Status = status.Kind == InstallationKind.Localized && !status.IsFullyLocalized
+                ? "NotLocalized"
+                : status.Kind.ToString(),
             Locale = status.Locale,
             PackVersion = state?.PackVersion ?? "",
             PristineExeSha256 = state?.ExeSha256 ?? "",
@@ -203,9 +212,9 @@ public sealed class SafeInstaller
         {
             PackVersion = pack.Manifest.PackVersion,
             AliasTotal = aliases.Count,
-            AliasConnected = aliases.Count(alias =>
-                string.Equals(alias.PatchType, "direct-reference",
-                    StringComparison.OrdinalIgnoreCase)),
+            AliasConnected = pack.DisplayAliases is null ? 0
+                : aliases.Count(alias =>
+                    TranslationMethods.IsConnected(pack.DisplayAliases, alias)),
             FontMissingGlyphs = missing
         };
     }
@@ -216,12 +225,12 @@ public sealed class SafeInstaller
         var exe = Path.Combine(directory, "SpaceSim.exe");
         var assets = Path.Combine(directory, "assets.data");
         if (!File.Exists(exe) || !File.Exists(assets))
-            return new InstallationStatus(directory, InstallationKind.Missing, "", "", "", false,
+            return new InstallationStatus(directory, InstallationKind.Missing, "", "", "", false, false,
                 "未找到 SpaceSim.exe 或 assets.data。");
         var exeHash = GameScanner.HashFile(exe);
         var assetsHash = GameScanner.HashFile(assets);
         if (GameScanner.IsSupported(exeHash, assetsHash))
-            return new InstallationStatus(directory, InstallationKind.Original, exeHash, assetsHash, "", false,
+            return new InstallationStatus(directory, InstallationKind.Original, exeHash, assetsHash, "", false, false,
                 "已检测到受支持的原版游戏。");
         var state = LoadState();
         var matchingState = state is not null
@@ -235,14 +244,15 @@ public sealed class SafeInstaller
             var image = PeImage.Open(exe);
             if (matchingState && image.Sections.Any(section => section.Name == ".l10n"))
                 return new InstallationStatus(directory, InstallationKind.Localized, exeHash, assetsHash,
-                    state!.Locale, hasBackup, "简体中文汉化已应用。");
+                    state!.Locale, hasBackup, state.IsFullyLocalized,
+                    state.IsFullyLocalized ? "汉化已完整应用。" : "汉化补丁已应用，但仍有未汉化文本。");
         }
         catch
         {
             // Report as unknown below.
         }
         return new InstallationStatus(directory, InstallationKind.Unknown, exeHash, assetsHash,
-            matchingState ? state!.Locale : "", hasBackup,
+            matchingState ? state!.Locale : "", hasBackup, false,
             "游戏文件版本未知或已被其他工具修改。");
     }
 
@@ -326,6 +336,7 @@ public sealed class SafeInstaller
         public string PackVersion { get; init; } = "";
         public int AliasTotal { get; init; }
         public int AliasConnected { get; init; }
+        public bool IsFullyLocalized { get; init; }
         public string BackupDirectory { get; init; } = "";
         public string ExeSha256 { get; init; } = "";
         public string AssetsSha256 { get; init; } = "";

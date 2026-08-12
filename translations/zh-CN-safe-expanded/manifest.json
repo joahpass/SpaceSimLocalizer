@@ -2,8 +2,8 @@
   "schema_version": 2,
   "locale": "zh-CN",
   "display_name": "简体中文",
-  "pack_version": "1.3.0-beta.1",
-  "minimum_tool_version": "1.3.0",
+  "pack_version": "1.3.0-beta.3",
+  "minimum_tool_version": "1.3.0-beta.3",
   "release_channel": "prerelease",
   "capabilities": [
     "asset-visible-text",
@@ -33,14 +33,5 @@
       "fonts/Inconsolata-Regular.ttf"
     ]
   },
-  "completion": 1.0,
-  "quality": {
-    "visible_total": 2917,
-    "translated": 2917,
-    "in_game_reviewed": 0,
-    "native_reviewed": 0,
-    "font_required": 1066,
-    "font_covered": 1066,
-    "font_missing_glyphs": []
-  }
+  "localization_status": "localized"
 }

@@ -22,6 +22,8 @@ public static partial class TranslationValidator
 
         if (entry.Translation.IndexOf('\0') >= 0)
             errors.Add("Translations may not contain NUL characters.");
+        if (CjkInternalSpaceRegex().IsMatch(entry.Translation))
+            errors.Add("Translations may not insert an ASCII space between CJK characters.");
         return errors;
     }
 
@@ -44,4 +46,7 @@ public static partial class TranslationValidator
 
     [GeneratedRegex(@"##[A-Za-z0-9_.:-]+")]
     private static partial Regex ImGuiIdRegex();
+
+    [GeneratedRegex(@"[\p{IsCJKUnifiedIdeographs}\p{IsCJKSymbolsandPunctuation}]\x20+[\p{IsCJKUnifiedIdeographs}\p{IsCJKSymbolsandPunctuation}]")]
+    private static partial Regex CjkInternalSpaceRegex();
 }

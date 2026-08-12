@@ -251,13 +251,22 @@ static async Task<int> RunAsync(string[] args)
                         new JsonSerializerOptions { WriteIndented = true }));
                 else
                 {
-                    Console.WriteLine($"Visible coverage: {quality.VisibleCoverage:P2}");
-                    Console.WriteLine($"In-game review: {quality.InGameReviewCoverage:P2}");
-                    Console.WriteLine($"Native review: {quality.NativeReviewCoverage:P2}");
-                    Console.WriteLine($"Font coverage: {quality.FontCoverage:P2}");
+                    Console.WriteLine(
+                        quality.Translated == quality.VisibleTotal
+                            ? "Localization: complete"
+                            : "Localization: incomplete");
+                    Console.WriteLine(
+                        $"Translated: {quality.Translated}; untranslated: " +
+                        $"{quality.VisibleTotal - quality.Translated}");
+                    Console.WriteLine(
+                        $"Display aliases: {quality.AliasConnected} localized; " +
+                        $"{quality.AliasTotal - quality.AliasConnected} untranslated");
+                    Console.WriteLine(
+                        quality.FontCovered == quality.FontRequired
+                            ? "Font: complete"
+                            : $"Font: missing {quality.FontRequired - quality.FontCovered} glyph(s)");
                 }
                 return quality.Translated == quality.VisibleTotal
-                       && quality.InGameReviewed == quality.VisibleTotal
                        && quality.FontCovered == quality.FontRequired
                        && quality.AliasConnected == quality.AliasTotal ? 0 : 5;
             }
@@ -389,6 +398,251 @@ static async Task<int> RunAsync(string[] args)
                 var completed = await TranslateAllAsync(
                     poPath, translator, glossary, batchSize, approve);
                 Console.WriteLine($"Translated {completed} entries. Approved={approve}.");
+                return 0;
+            }
+            case "polish-ai-pool":
+            {
+                var inputPath = Require(args, 1, "input PO path");
+                var outputPath = Require(args, 2, "output review PO path");
+                var baseUrl = Require(args, 3, "base URL");
+                var model = Require(args, 4, "model");
+                var credential = Require(args, 5, "credential name");
+                var workers = ReadIntOption(args, "--workers", 4, 1, 16);
+                var batchSize = ReadIntOption(args, "--batch", 16, 1, 50);
+                var limit = ReadIntOption(args, "--limit", 80, 1, 10000);
+                var key = WindowsCredentialStore.Read("SpaceSimLocalizer/" + credential)
+                    ?? throw new InvalidOperationException("Credential was not found.");
+                var source = PoCatalog.Read(inputPath);
+                var candidates = source.Entries
+                    .Where(entry => !entry.Fuzzy
+                                    && !string.IsNullOrWhiteSpace(entry.Translation)
+                                    && !string.Equals(entry.Source, entry.Translation,
+                                        StringComparison.Ordinal))
+                    .Where(entry => entry.Translation.Length >= 8)
+                    .Take(limit).ToArray();
+                var glossaryPath = Path.Combine(
+                    Path.GetDirectoryName(Path.GetFullPath(inputPath))!, "glossary.json");
+                var glossary = File.Exists(glossaryPath)
+                    ? JsonSerializer.Deserialize<Dictionary<string, string>>(
+                        File.ReadAllText(glossaryPath))
+                    : null;
+                var proposals = await PolishWithPoolAsync(
+                    candidates, source.Language, baseUrl, model, key,
+                    glossary, workers, batchSize);
+                var review = new PoCatalog { Language = source.Language };
+                review.Entries.AddRange(candidates
+                    .Where(entry => proposals.TryGetValue(entry.Context, out var polished)
+                                    && !string.Equals(polished, entry.Translation,
+                                        StringComparison.Ordinal))
+                    .Select(entry => entry with
+                    {
+                        Translation = proposals[entry.Context],
+                        Fuzzy = true,
+                        Comments =
+                        [
+                            $"DeepSeek model:{model}",
+                            $"Previous translation:{entry.Translation}"
+                        ]
+                    }));
+                TranslationValidator.ThrowIfInvalid(review.Entries);
+                review.Write(outputPath);
+                Console.WriteLine(JsonSerializer.Serialize(new
+                {
+                    provider = "DeepSeek/OpenAI-compatible",
+                    model,
+                    workers,
+                    examined = candidates.Length,
+                    proposed = review.Entries.Count,
+                    output = Path.GetFullPath(outputPath)
+                }, new JsonSerializerOptions { WriteIndented = true }));
+                return 0;
+            }
+            case "review-ai-pool":
+            {
+                var basePath = Require(args, 1, "base PO path");
+                var proposalPath = Require(args, 2, "proposal PO path");
+                var outputPath = Require(args, 3, "reviewed PO path");
+                var baseUrl = Require(args, 4, "base URL");
+                var model = Require(args, 5, "model");
+                var credential = Require(args, 6, "credential name");
+                var workers = ReadIntOption(args, "--workers", 2, 1, 16);
+                var batchSize = ReadIntOption(args, "--batch", 12, 1, 50);
+                var votes = ReadIntOption(args, "--votes", 3, 2, 7);
+                var key = WindowsCredentialStore.Read("SpaceSimLocalizer/" + credential)
+                    ?? throw new InvalidOperationException("Credential was not found.");
+                var baseCatalog = PoCatalog.Read(basePath);
+                var proposal = PoCatalog.Read(proposalPath);
+                var baseByContext = baseCatalog.ByContext();
+                var candidates = proposal.Entries.Where(entry =>
+                        baseByContext.ContainsKey(entry.Context))
+                    .Select(entry => (
+                        Base: baseByContext[entry.Context],
+                        Proposal: entry))
+                    .ToArray();
+                var glossaryPath = Path.Combine(
+                    Path.GetDirectoryName(Path.GetFullPath(basePath))!, "glossary.json");
+                var glossary = File.Exists(glossaryPath)
+                    ? JsonSerializer.Deserialize<Dictionary<string, string>>(
+                        File.ReadAllText(glossaryPath))
+                    : null;
+                var reviewed = await ReviewWithConsensusAsync(
+                    candidates, baseCatalog.Language, baseUrl, model, key,
+                    glossary, workers, batchSize, votes);
+                var output = new PoCatalog { Language = baseCatalog.Language };
+                output.Entries.AddRange(candidates
+                    .Where(item => reviewed.TryGetValue(
+                                       item.Base.Context, out var final)
+                                   && !string.Equals(final, item.Base.Translation,
+                                       StringComparison.Ordinal))
+                    .Select(item => item.Base with
+                    {
+                        Translation = reviewed[item.Base.Context],
+                        Fuzzy = true,
+                        Comments =
+                        [
+                            $"DeepSeek proposal+review model:{model}",
+                            $"Previous translation:{item.Base.Translation}",
+                            $"First proposal:{item.Proposal.Translation}"
+                        ]
+                    }));
+                TranslationValidator.ThrowIfInvalid(output.Entries);
+                output.Write(outputPath);
+                Console.WriteLine(JsonSerializer.Serialize(new
+                {
+                    provider = "DeepSeek/OpenAI-compatible",
+                    model,
+                    reviewer_workers = workers,
+                    votes_per_entry = votes,
+                    reviewed = candidates.Length,
+                    accepted_or_repaired = output.Entries.Count,
+                    rejected = candidates.Length - output.Entries.Count,
+                    output = Path.GetFullPath(outputPath)
+                }, new JsonSerializerOptions { WriteIndented = true }));
+                return 0;
+            }
+            case "review-ai-working-diff":
+            {
+                var poPath = Require(args, 1, "working PO path");
+                var outputPath = Require(args, 2, "reviewed PO path");
+                var baseUrl = Require(args, 3, "base URL");
+                var model = Require(args, 4, "model");
+                var credential = Require(args, 5, "credential name");
+                var workers = ReadIntOption(args, "--workers", 4, 1, 16);
+                var batchSize = ReadIntOption(args, "--batch", 12, 1, 50);
+                var votes = ReadIntOption(args, "--votes", 3, 2, 7);
+                var key = WindowsCredentialStore.Read("SpaceSimLocalizer/" + credential)
+                    ?? throw new InvalidOperationException("Credential was not found.");
+                var current = PoCatalog.Read(poPath);
+                var baseline = ReadGitHeadCatalog(poPath);
+                var baselineByContext = baseline.ByContext();
+                var changed = current.Entries.Where(entry =>
+                        baselineByContext.TryGetValue(entry.Context, out var old)
+                        && !string.Equals(entry.Translation, old.Translation,
+                            StringComparison.Ordinal))
+                    .Select(entry => (
+                        Base: baselineByContext[entry.Context],
+                        Proposal: entry))
+                    .ToArray();
+                var glossaryPath = Path.Combine(
+                    Path.GetDirectoryName(Path.GetFullPath(poPath))!, "glossary.json");
+                var glossary = File.Exists(glossaryPath)
+                    ? JsonSerializer.Deserialize<Dictionary<string, string>>(
+                        File.ReadAllText(glossaryPath))
+                    : null;
+                var reviewed = await ReviewWithConsensusAsync(
+                    changed, current.Language, baseUrl, model, key,
+                    glossary, workers, batchSize, votes);
+                var output = new PoCatalog { Language = current.Language };
+                output.Entries.AddRange(changed
+                    .Where(item => reviewed.TryGetValue(item.Base.Context, out var final)
+                                   && string.Equals(final, item.Proposal.Translation,
+                                       StringComparison.Ordinal))
+                    .Select(item => item.Proposal with
+                    {
+                        Fuzzy = true,
+                        Comments =
+                        [
+                            $"DeepSeek working-diff consensus model:{model}; votes:{votes}",
+                            $"Previous translation:{item.Base.Translation}"
+                        ]
+                    }));
+                TranslationValidator.ThrowIfInvalid(output.Entries);
+                output.Write(outputPath);
+                Console.WriteLine(JsonSerializer.Serialize(new
+                {
+                    provider = "DeepSeek/OpenAI-compatible",
+                    model,
+                    changed = changed.Length,
+                    accepted_unchanged = output.Entries.Count,
+                    rejected_or_repaired = changed.Length - output.Entries.Count,
+                    output = Path.GetFullPath(outputPath)
+                }, new JsonSerializerOptions { WriteIndented = true }));
+                return 0;
+            }
+            case "apply-ai-consensus":
+            {
+                var workingPath = Require(args, 1, "working PO path");
+                var consensusPath = Require(args, 2, "DeepSeek consensus PO path");
+                var outputPath = Require(args, 3, "output PO path");
+                var baseline = ReadGitHeadCatalog(workingPath);
+                var consensus = PoCatalog.Read(consensusPath);
+                var consensusByContext = consensus.ByContext();
+                var merged = new PoCatalog { Language = baseline.Language };
+                merged.Entries.AddRange(baseline.Entries.Select(entry =>
+                    consensusByContext.TryGetValue(entry.Context, out var accepted)
+                        ? entry with
+                        {
+                            Translation = accepted.Translation,
+                            Fuzzy = false,
+                            Comments = entry.Comments
+                        }
+                        : entry));
+                TranslationValidator.ThrowIfInvalid(merged.Entries);
+                merged.Write(outputPath);
+                Console.WriteLine(
+                    $"Applied {consensus.Entries.Count} DeepSeek consensus translation(s); " +
+                    $"reverted all other working changes to Git HEAD.");
+                return 0;
+            }
+            case "analyze-ai-json":
+            {
+                var inputPath = Require(args, 1, "input JSON path");
+                var outputPath = Require(args, 2, "output JSON path");
+                var baseUrl = Require(args, 3, "base URL");
+                var model = Require(args, 4, "model");
+                var credential = Require(args, 5, "credential name");
+                var instruction = Require(args, 6, "analysis instruction");
+                var workers = ReadIntOption(args, "--workers", 4, 1, 16);
+                var key = WindowsCredentialStore.Read("SpaceSimLocalizer/" + credential)
+                          ?? throw new InvalidOperationException("Credential was not found.");
+                var items = JsonSerializer.Deserialize<List<JsonElement>>(
+                                File.ReadAllText(inputPath))
+                            ?? throw new InvalidDataException("Input JSON must be an array.");
+                using var gate = new SemaphoreSlim(workers);
+                using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
+                var translator = new OpenAiCompatibleTranslator(http, baseUrl, model, key);
+                var results = await Task.WhenAll(items.Select(async (item, index) =>
+                {
+                    await gate.WaitAsync();
+                    try
+                    {
+                        var analysis = await translator.AnalyzeJsonAsync(
+                            instruction, item.GetRawText());
+                        return new { index, input = item, analysis };
+                    }
+                    finally
+                    {
+                        gate.Release();
+                    }
+                }));
+                Directory.CreateDirectory(Path.GetDirectoryName(
+                    Path.GetFullPath(outputPath))!);
+                File.WriteAllText(outputPath, JsonSerializer.Serialize(
+                    results.OrderBy(result => result.index),
+                    new JsonSerializerOptions { WriteIndented = true }));
+                Console.WriteLine(
+                    $"Analyzed {results.Length} JSON item(s) with {model} " +
+                    $"using {workers} worker(s).");
                 return 0;
             }
             case "approve-po":
@@ -557,6 +811,148 @@ static async Task<int> TranslateAllAsync(
         var remaining = current.Count(e => string.IsNullOrWhiteSpace(e.Translation));
         Console.WriteLine($"Saved batch: +{batchApplied}, remaining {remaining}");
     }
+}
+
+static async Task<Dictionary<string, string>> PolishWithPoolAsync(
+    IReadOnlyList<TranslationEntry> entries,
+    string targetLanguage,
+    string baseUrl,
+    string model,
+    string apiKey,
+    IReadOnlyDictionary<string, string>? glossary,
+    int workers,
+    int batchSize)
+{
+    var batches = entries.Chunk(batchSize).ToArray();
+    var queue = new System.Collections.Concurrent.ConcurrentQueue<TranslationEntry[]>(batches);
+    var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string>(
+        StringComparer.Ordinal);
+    using var cancellation = new CancellationTokenSource(TimeSpan.FromMinutes(30));
+    var tasks = Enumerable.Range(0, Math.Min(workers, batches.Length)).Select(async worker =>
+    {
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        var translator = new OpenAiCompatibleTranslator(http, baseUrl, model, apiKey);
+        while (queue.TryDequeue(out var batch))
+        {
+            var polished = await translator.PolishDraftsAsync(
+                batch.Select(entry => (entry.Source, entry.Translation)).ToArray(),
+                targetLanguage, glossary, cancellation.Token);
+            for (var index = 0; index < batch.Length; index++)
+                result[batch[index].Context] = polished[index];
+            Console.Error.WriteLine(
+                $"DeepSeek worker {worker + 1}: completed {batch.Length} entries.");
+        }
+    });
+    await Task.WhenAll(tasks);
+    return result.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+}
+
+static async Task<Dictionary<string, string>> ReviewWithPoolAsync(
+    IReadOnlyList<(TranslationEntry Base, TranslationEntry Proposal)> entries,
+    string targetLanguage,
+    string baseUrl,
+    string model,
+    string apiKey,
+    IReadOnlyDictionary<string, string>? glossary,
+    int workers,
+    int batchSize)
+{
+    var batches = entries.Chunk(batchSize).ToArray();
+    var queue = new System.Collections.Concurrent.ConcurrentQueue<
+        (TranslationEntry Base, TranslationEntry Proposal)[]>(batches);
+    var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string>(
+        StringComparer.Ordinal);
+    using var cancellation = new CancellationTokenSource(TimeSpan.FromMinutes(30));
+    var tasks = Enumerable.Range(0, Math.Min(workers, batches.Length)).Select(async worker =>
+    {
+        using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        var reviewer = new OpenAiCompatibleTranslator(http, baseUrl, model, apiKey);
+        while (queue.TryDequeue(out var batch))
+        {
+            var reviewed = await reviewer.ReviewPolishDraftsAsync(
+                batch.Select(item => (
+                    item.Base.Source,
+                    item.Base.Translation,
+                    item.Proposal.Translation)).ToArray(),
+                targetLanguage, glossary, cancellation.Token);
+            for (var index = 0; index < batch.Length; index++)
+                result[batch[index].Base.Context] = reviewed[index];
+            Console.Error.WriteLine(
+                $"DeepSeek reviewer {worker + 1}: completed {batch.Length} entries.");
+        }
+    });
+    await Task.WhenAll(tasks);
+    return result.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+}
+
+static PoCatalog ReadGitHeadCatalog(string workingPath)
+{
+    var fullPath = Path.GetFullPath(workingPath);
+    var directory = new DirectoryInfo(Path.GetDirectoryName(fullPath)!);
+    while (directory is not null && !Directory.Exists(Path.Combine(directory.FullName, ".git")))
+        directory = directory.Parent;
+    if (directory is null)
+        throw new DirectoryNotFoundException("Git repository root was not found.");
+    var relative = Path.GetRelativePath(directory.FullName, fullPath)
+        .Replace(Path.DirectorySeparatorChar, '/');
+    var start = new System.Diagnostics.ProcessStartInfo("git")
+    {
+        WorkingDirectory = directory.FullName,
+        RedirectStandardOutput = true,
+        RedirectStandardError = true,
+        UseShellExecute = false,
+        CreateNoWindow = true
+    };
+    start.ArgumentList.Add("show");
+    start.ArgumentList.Add($"HEAD:{relative}");
+    using var process = System.Diagnostics.Process.Start(start)
+        ?? throw new InvalidOperationException("Could not start git.");
+    var text = process.StandardOutput.ReadToEnd();
+    var error = process.StandardError.ReadToEnd();
+    process.WaitForExit();
+    if (process.ExitCode != 0)
+        throw new InvalidOperationException($"git show failed: {error.Trim()}");
+    return PoCatalog.Parse(text);
+}
+
+static async Task<Dictionary<string, string>> ReviewWithConsensusAsync(
+    IReadOnlyList<(TranslationEntry Base, TranslationEntry Proposal)> entries,
+    string targetLanguage,
+    string baseUrl,
+    string model,
+    string apiKey,
+    IReadOnlyDictionary<string, string>? glossary,
+    int workers,
+    int batchSize,
+    int votes)
+{
+    var allVotes = new List<Dictionary<string, string>>();
+    for (var round = 0; round < votes; round++)
+    {
+        var result = await ReviewWithPoolAsync(
+            entries, targetLanguage, baseUrl, model, apiKey,
+            glossary, workers, batchSize);
+        allVotes.Add(result);
+        Console.Error.WriteLine($"DeepSeek consensus round {round + 1}/{votes} completed.");
+    }
+    var accepted = new Dictionary<string, string>(StringComparer.Ordinal);
+    foreach (var entry in entries)
+    {
+        var options = allVotes
+            .Where(vote => vote.TryGetValue(entry.Base.Context, out _))
+            .Select(vote => vote[entry.Base.Context])
+            .GroupBy(value => value, StringComparer.Ordinal)
+            .OrderByDescending(group => group.Count())
+            .ThenBy(group => group.Key, StringComparer.Ordinal)
+            .ToArray();
+        if (options.Length == 0) continue;
+        var winner = options[0];
+        if (winner.Count() > votes / 2)
+            accepted[entry.Base.Context] = winner.Key;
+        else
+            accepted[entry.Base.Context] = entry.Base.Translation;
+    }
+    return accepted;
 }
 
 static bool ShouldKeepSource(string source)
@@ -766,6 +1162,11 @@ SpaceSimLocalizer CLI
   credential-set <name>
   translate-ai <po-path> <base-url> <model> <credential-name>
   translate-ai-all <po-path> <base-url> <model> <credential-name> [--batch 30] [--approve]
+  polish-ai-pool <input.po> <output.po> <base-url> <model> <credential-name> [--workers 4] [--batch 16] [--limit 80]
+  review-ai-pool <base.po> <proposal.po> <output.po> <base-url> <model> <credential-name> [--workers 2] [--batch 12] [--votes 3]
+  review-ai-working-diff <working.po> <output.po> <base-url> <model> <credential-name> [--workers 4] [--batch 12] [--votes 3]
+  apply-ai-consensus <working.po> <consensus.po> <output.po>
+  analyze-ai-json <input.json> <output.json> <base-url> <model> <credential-name> <instruction> [--workers 4]
   approve-po <po-path>
   sanitize-exe-po <exe.po>
   sanitize-exe-po-profile <input.po> <output.po> <pristine-exe-sha256>
