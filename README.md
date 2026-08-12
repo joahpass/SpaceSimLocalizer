@@ -78,6 +78,11 @@ dotnet run --project tests\SpaceSimLocalizer.Tests -c Release
 发布输出位于 `artifacts`，包括 GUI、CLI、正式 `.sslpack`、ZIP 和 SHA-256 清单。
 CLI 命令见 `SpaceSimLocalizer.Cli.exe --help`。
 
+`coverage` 使用 `docs/ui-review.json` 分别计算可见翻译、实机审校、母语审校和字体
+覆盖率。稳定构建必须全部达到门槛；维护中的测试包使用
+`.\scripts\build-release.ps1 -Prerelease`，不会伪装成稳定完成。
+显示别名还必须全部绑定到经过指纹验证的真实 UI 调用点，静态目录本身不计为已接入。
+
 翻译目录：
 
 - `translations/zh-CN`：完整审校目录，包含内部字符串，不可直接发布；

@@ -13,6 +13,10 @@ var tests = new List<(string Name, Action Test)>
     ("Asset font injection", AssetFontInjection)
     ,("Display alias storage preservation", DisplayAliasValidation)
     ,("Multiple language-pack discovery", MultipleLanguagePackDiscovery)
+    ,("Display alias schema v2 safety", DisplayAliasSchemaV2Safety)
+    ,("Font cmap coverage", FontCmapCoverage)
+    ,("Structured UI review validation", StructuredUiReviewValidation)
+    ,("Screenshot sidecar audit", ScreenshotSidecarAudit)
 };
 
 if (args.Length >= 2 && args[0] == "--game-dir")
@@ -21,6 +25,7 @@ if (args.Length >= 2 && args[0] == "--game-dir")
     tests.Add(("Real assets.data byte round trip", () => RealPackRoundTrip(gameDirectory)));
     tests.Add(("Real PE scan and patch", () => RealPePatch(gameDirectory)));
     tests.Add(("Exact EXE reference patch", () => ExactReferencePatch(gameDirectory)));
+    tests.Add(("Direct display alias patch", () => DirectDisplayAliasPatch(gameDirectory)));
     if (args.Length >= 4 && args[2] == "--integration-pack")
         tests.Add(("Safe installer apply and restore", () => SafeInstallerIntegration(gameDirectory, args[3])));
 }
@@ -162,6 +167,80 @@ static void MultipleLanguagePackDiscovery()
     finally { Directory.Delete(root, true); }
 }
 
+static void DisplayAliasSchemaV2Safety()
+{
+    var temp = Path.GetTempFileName();
+    try
+    {
+        File.WriteAllText(temp, """
+        {
+          "schema_version": 2,
+          "aliases": [{
+            "scope": "history.content",
+            "source": "Minimal",
+            "translation": "最小数据",
+            "storage_value": "Minimal",
+            "patch_type": "direct-reference",
+            "source_rva": "0x00787700",
+            "source_sha1": "0000000000000000000000000000000000000000",
+            "review_status": "approved",
+            "references": [{
+              "kind": "rip_lea",
+              "rva": "0x0027DBA2",
+              "fingerprint": "0000000000000000",
+              "classification": "internal"
+            }]
+          }]
+        }
+        """);
+        var rejected = false;
+        try { _ = TranslationMethods.ReadAliases(temp); }
+        catch (InvalidDataException) { rejected = true; }
+        Assert(rejected, "A non-display alias reference was accepted.");
+    }
+    finally { File.Delete(temp); }
+}
+
+static void FontCmapCoverage()
+{
+    var root = FindRepositoryRoot();
+    var font = Path.Combine(root, "translations", "zh-CN-safe-expanded",
+        "NotoSansSC-SpaceSim.ttf");
+    var supported = SfntFontCoverage.ReadSupportedCodePoints(File.ReadAllBytes(font));
+    Assert(supported.Contains('中'), "Chinese glyph was not found in cmap.");
+    Assert(supported.Contains('A'), "Latin glyph was not found in cmap.");
+}
+
+static void StructuredUiReviewValidation()
+{
+    var root = FindRepositoryRoot();
+    var review = QualityAndAudit.ReadReview(
+        Path.Combine(root, "docs", "ui-review.json"));
+    Assert(review.Items.Count >= 10, "The UI review does not cover all major screens.");
+    Assert(review.Items.Select(item => item.Id).Distinct().Count() == review.Items.Count,
+        "UI review ids are not stable and unique.");
+}
+
+static void ScreenshotSidecarAudit()
+{
+    var root = TempDirectory();
+    try
+    {
+        var screenshot = Path.Combine(root, "solver.png");
+        File.WriteAllBytes(screenshot, [0x89, 0x50, 0x4E, 0x47]);
+        File.WriteAllText(Path.ChangeExtension(screenshot, ".txt"),
+            "求解器 CPU Solver parameters ??");
+        var report = QualityAndAudit.AuditScreenshots(root, root);
+        var item = report.Screenshots.Single();
+        Assert(item.TextSource == "sidecar", "OCR sidecar was not preferred.");
+        Assert(item.ResidualEnglish.Contains("Solver", StringComparer.OrdinalIgnoreCase),
+            "Residual English was not detected.");
+        Assert(item.ReplacementMarkers.Contains("??"),
+            "Question-mark replacement was not detected.");
+    }
+    finally { Directory.Delete(root, true); }
+}
+
 static void WriteManifestPack(string path, string locale, string displayName)
 {
     using var archive = ZipFile.Open(path, ZipArchiveMode.Create);
@@ -264,11 +343,84 @@ static void ExactReferencePatch(string gameDirectory)
     }
 }
 
+static void DirectDisplayAliasPatch(string gameDirectory)
+{
+    var path = Path.Combine(gameDirectory, "SpaceSim.exe");
+    var original = File.ReadAllBytes(path);
+    var image = new PeImage(original);
+    var candidate = image.ExtractTranslatableStrings().First(c =>
+        c.ReferenceRvas.Count >= 2
+        && PeTextSafety.ShouldPatch(c.Source)
+        && !c.Source.Contains("##", StringComparison.Ordinal));
+    var sites = candidate.ReferenceRvas.Take(1).Select(rva =>
+        new ExeReferenceMap.ResolvedSite(
+            ExeReferenceKind.RipLea, rva,
+            Convert.ToHexString(SHA256.HashData(
+                original.AsSpan(image.RvaToOffset(rva), 7)))[..16],
+            "display-alias")).ToArray();
+    var aliases = new DisplayAliasDocument
+    {
+        SchemaVersion = 2,
+        Aliases =
+        [
+            new DisplayAliasEntry
+            {
+                Scope = "test.alias",
+                Source = candidate.Source,
+                Translation = "显示别名",
+                StorageValue = candidate.Source,
+                PatchType = "direct-reference",
+                SourceRva = $"0x{candidate.Rva:X8}",
+                SourceSha1 = Convert.ToHexString(
+                    SHA1.HashData(Encoding.UTF8.GetBytes(candidate.Source))),
+                References = sites.Select(site => new ExeReferenceSite
+                {
+                    Kind = "rip_lea",
+                    Rva = $"0x{site.Rva:X8}",
+                    Fingerprint = site.Fingerprint,
+                    Classification = "display-alias"
+                }).ToList(),
+                ReviewStatus = "approved"
+            }
+        ]
+    };
+    var temp = Path.GetTempFileName();
+    try
+    {
+        ExeReferenceMap.Write(temp, original,
+            [(candidate.Rva, candidate.ReferenceRvas.Skip(1).Take(1))]);
+        var merged = ExeReferenceMap.Merge(ExeReferenceMap.Read(temp), original, aliases);
+        var catalog = TranslationMethods.BuildExecutableCatalog(new PoCatalog(), aliases);
+        var result = PePatcher.Patch(original, catalog, exactReferences: merged);
+        var selected = image.RvaToOffset(candidate.ReferenceRvas[0]);
+        var unselected = image.RvaToOffset(candidate.ReferenceRvas[1]);
+        Assert(!result.Image.AsSpan(selected, 7).SequenceEqual(original.AsSpan(selected, 7)),
+            "Display alias reference was not redirected.");
+        Assert(result.Image.AsSpan(unselected, 7).SequenceEqual(original.AsSpan(unselected, 7)),
+            "Display alias modified an unlisted same-source reference.");
+        Assert(Encoding.UTF8.GetString(result.Image).Contains("显示别名", StringComparison.Ordinal),
+            "Display alias translation was not written to .l10n.");
+    }
+    finally { File.Delete(temp); }
+}
+
 static string TempDirectory()
 {
     var path = Path.Combine(Path.GetTempPath(), "SpaceSimLocalizer.Tests", Guid.NewGuid().ToString("N"));
     Directory.CreateDirectory(path);
     return path;
+}
+
+static string FindRepositoryRoot()
+{
+    var directory = new DirectoryInfo(AppContext.BaseDirectory);
+    while (directory is not null)
+    {
+        if (File.Exists(Path.Combine(directory.FullName, "SpaceSimLocalizer.sln")))
+            return directory.FullName;
+        directory = directory.Parent;
+    }
+    throw new DirectoryNotFoundException("Repository root was not found.");
 }
 
 static void Assert(bool condition, string message)

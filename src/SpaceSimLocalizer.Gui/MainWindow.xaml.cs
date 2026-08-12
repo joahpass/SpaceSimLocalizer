@@ -237,6 +237,24 @@ public partial class MainWindow : Window
 
     private async void Restore_Click(object sender, RoutedEventArgs e) => await RestoreAsync();
 
+    private async void ExportDiagnostic_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = T("DiagnosticDialogTitle"),
+            Filter = "JSON (*.json)|*.json",
+            FileName = $"SpaceSimLocalizer-diagnostic-{DateTime.Now:yyyyMMdd-HHmmss}.json"
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        await ExecuteAsync(T("Verifying"), () =>
+        {
+            var report = _installer.CreateDiagnostic(
+                GameDirectoryBox.Text, SelectedPack?.Path);
+            QualityAndAudit.WriteJson(dialog.FileName, report);
+            return F("DiagnosticDoneFormat", dialog.FileName);
+        });
+    }
+
     private async Task RestoreAsync()
     {
         if (MessageBox.Show(this, T("RestoreConfirm"),

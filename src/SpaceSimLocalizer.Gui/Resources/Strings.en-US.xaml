@@ -39,9 +39,12 @@
     <sys:String x:Key="ScanDetails">Scan Details</sys:String>
     <sys:String x:Key="VerifyFiles">Verify Files</sys:String>
     <sys:String x:Key="RestoreOriginal">Restore Original</sys:String>
+    <sys:String x:Key="ExportDiagnostic">Export Diagnostic Report</sys:String>
     <sys:String x:Key="Options">Options</sys:String>
     <sys:String x:Key="StartupUpdate">Check for updates at startup</sys:String>
     <sys:String x:Key="BackupHelp">Backups stay in local AppData. All language packs share the same pristine cache.</sys:String>
+    <sys:String x:Key="DiagnosticDialogTitle">Save a diagnostic report without game files or personal information</sys:String>
+    <sys:String x:Key="DiagnosticDoneFormat">Diagnostic report saved: {0}</sys:String>
     <sys:String x:Key="PackNotFound">No language pack was found. Extract the complete release or choose an .sslpack on the Language Packs page.</sys:String>
     <sys:String x:Key="StatusDetecting">Detecting game…</sys:String>
     <sys:String x:Key="NotSelected">Not selected</sys:String>

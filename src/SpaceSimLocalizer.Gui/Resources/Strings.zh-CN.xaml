@@ -39,9 +39,12 @@
     <sys:String x:Key="ScanDetails">扫描详情</sys:String>
     <sys:String x:Key="VerifyFiles">验证文件</sys:String>
     <sys:String x:Key="RestoreOriginal">恢复原版</sys:String>
+    <sys:String x:Key="ExportDiagnostic">导出诊断报告</sys:String>
     <sys:String x:Key="Options">选项</sys:String>
     <sys:String x:Key="StartupUpdate">启动时检查更新</sys:String>
     <sys:String x:Key="BackupHelp">备份保存在本机 AppData，语言切换共用同一原版缓存。</sys:String>
+    <sys:String x:Key="DiagnosticDialogTitle">保存不含游戏文件和个人信息的诊断报告</sys:String>
+    <sys:String x:Key="DiagnosticDoneFormat">诊断报告已保存：{0}</sys:String>
     <sys:String x:Key="PackNotFound">未找到语言包。请重新解压完整发布包，或在“语言包”页面选择 .sslpack。</sys:String>
     <sys:String x:Key="StatusDetecting">正在检测游戏…</sys:String>
     <sys:String x:Key="NotSelected">未选择</sys:String>

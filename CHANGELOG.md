@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0-beta.1
+
+- Added per-string UI review records, screenshot OCR/sidecar auditing and honest
+  translation, in-game review, native review and font-coverage metrics.
+- Added schema v2 display aliases with approved reference fingerprints; aliases
+  without verified UI call sites remain explicitly disconnected.
+- Added diagnostic export without game binaries, resources, credentials or
+  personal identifiers.
+- Stable release builds now fail when translation, in-game review or font
+  coverage is incomplete; prerelease builds retain the unresolved report.
+
 ## 1.2.0
 
 - Added Japanese (`ja-JP`) and French (`fr-FR`) preview language packs generated

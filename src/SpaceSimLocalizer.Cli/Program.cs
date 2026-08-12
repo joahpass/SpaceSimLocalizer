@@ -213,6 +213,75 @@ static async Task<int> RunAsync(string[] args)
                 Console.WriteLine($"Wrote {entries.Count} translation-method records.");
                 return 0;
             }
+            case "audit-ui":
+            {
+                var game = Require(args, 1, "game directory");
+                var screenshots = Require(args, 2, "screenshots directory");
+                var output = Require(args, 3, "output audit JSON");
+                var report = QualityAndAudit.AuditScreenshots(game, screenshots);
+                QualityAndAudit.WriteJson(output, report);
+                var residual = report.Screenshots.Sum(item =>
+                    item.ResidualEnglish.Count + item.ReplacementMarkers.Count);
+                Console.WriteLine(
+                    $"Audited {report.Screenshots.Count} screenshot(s); found {residual} review item(s).");
+                return residual == 0 && report.Screenshots.All(item =>
+                    string.IsNullOrWhiteSpace(item.Error)) ? 0 : 4;
+            }
+            case "build-display-aliases":
+            {
+                var game = Require(args, 1, "game directory");
+                var reviewPath = Require(args, 2, "UI review JSON");
+                var output = Require(args, 3, "output display-aliases.json");
+                var review = QualityAndAudit.ReadReview(reviewPath);
+                var aliases = DisplayAliasBuilder.Build(game, review);
+                QualityAndAudit.WriteJson(output, aliases);
+                Console.WriteLine(
+                    $"Built {aliases.Aliases.Count} aliases; " +
+                    $"{aliases.Aliases.Count(alias => alias.PatchType == "direct-reference")} connected.");
+                return 0;
+            }
+            case "coverage":
+            {
+                var source = Require(args, 1, "language pack source directory");
+                var reviewPath = Require(args, 2, "UI review JSON");
+                var quality = QualityAndAudit.CalculateQuality(
+                    source, QualityAndAudit.ReadReview(reviewPath));
+                if (args.Contains("--json", StringComparer.OrdinalIgnoreCase))
+                    Console.WriteLine(JsonSerializer.Serialize(quality,
+                        new JsonSerializerOptions { WriteIndented = true }));
+                else
+                {
+                    Console.WriteLine($"Visible coverage: {quality.VisibleCoverage:P2}");
+                    Console.WriteLine($"In-game review: {quality.InGameReviewCoverage:P2}");
+                    Console.WriteLine($"Native review: {quality.NativeReviewCoverage:P2}");
+                    Console.WriteLine($"Font coverage: {quality.FontCoverage:P2}");
+                }
+                return quality.Translated == quality.VisibleTotal
+                       && quality.InGameReviewed == quality.VisibleTotal
+                       && quality.FontCovered == quality.FontRequired
+                       && quality.AliasConnected == quality.AliasTotal ? 0 : 5;
+            }
+            case "review-scaffold":
+            {
+                var source = Require(args, 1, "language pack source directory");
+                var output = Require(args, 2, "output UI review JSON");
+                var review = QualityAndAudit.CreateReviewScaffold(
+                    source, SupportedGame.BuildId);
+                QualityAndAudit.WriteJson(output, review);
+                Console.WriteLine($"Created {review.Items.Count} stable UI review item(s).");
+                return 0;
+            }
+            case "diagnostic-export":
+            {
+                var game = Require(args, 1, "game directory");
+                var output = Require(args, 2, "output diagnostic JSON");
+                var pack = ReadStringOption(args, "--pack");
+                var installer = new SafeInstaller(ReadStringOption(args, "--state-root"));
+                var report = installer.CreateDiagnostic(game, pack);
+                QualityAndAudit.WriteJson(output, report);
+                Console.WriteLine($"Diagnostic report written to {Path.GetFullPath(output)}");
+                return report.VerificationErrors.Count == 0 ? 0 : 3;
+            }
             case "apply":
             {
                 var game = Require(args, 1, "game directory");
@@ -225,15 +294,25 @@ static async Task<int> RunAsync(string[] args)
             case "verify":
             {
                 var game = Require(args, 1, "game directory");
-                var failures = new SafeInstaller(ReadStringOption(args, "--state-root"))
-                    .Verify(game);
+                var installer = new SafeInstaller(ReadStringOption(args, "--state-root"));
+                var failures = installer.Verify(game).ToList();
+                var packPath = ReadStringOption(args, "--pack");
+                DiagnosticReport? diagnostic = null;
+                if (packPath is not null)
+                {
+                    diagnostic = installer.CreateDiagnostic(game, packPath);
+                    if (diagnostic.FontMissingGlyphs.Count > 0)
+                        failures.Add(
+                            $"Language-pack font is missing {diagnostic.FontMissingGlyphs.Count} required glyph(s).");
+                }
                 if (args.Contains("--json", StringComparer.OrdinalIgnoreCase))
                 {
                     Console.WriteLine(JsonSerializer.Serialize(new
                     {
                         game_directory = Path.GetFullPath(game),
                         valid = failures.Count == 0,
-                        errors = failures
+                        errors = failures,
+                        language_pack = diagnostic
                     }, new JsonSerializerOptions { WriteIndented = true }));
                     return failures.Count == 0 ? 0 : 3;
                 }
@@ -676,8 +755,13 @@ SpaceSimLocalizer CLI
   locate-text <game-dir> <text> [text...]
   unpack <assets.data> <output-dir>
   build-method-map <pack-source-dir> <output.json>
+  audit-ui <game-dir> <screenshots-dir> <output.json>
+  build-display-aliases <game-dir> <review.json> <output.json>
+  coverage <pack-source-dir> <review.json> [--json]
+  review-scaffold <pack-source-dir> <output.json>
+  diagnostic-export <game-dir> <output.json> [--pack <pack.sslpack>] [--state-root <directory>]
   apply <game-dir> <pack.sslpack> [--state-root <directory>]
-  verify <game-dir> [--json] [--state-root <directory>]
+  verify <game-dir> [--json] [--pack <pack.sslpack>] [--state-root <directory>]
   restore <game-dir> [--state-root <directory>]
   credential-set <name>
   translate-ai <po-path> <base-url> <model> <credential-name>
