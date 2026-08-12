@@ -1,3 +1,7 @@
+param(
+    [switch]$Prerelease
+)
+
 $ErrorActionPreference = "Stop"
 
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
@@ -15,6 +19,14 @@ $packSpecs = @(
 
 dotnet build (Join-Path $projectRoot "SpaceSimLocalizer.sln") -c Release
 dotnet run --project (Join-Path $projectRoot "tests\SpaceSimLocalizer.Tests") -c Release
+$reviewPath = Join-Path $projectRoot "docs\ui-review.json"
+foreach ($pack in $packSpecs) {
+    dotnet run --project (Join-Path $projectRoot "src\SpaceSimLocalizer.Cli") -c Release -- `
+        coverage (Join-Path $projectRoot "translations\$($pack.Source)") $reviewPath --json
+    if ($LASTEXITCODE -ne 0 -and -not $Prerelease -and $pack.Locale -eq "zh-CN") {
+        throw "Stable release quality gate failed for $($pack.Locale)."
+    }
+}
 foreach ($pack in $packSpecs) {
     $pack.Output = Join-Path $artifactRoot "SpaceSim-$($pack.Locale).sslpack"
     dotnet run --project (Join-Path $projectRoot "src\SpaceSimLocalizer.Cli") -c Release -- `

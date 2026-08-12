@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text;
 using System.Text.Json;
 
 namespace SpaceSimLocalizer.Core;
@@ -43,6 +44,11 @@ public sealed class SafeInstaller
                 pack.Manifest.Font.AssetTargets);
         }
         var pristineExe = File.ReadAllBytes(pristine.ExePath);
+        var executableCatalog = TranslationMethods.BuildExecutableCatalog(
+            pack.ExeCatalog, pack.DisplayAliases);
+        var executableReferences = pack.ExeReferences is null
+            ? null
+            : ExeReferenceMap.Merge(pack.ExeReferences, pristineExe, pack.DisplayAliases);
         var allowedSourceRvas = PePatchSafetyProfile.GetRequired(exeHash);
         var assetGlyphCodePoints = pack.AssetCatalog.Entries
             .Where(entry => !entry.Fuzzy && !string.IsNullOrWhiteSpace(entry.Translation))
@@ -51,11 +57,11 @@ public sealed class SafeInstaller
             .ToArray();
         var peResult = PePatcher.Patch(
             pristineExe,
-            pack.ExeCatalog,
+            executableCatalog,
             replacementFont: replacementFont,
             patchGlyphRanges: replacementFont is not null,
             allowedSourceRvas: allowedSourceRvas,
-            exactReferences: pack.ExeReferences,
+            exactReferences: executableReferences,
             additionalGlyphCodePoints: assetGlyphCodePoints);
         var warnings = peResult.Warnings.ToList();
         if (replacementFont is not null && !peResult.FontPatched)
@@ -80,6 +86,11 @@ public sealed class SafeInstaller
             {
                 GameDirectory = directory,
                 Locale = pack.Manifest.Locale,
+                PackVersion = pack.Manifest.PackVersion,
+                AliasTotal = pack.DisplayAliases?.Aliases.Count ?? 0,
+                AliasConnected = pack.DisplayAliases?.Aliases.Count(alias =>
+                    string.Equals(alias.PatchType, "direct-reference",
+                        StringComparison.OrdinalIgnoreCase)) ?? 0,
                 BackupDirectory = pristine.Directory,
                 ExeSha256 = exeHash,
                 AssetsSha256 = assetsHash,
@@ -99,6 +110,9 @@ public sealed class SafeInstaller
             pack.Manifest.Locale,
             assetsApplied,
             peResult.TranslationCount,
+            pack.DisplayAliases?.Aliases.Count(alias =>
+                string.Equals(alias.PatchType, "direct-reference",
+                    StringComparison.OrdinalIgnoreCase)) ?? 0,
             pristine.Directory,
             warnings);
     }
@@ -139,6 +153,61 @@ public sealed class SafeInstaller
                 errors.Add("Registered backup directory is missing.");
         }
         return errors;
+    }
+
+    public DiagnosticReport CreateDiagnostic(
+        string gameDirectory,
+        string? languagePackPath = null)
+    {
+        var status = GetStatus(gameDirectory);
+        var state = LoadState();
+        var report = new DiagnosticReport
+        {
+            GameDirectory = Path.GetFileName(
+                status.GameDirectory.TrimEnd(Path.DirectorySeparatorChar,
+                    Path.AltDirectorySeparatorChar)),
+            Status = status.Kind.ToString(),
+            Locale = status.Locale,
+            PackVersion = state?.PackVersion ?? "",
+            PristineExeSha256 = state?.ExeSha256 ?? "",
+            PristineAssetsSha256 = state?.AssetsSha256 ?? "",
+            BackupAvailable = status.HasBackup,
+            AliasTotal = state?.AliasTotal ?? 0,
+            AliasConnected = state?.AliasConnected ?? 0,
+            VerificationErrors = Verify(gameDirectory).ToList()
+        };
+        if (string.IsNullOrWhiteSpace(languagePackPath) || !File.Exists(languagePackPath))
+            return report;
+        using var pack = LanguagePack.Open(languagePackPath);
+        var aliases = pack.DisplayAliases?.Aliases ?? [];
+        var missing = new List<string>();
+        if (pack.FontPath is not null)
+        {
+            var supported = SfntFontCoverage.ReadSupportedCodePoints(
+                File.ReadAllBytes(pack.FontPath));
+            var required = pack.ExeCatalog.Entries.Concat(pack.AssetCatalog.Entries)
+                .Where(entry => !entry.Fuzzy && !string.IsNullOrWhiteSpace(entry.Translation))
+                .SelectMany(entry => entry.Translation.EnumerateRunes())
+                .Where(rune => !Rune.IsControl(rune)
+                               && rune.Value is not 0xFE0E and not 0xFE0F)
+                .Select(rune => rune.Value)
+                .Concat(aliases.SelectMany(alias => alias.Translation.EnumerateRunes())
+                    .Where(rune => !Rune.IsControl(rune)
+                                   && rune.Value is not 0xFE0E and not 0xFE0F)
+                    .Select(rune => rune.Value))
+                .Distinct();
+            missing.AddRange(required.Where(codePoint => !supported.Contains(codePoint))
+                .Select(char.ConvertFromUtf32));
+        }
+        return report with
+        {
+            PackVersion = pack.Manifest.PackVersion,
+            AliasTotal = aliases.Count,
+            AliasConnected = aliases.Count(alias =>
+                string.Equals(alias.PatchType, "direct-reference",
+                    StringComparison.OrdinalIgnoreCase)),
+            FontMissingGlyphs = missing
+        };
     }
 
     public InstallationStatus GetStatus(string gameDirectory)
@@ -254,6 +323,9 @@ public sealed class SafeInstaller
     {
         public string GameDirectory { get; init; } = "";
         public string Locale { get; init; } = "";
+        public string PackVersion { get; init; } = "";
+        public int AliasTotal { get; init; }
+        public int AliasConnected { get; init; }
         public string BackupDirectory { get; init; } = "";
         public string ExeSha256 { get; init; } = "";
         public string AssetsSha256 { get; init; } = "";

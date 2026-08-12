@@ -146,7 +146,8 @@ public sealed class LanguagePack : IDisposable
             manifest.DisplayName,
             manifest.PackVersion,
             manifest.ReleaseChannel,
-            manifest.Completion);
+            manifest.Completion,
+            manifest.Quality);
     }
 
     public void Dispose()

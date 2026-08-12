@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "aliases": [
     { "scope": "solver.family", "source": "N-Body", "translation": "N-corps", "storage_value": "N-Body" },
     { "scope": "solver.integrator", "source": "Leapfrog", "translation": "Leapfrog", "storage_value": "Leapfrog" },

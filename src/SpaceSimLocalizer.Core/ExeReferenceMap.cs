@@ -97,6 +97,33 @@ public sealed class ExeReferenceMap
     public bool TryGet(uint sourceRva, out ResolvedEntry entry) =>
         _entries.TryGetValue(sourceRva, out entry!);
 
+    public static ExeReferenceMap Merge(
+        ExeReferenceMap primary,
+        byte[] pristineExe,
+        DisplayAliasDocument? aliases)
+    {
+        if (aliases is null || aliases.SchemaVersion < 2) return primary;
+        var entries = primary._entries.ToDictionary(pair => pair.Key, pair => pair.Value);
+        foreach (var alias in aliases.Aliases.Where(alias =>
+                     string.Equals(alias.PatchType, "direct-reference",
+                         StringComparison.OrdinalIgnoreCase)))
+        {
+            var sourceRva = ParseRva(alias.SourceRva);
+            var sites = alias.References.Select(site => new ResolvedSite(
+                ParseKind(site.Kind), ParseRva(site.Rva),
+                site.Fingerprint.ToUpperInvariant(), site.Classification)).ToArray();
+            var resolved = new ResolvedEntry(
+                sourceRva, alias.SourceSha1.ToUpperInvariant(), sites);
+            // A display alias grants authority only to its reviewed display sites.
+            // Replacing an existing mapping prevents same-source internal consumers
+            // from inheriting the alias translation.
+            entries[sourceRva] = resolved;
+        }
+        var merged = new ExeReferenceMap(primary.ExeSha256, entries);
+        merged.ValidateFor(pristineExe);
+        return merged;
+    }
+
     public void ValidateFor(byte[] pristineExe)
     {
         var actual = Convert.ToHexString(SHA256.HashData(pristineExe));

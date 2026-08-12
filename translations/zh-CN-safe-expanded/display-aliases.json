@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "aliases": [
     {
       "scope": "solver.family",
@@ -10,7 +10,7 @@
     {
       "scope": "solver.integrator",
       "source": "Leapfrog",
-      "translation": "蛙跳积分",
+      "translation": "跳跃积分",
       "storage_value": "Leapfrog"
     },
     {

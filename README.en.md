@@ -106,6 +106,13 @@ The release script produces standalone GUI and CLI executables, three
 independent language packs, the all-in-one ZIP, Workshop materials, and a
 SHA-256 manifest.
 
+The `coverage` command uses `docs/ui-review.json` to report visible translation,
+in-game review, native review, and font coverage separately. Stable builds must
+pass every gate; maintainers use `.\scripts\build-release.ps1 -Prerelease` for
+honestly labelled test artifacts.
+Every display alias must also be connected to a fingerprinted UI call site;
+catalog entries alone do not count as applied localization.
+
 ## Reporting issues
 
 Please include the tool version, SpaceSim Build ID, the affected screen, and

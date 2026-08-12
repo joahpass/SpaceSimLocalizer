@@ -219,7 +219,7 @@
                                      IsIndeterminate="True" Visibility="Collapsed"
                                      Foreground="{StaticResource AccentBrush}"
                                      Background="#E7E3DE"/>
-                        <TextBlock Text="v1.2.0" FontSize="10" Foreground="#99938D"
+                        <TextBlock Text="v1.3.0-beta.1" FontSize="10" Foreground="#99938D"
                                    Margin="0,9,0,0"/>
                     </StackPanel>
                 </Border>
@@ -311,7 +311,7 @@
                                     <TextBlock Text="{DynamicResource TargetLanguage}" Style="{StaticResource LabelStyle}"
                                                Margin="0,0,0,6"/>
                                     <ComboBox x:Name="LanguageBox"
-                                              DisplayMemberPath="DisplayName"
+                                              DisplayMemberPath="DisplayLabel"
                                               SelectionChanged="Language_SelectionChanged"/>
                                     <Grid Margin="0,15,0,0">
                                         <Grid.ColumnDefinitions>
@@ -380,7 +380,7 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="1">
                                     <ComboBox x:Name="LanguagePageBox"
-                                              DisplayMemberPath="DisplayName"
+                                              DisplayMemberPath="DisplayLabel"
                                               SelectionChanged="LanguagePage_SelectionChanged"/>
                                     <Button Content="{DynamicResource ApplySelected}"
                                             Style="{StaticResource PrimaryButtonStyle}"
@@ -474,6 +474,10 @@
                                                 Style="{StaticResource SecondaryButtonStyle}"
                                                 Foreground="#B34855" Margin="0,0,9,9"
                                                 Click="Restore_Click"/>
+                                        <Button Content="{DynamicResource ExportDiagnostic}"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                Margin="0,0,9,9"
+                                                Click="ExportDiagnostic_Click"/>
                                     </WrapPanel>
                                 </StackPanel>
                                 <Border Grid.Column="1" Background="#E5E1DC"/>

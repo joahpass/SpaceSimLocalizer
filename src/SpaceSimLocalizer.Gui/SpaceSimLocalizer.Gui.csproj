@@ -12,11 +12,12 @@
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <PublishTrimmed>false</PublishTrimmed>
     <DebugType>none</DebugType>
-    <Version>1.2.0</Version>
-    <AssemblyVersion>1.2.0.0</AssemblyVersion>
-    <FileVersion>1.2.0.0</FileVersion>
+    <Version>1.3.0</Version>
+    <AssemblyVersion>1.3.0.0</AssemblyVersion>
+    <FileVersion>1.3.0.0</FileVersion>
+    <InformationalVersion>1.3.0-beta.1</InformationalVersion>
     <Authors>joahpass</Authors>
-    <Description>Safe reversible Simplified Chinese localizer for SpaceSim.</Description>
+    <Description>Safe reversible multilingual localizer for SpaceSim.</Description>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\SpaceSimLocalizer.Core\SpaceSimLocalizer.Core.csproj" />

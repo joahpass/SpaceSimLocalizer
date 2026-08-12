@@ -43,6 +43,9 @@ public sealed class LanguagePackManifest
     [JsonPropertyName("completion")]
     public double Completion { get; set; }
 
+    [JsonPropertyName("quality")]
+    public LanguagePackQuality? Quality { get; set; }
+
     [JsonPropertyName("pack_version")]
     public string PackVersion { get; set; } = "1.0.0";
 
@@ -107,6 +110,21 @@ public sealed record DisplayAliasEntry
 
     [JsonPropertyName("storage_value")]
     public string StorageValue { get; init; } = "";
+
+    [JsonPropertyName("patch_type")]
+    public string PatchType { get; init; } = "catalog-only";
+
+    [JsonPropertyName("source_rva")]
+    public string SourceRva { get; init; } = "";
+
+    [JsonPropertyName("source_sha1")]
+    public string SourceSha1 { get; init; } = "";
+
+    [JsonPropertyName("references")]
+    public List<ExeReferenceSite> References { get; init; } = [];
+
+    [JsonPropertyName("review_status")]
+    public string ReviewStatus { get; init; } = "catalogued";
 }
 
 public sealed record LanguagePackDescriptor(
@@ -115,7 +133,192 @@ public sealed record LanguagePackDescriptor(
     string DisplayName,
     string PackVersion,
     string ReleaseChannel,
-    double Completion);
+    double Completion,
+    LanguagePackQuality? Quality = null)
+{
+    public string DisplayLabel => Quality is null
+        ? DisplayName
+        : $"{DisplayName} · 翻译 {Quality.VisibleCoverage:P0} · 实机 {Quality.InGameReviewCoverage:P0}";
+}
+
+public sealed record LanguagePackQuality
+{
+    [JsonPropertyName("visible_total")]
+    public int VisibleTotal { get; init; }
+
+    [JsonPropertyName("translated")]
+    public int Translated { get; init; }
+
+    [JsonPropertyName("in_game_reviewed")]
+    public int InGameReviewed { get; init; }
+
+    [JsonPropertyName("native_reviewed")]
+    public int NativeReviewed { get; init; }
+
+    [JsonPropertyName("font_required")]
+    public int FontRequired { get; init; }
+
+    [JsonPropertyName("font_covered")]
+    public int FontCovered { get; init; }
+
+    [JsonPropertyName("font_missing_glyphs")]
+    public List<string> FontMissingGlyphs { get; init; } = [];
+
+    [JsonPropertyName("untranslated_contexts")]
+    public List<string> UntranslatedContexts { get; init; } = [];
+
+    [JsonPropertyName("alias_total")]
+    public int AliasTotal { get; init; }
+
+    [JsonPropertyName("alias_connected")]
+    public int AliasConnected { get; init; }
+
+    [JsonIgnore]
+    public double VisibleCoverage => Ratio(Translated, VisibleTotal);
+
+    [JsonIgnore]
+    public double InGameReviewCoverage => Ratio(InGameReviewed, VisibleTotal);
+
+    [JsonIgnore]
+    public double NativeReviewCoverage => Ratio(NativeReviewed, VisibleTotal);
+
+    [JsonIgnore]
+    public double FontCoverage => Ratio(FontCovered, FontRequired);
+
+    private static double Ratio(int value, int total) => total <= 0 ? 0 : (double)value / total;
+}
+
+public sealed record UiReviewDocument
+{
+    [JsonPropertyName("schema_version")]
+    public int SchemaVersion { get; init; } = 1;
+
+    [JsonPropertyName("build_id")]
+    public string BuildId { get; init; } = SupportedGame.BuildId;
+
+    [JsonPropertyName("items")]
+    public List<UiReviewItem> Items { get; init; } = [];
+}
+
+public sealed record UiReviewItem
+{
+    [JsonPropertyName("id")]
+    public string Id { get; init; } = "";
+
+    [JsonPropertyName("page")]
+    public string Page { get; init; } = "";
+
+    [JsonPropertyName("control")]
+    public string Control { get; init; } = "";
+
+    [JsonPropertyName("source")]
+    public string Source { get; init; } = "";
+
+    [JsonPropertyName("context")]
+    public string Context { get; init; } = "";
+
+    [JsonPropertyName("translation")]
+    public string Translation { get; init; } = "";
+
+    [JsonPropertyName("screenshot")]
+    public string Screenshot { get; init; } = "";
+
+    [JsonPropertyName("source_type")]
+    public string SourceType { get; init; } = "";
+
+    [JsonPropertyName("source_rva")]
+    public string SourceRva { get; init; } = "";
+
+    [JsonPropertyName("references")]
+    public List<ExeReferenceSite> References { get; init; } = [];
+
+    [JsonPropertyName("font_covered")]
+    public bool FontCovered { get; init; }
+
+    [JsonPropertyName("status")]
+    public string Status { get; init; } = "pending";
+
+    [JsonPropertyName("native_reviewed")]
+    public bool NativeReviewed { get; init; }
+
+    [JsonPropertyName("note")]
+    public string Note { get; init; } = "";
+}
+
+public sealed record UiAuditReport
+{
+    [JsonPropertyName("schema_version")]
+    public int SchemaVersion { get; init; } = 1;
+
+    [JsonPropertyName("game_directory")]
+    public string GameDirectory { get; init; } = "";
+
+    [JsonPropertyName("created_at_utc")]
+    public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
+
+    [JsonPropertyName("screenshots")]
+    public List<UiAuditScreenshot> Screenshots { get; init; } = [];
+}
+
+public sealed record UiAuditScreenshot
+{
+    [JsonPropertyName("path")]
+    public string Path { get; init; } = "";
+
+    [JsonPropertyName("text_source")]
+    public string TextSource { get; init; } = "";
+
+    [JsonPropertyName("residual_english")]
+    public List<string> ResidualEnglish { get; init; } = [];
+
+    [JsonPropertyName("replacement_markers")]
+    public List<string> ReplacementMarkers { get; init; } = [];
+
+    [JsonPropertyName("error")]
+    public string Error { get; init; } = "";
+}
+
+public sealed record DiagnosticReport
+{
+    [JsonPropertyName("schema_version")]
+    public int SchemaVersion { get; init; } = 1;
+
+    [JsonPropertyName("created_at_utc")]
+    public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
+
+    [JsonPropertyName("game_directory")]
+    public string GameDirectory { get; init; } = "";
+
+    [JsonPropertyName("status")]
+    public string Status { get; init; } = "";
+
+    [JsonPropertyName("locale")]
+    public string Locale { get; init; } = "";
+
+    [JsonPropertyName("pack_version")]
+    public string PackVersion { get; init; } = "";
+
+    [JsonPropertyName("pristine_exe_sha256")]
+    public string PristineExeSha256 { get; init; } = "";
+
+    [JsonPropertyName("pristine_assets_sha256")]
+    public string PristineAssetsSha256 { get; init; } = "";
+
+    [JsonPropertyName("backup_available")]
+    public bool BackupAvailable { get; init; }
+
+    [JsonPropertyName("alias_total")]
+    public int AliasTotal { get; init; }
+
+    [JsonPropertyName("alias_connected")]
+    public int AliasConnected { get; init; }
+
+    [JsonPropertyName("font_missing_glyphs")]
+    public List<string> FontMissingGlyphs { get; init; } = [];
+
+    [JsonPropertyName("verification_errors")]
+    public List<string> VerificationErrors { get; init; } = [];
+}
 
 public sealed record ExeReferenceMapDocument
 {
@@ -205,6 +408,7 @@ public sealed record ApplyResult(
     string Locale,
     int AssetTranslations,
     int ExeTranslations,
+    int DisplayAliasesConnected,
     string BackupDirectory,
     IReadOnlyList<string> Warnings);
 
